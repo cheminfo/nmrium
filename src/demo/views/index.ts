@@ -7,6 +7,7 @@ export const possibleViews = {
   CustomWorkspace: memo(lazy(() => import('./CustomWorkspace.js'))),
   Exam: memo(lazy(() => import('./Exam.js'))),
   Exercise: memo(lazy(() => import('./Exercise.js'))),
+  MinimalCore: memo(lazy(() => import('./minimal_core.tsx'))),
   Prediction: memo(lazy(() => import('./Prediction.js'))),
   RefAPI: memo(lazy(() => import('./RefAPI.js'))),
   Simulation: memo(lazy(() => import('./Simulation.js'))),

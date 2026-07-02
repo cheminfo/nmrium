@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { ObjectInspector } from 'react-inspector';
 import { DropZone } from 'react-science/ui';
 
-import { NMRium } from '../../component/main/index.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 import { loadData } from './View.helpers.js';
 
@@ -181,7 +181,7 @@ export default function Test(props: any) {
         }}
       >
         <div style={{ flex: 9 }}>
-          <NMRium
+          <DemoNMRium
             state={data?.state}
             aggregator={data?.aggregator}
             onChange={changeHandler}

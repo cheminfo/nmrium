@@ -6,10 +6,10 @@ import { FaCheck, FaRegCopy } from 'react-icons/fa';
 import { MF } from 'react-mf';
 import { CanvasMoleculeEditor } from 'react-ocl';
 
-import { NMRium } from '../../component/main/index.js';
 import { ClipboardFallbackModal } from '../../utils/clipboard/clipboardComponents.js';
 import { useClipboard } from '../../utils/clipboard/clipboardHooks.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 const answers: Record<string, string> = JSON.parse(
   localStorage.getItem('nmrium-exams') || '{}',
@@ -254,7 +254,7 @@ export default function Exam(props: any) {
       </Title>
       <BodyContainer>
         <NMRContainer isVisible={answerAreaVisible}>
-          <NMRium
+          <DemoNMRium
             state={data?.state}
             aggregator={data?.aggregator}
             workspace="exercise"

@@ -1,8 +1,8 @@
 import type { CoreReadReturn } from '@zakodium/nmrium-core';
 import { useEffect, useState } from 'react';
 
-import { NMRium } from '../../component/main/index.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 async function loadData(file: string | URL, baseURL: string) {
   const response = await fetch(file);
@@ -82,7 +82,7 @@ export default function Teaching(props: any) {
       >
         <div style={{ display: 'flex', flexDirection: 'row', width: '100%' }}>
           <div style={{ width: '100%' }}>
-            <NMRium
+            <DemoNMRium
               state={data?.state}
               aggregator={data?.aggregator}
               preferences={{

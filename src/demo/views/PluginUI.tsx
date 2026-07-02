@@ -7,7 +7,7 @@ import { noop } from '@zakodium/utils';
 import { createContext, use, useCallback, useMemo, useState } from 'react';
 import { Toolbar } from 'react-science/ui';
 
-import { NMRium } from '../../component/main/index.js';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 import type { ViewProps } from './View.helpers.js';
 import { useView } from './View.helpers.js';
@@ -126,7 +126,7 @@ export default function PluginUI(props: ViewProps) {
 
       <NMRiumContainer>
         <DemoContext value={context}>
-          <NMRium
+          <DemoNMRium
             core={core}
             state={injectedData?.state}
             aggregator={data?.aggregator}
