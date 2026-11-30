@@ -11,7 +11,7 @@ export interface ToolbarPopoverMenuItem<T = object>
   extends MenuItemProps, Pick<ToolbarItemProps, 'tooltipProps'> {
   menuItemType?: 'item';
   data?: T;
-  tooltip?: string | TooltipHelpContentProps;
+  tooltip?: TooltipHelpContentProps;
 }
 
 export interface ToolbarPopoverMenuDivider extends MenuDividerProps {
