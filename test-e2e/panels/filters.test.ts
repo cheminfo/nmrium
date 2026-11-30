@@ -4,7 +4,9 @@ import NmriumPage from '../NmriumPage/index.js';
 import { getTableCell, getTableRows } from '../table.js';
 
 async function open13CFidSpectrum(nmrium: NmriumPage) {
-  await nmrium.openDemo('Cytisine', '13C FID');
+  await nmrium.openDemo('Cytisine', '13C FID', {
+    waitFor1DSpectrum: '13C_Cytisin_600_fid',
+  });
 }
 
 async function clickApply(nmrium: NmriumPage) {

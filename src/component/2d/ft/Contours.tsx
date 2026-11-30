@@ -119,6 +119,8 @@ function SpectrumContours(options: SpectrumContoursProps) {
 
   return (
     <g
+      role="listitem"
+      aria-label={`Spectrum contours (${spectrum.info.name})`}
       style={{
         transform: `translate(${x}px, ${y}px)`,
         willChange: 'transform',
@@ -162,7 +164,7 @@ function ContoursInner({ spectra }: ContoursInnerProps) {
   }
 
   return (
-    <g className="contours">
+    <g role="list" aria-label="Spectra contour lines" className="contours">
       {spectra?.map((spectrum) => {
         return (
           <SpectrumContours

@@ -10,6 +10,17 @@ import { NMR_VIEWER_TOOLS, PANELS } from './constants.ts';
 type ClickOptions = Parameters<Page['click']>[1];
 type GetByRoleOptions = Mandatory<Parameters<Locator['getByRole']>[1]>;
 
+interface OpenDemoOptions {
+  /**
+   * If set to the name of a 1D spectrum, assert that it is rendered.
+   */
+  waitFor1DSpectrum?: string;
+  /**
+   * If set to the name of a 2D spectrum, assert that it is rendered (as FT contours).
+   */
+  waitFor2DSpectrumContours?: string;
+}
+
 export default class NmriumPage {
   static async create(page: Page): Promise<NmriumPage> {
     await page.goto('http://localhost:3000/#/');
@@ -30,27 +41,45 @@ export default class NmriumPage {
    * Open a demo from the sidebar.
    * @param category - The category of the demo.
    * @param name - The name of the demo.
+   * @param options
    */
-  async openDemo(category: string, name: string) {
+  async openDemo(
+    category: string,
+    name: string,
+    options: OpenDemoOptions = {},
+  ) {
     await this.page
       .getByRole('menuitem', { name: category })
       .getByText(category, { exact: true })
       .click();
     await this.page.getByRole('menuitem', { name, exact: true }).click();
+    if (options.waitFor1DSpectrum) {
+      await expect(
+        this.viewer.getOneDSpectrum(options.waitFor1DSpectrum),
+      ).toBeVisible();
+    } else if (options.waitFor2DSpectrumContours) {
+      await expect(
+        this.viewer.getTwoDSpectrumContours(options.waitFor2DSpectrumContours),
+      ).toBeVisible();
+    }
   }
 
   /**
    * Open the "Cytisine - 1H spectrum" demo.
    */
   async open1D() {
-    await this.openDemo('Cytisine', '1H spectrum');
+    await this.openDemo('Cytisine', '1H spectrum', {
+      waitFor1DSpectrum: 'Spectrum 1H_Cytisin_600MHz-R+I',
+    });
   }
 
   /**
    * Open the "Simple spectra - COSY ethylbenzene" demo.
    */
   async open2D() {
-    await this.openDemo('Simple spectra', 'COSY ethylbenzene');
+    await this.openDemo('Simple spectra', 'COSY ethylbenzene', {
+      waitFor2DSpectrumContours: 'cosy',
+    });
   }
 
   /**

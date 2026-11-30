@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import type { Info2D } from '@zakodium/nmr-types';
 import type { Spectrum2D } from '@zakodium/nmrium-core';
 import { init } from '@zakodium/nmrium-core-plugins';
 import type { NmrData2DFt } from 'cheminfo-types';
@@ -25,6 +26,7 @@ test('Datum2D', async () => {
       data: (spectrum.data as NmrData2DFt).rr,
       display: spectrum.display,
       id: '',
+      info: {} as Info2D,
     },
   );
   const negative = drawContours(
@@ -33,6 +35,7 @@ test('Datum2D', async () => {
       data: (spectrum.data as NmrData2DFt).rr,
       display: spectrum.display,
       id: '',
+      info: {} as Info2D,
     },
     true,
   );
