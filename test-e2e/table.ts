@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 /**
  * Get the body rows of a table, without the header rows.
@@ -14,21 +15,21 @@ export function getTableRows(table: Locator) {
  * columns before the requested column.
  * @param table - The table locator.
  * @param row - The index of the row in the table body. Negative indices count from the end.
- * @param column - The text of the column header.
+ * @param column - The accessible name of the column header.
  */
 export async function getTableCell(
   table: Locator,
   row: number,
   column: string,
 ) {
-  const columnHeaders = table.getByRole('columnheader');
-  await columnHeaders.first().waitFor();
-  const headers = await columnHeaders.allInnerTexts();
-  const columnIndex = headers.findIndex((header) => header.trim() === column);
-  if (columnIndex === -1) {
-    throw new Error(
-      `Column "${column}" not found in table headers: ${JSON.stringify(headers)}`,
-    );
-  }
+  const columnHeader = table.getByRole('columnheader', {
+    name: column,
+    exact: true,
+  });
+  await expect(columnHeader).toBeVisible();
+  // The column index is the number of header cells before this one.
+  const columnIndex = await columnHeader
+    .locator('xpath=preceding-sibling::*')
+    .count();
   return getTableRows(table).nth(row).getByRole('cell').nth(columnIndex);
 }
