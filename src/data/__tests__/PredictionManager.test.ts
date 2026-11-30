@@ -1,4 +1,4 @@
-import type { Logger } from 'cheminfo-types';
+import { FifoLogger } from 'fifo-logger';
 import type { PredictionBase2D } from 'nmr-processing';
 import { expect, test, vi } from 'vitest';
 
@@ -8,17 +8,6 @@ import {
   getDefaultPredictionOptions,
   isEmpty2DPrediction,
 } from '../PredictionManager.js';
-
-function createLogger() {
-  const warn = vi.fn();
-  const logger = {
-    warn,
-    info: vi.fn(),
-    error: vi.fn(),
-    debug: vi.fn(),
-  } as unknown as Logger;
-  return { logger, warn };
-}
 
 function hmbcOnlyOptions(): PredictionOptions {
   const options = getDefaultPredictionOptions();
@@ -58,20 +47,19 @@ function hmbcPredictionWithOneSignal(): PredictionBase2D {
 }
 
 test('an empty 2D prediction does not produce a spectrum', () => {
-  const { logger } = createLogger();
-
   const spectra = generateSpectra(
     { hmbc: emptyHmbcPrediction() },
     hmbcOnlyOptions(),
     '#000000',
-    logger,
+    new FifoLogger(),
   );
 
   expect(spectra).toHaveLength(0);
 });
 
 test('an empty 2D prediction warns that the spectrum is not simulated', () => {
-  const { logger, warn } = createLogger();
+  const logger = new FifoLogger();
+  const warn = vi.spyOn(logger, 'warn');
 
   generateSpectra(
     { hmbc: emptyHmbcPrediction() },
@@ -87,7 +75,8 @@ test('an empty 2D prediction warns that the spectrum is not simulated', () => {
 });
 
 test('a 2D prediction with signals still produces a spectrum', () => {
-  const { logger, warn } = createLogger();
+  const logger = new FifoLogger();
+  const warn = vi.spyOn(logger, 'warn');
 
   const spectra = generateSpectra(
     { hmbc: hmbcPredictionWithOneSignal() },
@@ -101,7 +90,8 @@ test('a 2D prediction with signals still produces a spectrum', () => {
 });
 
 test('a 2D prediction with signals still produces a spectrum even outside the 1d ranges', () => {
-  const { logger, warn } = createLogger();
+  const logger = new FifoLogger();
+  const warn = vi.spyOn(logger, 'warn');
   const options = hmbcOnlyOptions();
   // the only signal is at 1.2 ppm, far outside the requested 100-200 ppm window:
   // signals2DToZ still writes a peak, so the matrix is not all zero and the
