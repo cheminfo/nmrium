@@ -42,9 +42,7 @@ test('Matrix generation panel', async ({ page }) => {
     );
 
     await expect(
-      nmrium.page
-        .getByRole('group', { name: 'Horizontal axis' })
-        .getByTestId('axis-primary-tick-label'),
+      nmrium.viewer.horizontalAxis.getByTestId('axis-primary-tick-label'),
     ).toContainText(expectedTicks);
   });
 });

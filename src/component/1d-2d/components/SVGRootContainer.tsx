@@ -46,6 +46,9 @@ export function SVGRootContainer(props: SVGRootContainerProps) {
       id={id}
       x={x}
       y={y}
+      // Only Firefox sets this role automatically to SVG elements.
+      role="graphics-document"
+      aria-label="NMR graph"
       width={width}
       height={height}
       viewBox={viewBox}

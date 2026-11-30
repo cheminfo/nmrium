@@ -42,9 +42,9 @@ async function shiftSignal(nmrium: NmriumPage) {
   await inputLocator.selectText();
   await inputLocator.fill('100');
   await inputLocator.press('Enter');
-  const trackerLocator = nmrium.page
-    .getByRole('group', { name: 'Horizontal axis' })
-    .getByText('100', { exact: true });
+  const trackerLocator = nmrium.viewer.horizontalAxis.getByText('100', {
+    exact: true,
+  });
   await expect(trackerLocator).toHaveCount(1);
 }
 
@@ -464,14 +464,10 @@ test('2D spectra reference change', async ({ page }) => {
     await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
 
     await expect(
-      nmrium.page
-        .getByRole('group', { name: 'Horizontal axis' })
-        .getByTestId('axis-primary-tick-label'),
+      nmrium.viewer.horizontalAxis.getByTestId('axis-primary-tick-label'),
     ).toContainText(xAxisDefault.map(String));
     await expect(
-      nmrium.page
-        .getByRole('group', { name: 'Vertical axis' })
-        .getByTestId('axis-primary-tick-label'),
+      nmrium.viewer.verticalAxis.getByTestId('axis-primary-tick-label'),
     ).toContainText(yAxisDefault.map(String));
   });
 
@@ -514,14 +510,10 @@ test('2D spectra reference change', async ({ page }) => {
     const newXAxis = xAxisDefault.map((n) => String(n + xShift));
     const newYAxis = yAxisDefault.map((n) => String(n + yShift));
     await expect(
-      nmrium.page
-        .getByRole('group', { name: 'Horizontal axis' })
-        .getByTestId('axis-primary-tick-label'),
+      nmrium.viewer.horizontalAxis.getByTestId('axis-primary-tick-label'),
     ).toContainText(newXAxis);
     await expect(
-      nmrium.page
-        .getByRole('group', { name: 'Vertical axis' })
-        .getByTestId('axis-primary-tick-label'),
+      nmrium.viewer.verticalAxis.getByTestId('axis-primary-tick-label'),
     ).toContainText(newYAxis);
   });
 });

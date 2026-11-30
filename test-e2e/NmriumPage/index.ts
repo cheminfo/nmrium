@@ -203,9 +203,9 @@ export default class NmriumPage {
   }
 
   async assertOneDimensionXScaleDomain(min: number, max: number) {
-    const xTickLabels = this.page
-      .getByRole('group', { name: 'Horizontal axis', exact: true })
-      .getByTestId('axis-primary-tick-label');
+    const xTickLabels = this.viewer.horizontalAxis.getByTestId(
+      'axis-primary-tick-label',
+    );
 
     const firstTick = xTickLabels.first();
     const lastTick = xTickLabels.last();

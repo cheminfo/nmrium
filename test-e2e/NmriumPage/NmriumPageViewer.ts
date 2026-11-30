@@ -11,10 +11,33 @@ interface MoveMouseOptions {
 export class NmriumPageViewer {
   readonly page: Page;
   readonly locator: Locator;
+  readonly graph: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.locator = page.getByTestId('viewer');
+    this.locator = page.getByRole('region', {
+      name: 'NMR viewer',
+      exact: true,
+    });
+    // There is no cross-browser compatible role. Firefox sets "graphics-document", but other browsers don't.
+    this.graph = this.locator.getByRole('graphics-document' as any, {
+      name: 'NMR graph',
+      exact: true,
+    });
+  }
+
+  get horizontalAxis() {
+    return this.graph.getByRole('group', {
+      name: 'Horizontal axis',
+      exact: true,
+    });
+  }
+
+  get verticalAxis() {
+    return this.graph.getByRole('group', {
+      name: 'Vertical axis',
+      exact: true,
+    });
   }
 
   async getBoundingBox() {

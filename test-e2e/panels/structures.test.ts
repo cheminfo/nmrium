@@ -534,8 +534,7 @@ test('check callbacks count on changing structures', async ({ page }) => {
     await nmrium.page
       .getByRole('button', { name: 'Move molecule' })
       .dragTo(
-        nmrium.page
-          .getByRole('group', { name: 'Horizontal axis' })
+        nmrium.viewer.horizontalAxis
           .getByTestId('axis-primary-tick-label')
           .nth(1),
         { force: true },
