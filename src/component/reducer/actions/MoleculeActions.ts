@@ -304,6 +304,7 @@ export function handlePredictSpectraFromMolecule(
   } = action.payload;
   checkPredictions(predictedSpectra, options, molecule.molfile, logger);
   const color = generateColor({ usedColors: draft.usedColors['1d'] });
+
   const spectraIds: string[] = [];
   for (const spectrum of generateSpectra(
     predictedSpectra,
@@ -334,10 +335,7 @@ export function handlePredictSpectraFromMolecule(
     });
   }
 
-  // when each requested 2D prediction is empty
-  // the previous predictions are kept instead of being silently deleted
   if (id && spectraIds.length > 0) {
-    //save a set of the predicted spectra Ids by molecule ID in the view object in case we predict the spectra again we remove the old ones
     setPredictedSpectraReference(draft, id, spectraIds);
   }
   draft.usedColors['1d'] = draft.usedColors['1d'].filter(

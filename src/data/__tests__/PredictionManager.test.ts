@@ -6,7 +6,6 @@ import type { PredictionOptions } from '../PredictionManager.js';
 import {
   generateSpectra,
   getDefaultPredictionOptions,
-  getEmpty2DExperiments,
   isEmpty2DPrediction,
 } from '../PredictionManager.js';
 
@@ -132,16 +131,4 @@ test('isEmpty2DPrediction distinguishes empty from populated predictions', () =>
       nuclei: ['1H', '13C'],
     } as unknown as PredictionBase2D),
   ).toBe(true);
-});
-
-test('getEmpty2DExperiments reports the dropped 2D experiments only', () => {
-  expect(getEmpty2DExperiments({ hmbc: emptyHmbcPrediction() })).toStrictEqual([
-    'hmbc',
-  ]);
-  expect(
-    getEmpty2DExperiments({
-      hmbc: hmbcPredictionWithOneSignal(),
-      proton: { joinedSignals: [], signals: [] } as any,
-    }),
-  ).toStrictEqual([]);
 });
