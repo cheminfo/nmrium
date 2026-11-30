@@ -160,14 +160,7 @@ export function generateSpectra(
         case 'hsqc':
         case 'hmbc': {
           const prediction = spectrum as PredictionBase2D;
-          if (isEmpty2DPrediction(prediction)) {
-            // an all-zero 2D matrix cannot be contoured, so the spectrum is
-            // dropped here instead of breaking the whole NMRium instance
-            logger.warn(
-              `${experiment.toUpperCase()} prediction is empty: the spectrum was not simulated.`,
-            );
-            break;
-          }
+          if (isEmpty2DPrediction(prediction)) break;
           const datum = generated2DSpectrum({
             spectrum: prediction,
             options,
