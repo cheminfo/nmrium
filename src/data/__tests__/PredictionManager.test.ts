@@ -39,11 +39,22 @@ function hmbcPredictionWithOneSignal(): PredictionBase2D {
         id: 'signal-1',
         x: { delta: 1.2, diaIDs: [], atoms: [] },
         y: { delta: 20, diaIDs: [], atoms: [] },
-        peaks: [{ id: 'peak-1', x: 1.2, y: 20, z: 100 }],
+        peaks: [
+          {
+            id: 'peak-1',
+            x: 1.2,
+            y: 20,
+            z: 100,
+            minX: 1.1,
+            maxX: 1.3,
+            maxY: 20,
+            minY: 20,
+          },
+        ],
       },
     ],
     zones: [],
-  } as any;
+  } satisfies PredictionBase2D;
 }
 
 test('an empty 2D prediction does not produce a spectrum', () => {
@@ -57,7 +68,7 @@ test('an empty 2D prediction does not produce a spectrum', () => {
   expect(spectra).toHaveLength(0);
 });
 
-test('an empty 2D prediction warns that the spectrum is not simulated', () => {
+test('generateSpectra skips an empty 2D prediction without warning', () => {
   const logger = new FifoLogger();
   const warn = vi.spyOn(logger, 'warn');
 
@@ -68,10 +79,7 @@ test('an empty 2D prediction warns that the spectrum is not simulated', () => {
     logger,
   );
 
-  expect(warn).toHaveBeenCalledTimes(1);
-  expect(warn).toHaveBeenCalledWith(
-    expect.stringContaining('HMBC prediction is empty'),
-  );
+  expect(warn).not.toHaveBeenCalled();
 });
 
 test('a 2D prediction with signals still produces a spectrum', () => {
@@ -93,9 +101,7 @@ test('a 2D prediction with signals still produces a spectrum even outside the 1d
   const logger = new FifoLogger();
   const warn = vi.spyOn(logger, 'warn');
   const options = hmbcOnlyOptions();
-  // the only signal is at 1.2 ppm, far outside the requested 100-200 ppm window:
-  // signals2DToZ still writes a peak, so the matrix is not all zero and the
-  // spectrum stays renderable
+
   options['1d']['1H'] = { from: 100, to: 200 };
 
   const spectra = generateSpectra(
@@ -117,8 +123,15 @@ test('isEmpty2DPrediction distinguishes empty from populated predictions', () =>
     isEmpty2DPrediction({
       joinedSignals: [],
       signals: [],
-      zones: [{ id: 'zone-1', x: { from: 1, to: 2 }, y: { from: 10, to: 20 } }],
+      zones: [
+        {
+          id: 'zone-1',
+          x: { from: 1, to: 2 },
+          y: { from: 10, to: 20 },
+          signals: [],
+        },
+      ],
       nuclei: ['1H', '13C'],
-    } as unknown as PredictionBase2D),
+    } satisfies PredictionBase2D),
   ).toBe(true);
 });
