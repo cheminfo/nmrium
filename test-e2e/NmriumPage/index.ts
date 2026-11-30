@@ -69,7 +69,7 @@ export default class NmriumPage {
    */
   async open1D() {
     await this.openDemo('Cytisine', '1H spectrum', {
-      waitFor1DSpectrum: 'Spectrum 1H_Cytisin_600MHz-R+I',
+      waitFor1DSpectrum: '1H_Cytisin_600MHz-R+I',
     });
   }
 
