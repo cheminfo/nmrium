@@ -11,10 +11,9 @@ test('should load and display the 1D and 2D spectrum', async ({ page }) => {
   //switch to 1d
   await nmrium.getSpectraTab('1H').click();
 
-  const path = (await nmrium.page.getAttribute(
-    '#nmrSVG path.line ',
-    'd',
-  )) as string;
+  const path = (await nmrium.viewer.graph
+    .locator('path.line')
+    .getAttribute('d')) as string;
   expect(path.length).toBeGreaterThan(1000);
   expect(path).not.toContain('NaN');
 
@@ -30,7 +29,7 @@ test('check callbacks count', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
   await nmrium.openDemo('Props debug', 'Callback - Full cytisine');
-  await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+  await expect(nmrium.viewer.graph).toBeVisible();
 
   const dataCount = nmrium.page.getByTestId('data-count');
   const viewCount = nmrium.page.getByTestId('view-count');
@@ -42,10 +41,9 @@ test('check callbacks count', async ({ page }) => {
   await nmrium.getSpectraTab('1H').click();
 
   //test to 1d
-  const path = (await nmrium.page.getAttribute(
-    '#nmrSVG path.line ',
-    'd',
-  )) as string;
+  const path = (await nmrium.viewer.graph
+    .locator('path.line')
+    .getAttribute('d')) as string;
   expect(path.length).toBeGreaterThan(1000);
   expect(path).not.toContain('NaN');
 

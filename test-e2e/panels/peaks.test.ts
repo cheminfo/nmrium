@@ -119,7 +119,7 @@ test('Processed spectra peaks', async ({ page }) => {
     await nmrium.openDemo('Cytisine', 'Processed 13C FID');
 
     // Wait for the spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
   });
   await test.step('Check peaks', async () => {
     //Close spectra panel
@@ -159,7 +159,7 @@ test('Check no negative peaks in processed spectra', async ({ page }) => {
     await nmrium.openDemo('Cytisine', 'Processed 13C FID');
 
     // Wait for the spectrum to load.
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
   });
   await test.step('Check negative peaks', async () => {
     // Close spectra panel.

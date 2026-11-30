@@ -20,7 +20,7 @@ export class NmriumPageViewer {
       exact: true,
     });
     // There is no cross-browser compatible role. Firefox sets "graphics-document", but other browsers don't.
-    this.graph = this.locator.getByRole('graphics-document' as any, {
+    this.graph = this.locator.getByRole('group', {
       name: 'NMR graph',
       exact: true,
     });

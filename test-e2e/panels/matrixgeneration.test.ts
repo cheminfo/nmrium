@@ -7,7 +7,7 @@ test('Matrix generation panel', async ({ page }) => {
 
   await test.step('open 1H ethylvinylether spectrum', async () => {
     await nmrium.openDemo('Simple spectra', '1H ethylvinylether');
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
   });
 
   await test.step('activate matrix generation panel', async () => {
@@ -32,7 +32,9 @@ test('Matrix generation panel', async ({ page }) => {
 
     await panel.getByRole('button', { name: 'Apply processing' }).click();
 
-    const path = await nmrium.page.getAttribute('#nmrSVG path.line ', 'd');
+    const path = await nmrium.viewer.graph
+      .locator('path.line')
+      .getAttribute('d');
     const pointCount = path?.match(/-?\d+(?<temp1>\.\d+)?/g)?.length ?? 0;
 
     expect(pointCount / 2).toEqual(1000);

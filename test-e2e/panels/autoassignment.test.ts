@@ -9,7 +9,7 @@ test('automatic assignment panel', async ({ page }, info) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('open 1H ethylvinylether spectrum', async () => {
     await nmrium.openDemo('Simple spectra', '1H ethylvinylether');
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
   });
   await test.step('activate automatic assignment panel', async () => {
     await nmrium.openGeneralSettings();

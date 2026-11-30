@@ -168,7 +168,7 @@ test('Processed spectra filters', async ({ page }) => {
     await nmrium.openDemo('Cytisine', 'Processed 13C FID');
 
     // wait spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
   });
   await test.step('Check filters panel', async () => {
     //Open peaks panel
@@ -184,7 +184,7 @@ test('Exclusion zones', async ({ page }) => {
     await nmrium.openDemo('Multiple spectra', 'Coffee');
 
     // wait spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
 
     // select the 1H tab
     await nmrium.getSpectraTab('1H').click();

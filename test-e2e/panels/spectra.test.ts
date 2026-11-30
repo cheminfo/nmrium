@@ -163,7 +163,7 @@ test('2d spectrum', async ({ page }) => {
   await test.step('Open COSY ethylbenzene 2D spectrum', async () => {
     await nmrium.openDemo('Simple spectra', 'COSY ethylbenzene');
     // Wait the spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
 
     await nmrium.getSpectraTab('1H').click();
   });
@@ -359,7 +359,7 @@ test('show/hide spectrum', async ({ page }) => {
   await test.step('Open Coffee spectrum', async () => {
     await nmrium.openDemo('Multiple spectra', 'Coffee');
     // Wait the spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
     await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(13);
   });
   await test.step('Check hide spectra', async () => {
@@ -433,7 +433,7 @@ test('Multiple spectra analysis', async ({ page }) => {
   await test.step('Open Coffee spectrum and check 13 spectra', async () => {
     await nmrium.openDemo('Multiple spectra', 'Coffee');
     // Wait the spectrum to load
-    await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+    await expect(nmrium.viewer.graph).toBeVisible();
     await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(13);
   });
   await test.step('Check spectra colors', async () => {
@@ -482,6 +482,6 @@ test('Load JResolv', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await nmrium.openDemo('Cytisine', 'jResolv cytisine');
 
-  await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+  await expect(nmrium.viewer.graph).toBeVisible();
   await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(2);
 });
