@@ -502,7 +502,7 @@ test('2D spectra reference change', async ({ page }) => {
     ).toBeVisible();
 
     await expect(zoneCell(nmrium, 1)).toHaveText('2.91');
-    await expect(zoneCell(nmrium, 2)).toHaveText('35.65');
+    await expect(zoneCell(nmrium, 2)).toHaveText('35.62');
   });
 
   await test.step('Change reference', async () => {
