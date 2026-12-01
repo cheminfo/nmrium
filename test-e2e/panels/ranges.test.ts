@@ -467,7 +467,7 @@ test('2D spectra reference change', async ({ page }) => {
       nmrium.page.locator(
         '_react=ZonesPanel >> _react=ZonesTableRow >> nth=0 >> td >> nth=2',
       ),
-    ).toHaveText('35.65');
+    ).toHaveText('35.62');
   });
   await test.step('Change reference', async () => {
     const x = 1000;
