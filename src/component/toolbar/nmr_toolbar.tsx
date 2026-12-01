@@ -255,11 +255,19 @@ export default function NMRToolbar() {
       },
     },
     {
+      id: 'signalLinking',
+      tooltip: {
+        title: options.signalLinking.label,
+        shortcuts: ['l'],
+        description: `${!invert ? 'SHIFT + click' : 'Click'} a highlighted crossing of the two 1D traces to add a link to the active 2D spectrum.`,
+      },
+    },
+    {
       id: 'slicing',
       tooltip: {
         title: options.slicing.label,
         description:
-          'Display the horizontal and vertical slices of the selected 2D spectrum at the level of the pointer.',
+          'Display the horizontal and vertical slices of the selected 2D spectrum at the level of the pointer. Scroll over the spectrum to adjust the cut intensity in both directions.',
         link: 'https://docs.nmrium.org/30_2d-spectra/slicing',
       },
     },

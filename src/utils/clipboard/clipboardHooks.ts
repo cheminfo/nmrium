@@ -28,7 +28,9 @@ interface UseClipboardReturn {
    */
   /**
    * use write but no need do to manually ClipboardItems transform
-   * Fallback on 'writeText' mode with text state
+   * 'text/html' is always written with a 'text/plain' version derived from it,
+   * so the copy pastes into a plain-text field as well as a rich-text editor.
+   * Fallback on 'writeText' mode with text state (the plain text for HTML)
    * @param data
    * @param type a mime type default to 'text/plain'
    */
@@ -142,13 +144,17 @@ export function useClipboard(): UseClipboardReturn {
         }
       },
       async rawWriteWithType(data: string, type = 'text/plain') {
+        const text = type === 'text/html' ? htmlToText(data) : data;
         try {
-          const item = new ClipboardItem({
+          const blobs: Record<string, Blob> = {
             [type]: new Blob([data], { type }),
-          });
-          return await navigator.clipboard.write([item]);
+          };
+          if (type === 'text/html') {
+            blobs['text/plain'] = new Blob([text], { type: 'text/plain' });
+          }
+          return await navigator.clipboard.write([new ClipboardItem(blobs)]);
         } catch {
-          setText(data);
+          setText(text);
           setShouldFallback('writeText');
         }
       },
@@ -171,4 +177,8 @@ export function useClipboard(): UseClipboardReturn {
     blobs,
     cleanShouldFallback,
   };
+}
+
+function htmlToText(html: string): string {
+  return new DOMParser().parseFromString(html, 'text/html').body.textContent;
 }
