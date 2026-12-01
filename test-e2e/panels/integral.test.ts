@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import NmriumPage from '../NmriumPage/index.js';
 import type { BoundingBox } from '../playwright_types.js';
+import { expectPathToBeDrawn } from '../svg.ts';
 
 async function addIntegral(
   nmrium: NmriumPage,
@@ -16,14 +17,10 @@ async function addIntegral(
   });
 
   // Should have integral with at least 1000 points
-  const path = (await nmrium.page
-    .getByTestId('integral')
-    .nth(childIndex)
-    .locator('path')
-    .first()
-    .getAttribute('d')) as string;
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
+  await expect(nmrium.page.getByTestId('integral')).toHaveCount(childIndex + 1);
+  await expectPathToBeDrawn(
+    nmrium.page.getByTestId('integral').nth(childIndex).locator('path').first(),
+  );
 }
 
 async function resizeIntegral(nmrium: NmriumPage) {

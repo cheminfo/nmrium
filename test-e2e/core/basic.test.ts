@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import NmriumPage from '../NmriumPage/index.js';
+import { expectPathToBeDrawn } from '../svg.ts';
 
 test('should load and display the 1D and 2D spectrum', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
@@ -11,11 +12,9 @@ test('should load and display the 1D and 2D spectrum', async ({ page }) => {
   //switch to 1d
   await nmrium.getSpectraTab('1H').click();
 
-  const path = (await nmrium.viewer.graph
-    .locator('path.line')
-    .getAttribute('d')) as string;
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.viewer.oneDData.getByTestId('spectrum-line'),
+  );
 
   //switch to 2d
   await nmrium.getSpectraTab('1H,1H').click();
@@ -41,11 +40,9 @@ test('check callbacks count', async ({ page }) => {
   await nmrium.getSpectraTab('1H').click();
 
   //test to 1d
-  const path = (await nmrium.viewer.graph
-    .locator('path.line')
-    .getAttribute('d')) as string;
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.viewer.oneDData.getByTestId('spectrum-line'),
+  );
 
   await expect(dataCount).toContainText('0');
   await expect(viewCount).toContainText(/[3-7]/);

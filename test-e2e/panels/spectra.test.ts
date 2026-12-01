@@ -437,7 +437,7 @@ test('Multiple spectra analysis', async ({ page }) => {
     await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(13);
   });
   await test.step('Check spectra colors', async () => {
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
+    await nmrium.expectNumberOfDistinctColors(13);
   });
   await test.step('Check Recolour based on spectrum name', async () => {
     await nmrium
@@ -450,7 +450,7 @@ test('Multiple spectra analysis', async ({ page }) => {
         exact: true,
       })
       .click();
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
+    await nmrium.expectNumberOfDistinctColors(13);
   });
   await test.step('Check recolour based on pulse', async () => {
     await nmrium
@@ -463,7 +463,7 @@ test('Multiple spectra analysis', async ({ page }) => {
         exact: true,
       })
       .click();
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(1);
+    await nmrium.expectNumberOfDistinctColors(1);
   });
   await test.step('Check again recolour based on spectrum name', async () => {
     await nmrium
@@ -476,7 +476,7 @@ test('Multiple spectra analysis', async ({ page }) => {
         exact: true,
       })
       .click();
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
+    await nmrium.expectNumberOfDistinctColors(13);
   });
   await test.step('Check recolour based on solvent', async () => {
     await nmrium
@@ -489,13 +489,13 @@ test('Multiple spectra analysis', async ({ page }) => {
         exact: true,
       })
       .click();
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(1);
+    await nmrium.expectNumberOfDistinctColors(1);
   });
   await test.step('Check Recolour BarButton', async () => {
     await nmrium
       .getPanelToolbarButton('spectraPanel', 'Default spectra recoloring')
       .click();
-    expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
+    await nmrium.expectNumberOfDistinctColors(13);
   });
 });
 test('Load JResolv', async ({ page }) => {

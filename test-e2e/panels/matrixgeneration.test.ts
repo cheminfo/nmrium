@@ -32,12 +32,16 @@ test('Matrix generation panel', async ({ page }) => {
 
     await panel.getByRole('button', { name: 'Apply processing' }).click();
 
-    const path = await nmrium.viewer.graph
-      .locator('path.line')
-      .getAttribute('d');
-    const pointCount = path?.match(/-?\d+(?<temp1>\.\d+)?/g)?.length ?? 0;
-
-    expect(pointCount / 2).toEqual(1000);
+    // Wait for the processed spectrum to be drawn with the new number of points.
+    await expect
+      .poll(async () => {
+        const path = await nmrium.viewer.oneDData
+          .getByTestId('spectrum-line')
+          .getAttribute('d');
+        const coordinates = path?.match(/-?\d+(?<temp1>\.\d+)?/g) ?? [];
+        return coordinates.length / 2;
+      })
+      .toBe(1000);
 
     const expectedTicks = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(
       String,

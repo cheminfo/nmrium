@@ -1,6 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { test } from '@playwright/test';
 
 import NmriumPage from '../NmriumPage/index.js';
+import { expectPathToBeDrawn } from '../svg.ts';
 
 test('Slicing too should show 1d (horizontal and vertical) traces', async ({
   page,
@@ -12,19 +13,17 @@ test('Slicing too should show 1d (horizontal and vertical) traces', async ({
 
   await nmrium.viewer.moveMouse({ x: 200, y: 200 });
 
-  const horizontalPath = (await nmrium.page
-    .getByRole('img', { name: 'Horizontal slice' })
-    .locator('path')
-    .first()
-    .getAttribute('d')) as string;
-  expect(horizontalPath.length).toBeGreaterThan(1000);
-  expect(horizontalPath).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.page
+      .getByRole('img', { name: 'Horizontal slice' })
+      .locator('path')
+      .first(),
+  );
 
-  const verticalPath = (await nmrium.page
-    .getByRole('img', { name: 'Vertical slice' })
-    .locator('path')
-    .first()
-    .getAttribute('d')) as string;
-  expect(verticalPath.length).toBeGreaterThan(1000);
-  expect(verticalPath).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.page
+      .getByRole('img', { name: 'Vertical slice' })
+      .locator('path')
+      .first(),
+  );
 });

@@ -86,9 +86,8 @@ async function addPeaks(nmrium: NmriumPage, { keyboard = false } = {}) {
     .getByRole('button', { name: 'Apply to 1 spectra' })
     .click();
 
-  await expect(
-    nmrium.getFiltersList().getByText('Baseline correction'),
-  ).toBeVisible();
+  // Wait for the peaks to be picked.
+  await expect(nmrium.page.getByTestId('peak-annotation')).not.toHaveCount(0);
 }
 
 async function checkPeakNumber(nmrium: NmriumPage, number: number) {
