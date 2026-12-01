@@ -31,37 +31,35 @@ async function resizeIntegral(nmrium: NmriumPage) {
 
   const {
     x,
+    y,
     height,
-    width: DragElementWidth,
+    width: dragElementWidth,
   } = (await rightResizer.boundingBox()) as BoundingBox;
-  await nmrium.page.mouse.move(x + DragElementWidth / 2, height / 2, {
-    steps: 15,
-  });
+  const handleX = x + dragElementWidth / 2;
+  const handleY = y + height / 2;
+  await nmrium.page.mouse.move(handleX, handleY, { steps: 15 });
 
   await nmrium.page.mouse.down({ button: 'left' });
 
-  await nmrium.page.mouse.move(x + DragElementWidth / 2 + 20, height / 2, {
-    steps: 15,
-  });
+  await nmrium.page.mouse.move(handleX + 20, handleY, { steps: 15 });
   await nmrium.page.mouse.up();
-
-  const path = (await nmrium.page
-    .getByTestId('integral')
-    .first()
-    .locator('path')
-    .first()
-    .getAttribute('d')) as string;
-
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
 
   const container = nmrium.page
     .getByTestId('integral')
     .first()
     .locator('rect')
     .first();
-  const { width } = (await container.boundingBox()) as BoundingBox;
-  expect(width).toBe(41);
+  // Wait for the integral to be rendered with its new size.
+  await expect
+    .poll(async () => {
+      const boundingBox = await container.boundingBox();
+      return boundingBox?.width;
+    })
+    .toBe(41);
+
+  await expectPathToBeDrawn(
+    nmrium.page.getByTestId('integral').first().locator('path').first(),
+  );
 }
 
 async function deleteIntegral(nmrium: NmriumPage) {

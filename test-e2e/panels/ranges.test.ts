@@ -30,6 +30,21 @@ function zoneCell(nmrium: NmriumPage, index: 1 | 2) {
     .nth(index);
 }
 
+/**
+ * Edit the chemical shift of the first zone in the zones table.
+ * @param nmrium - The NMRium page.
+ * @param index - 1 for the F2 (direct) dimension, 2 for the F1 (indirect) dimension.
+ * @param value - The new chemical shift.
+ */
+async function editZoneCell(nmrium: NmriumPage, index: 1 | 2, value: number) {
+  const cell = zoneCell(nmrium, index);
+  // Clicking on the cell replaces its text with an input.
+  await cell.click();
+  const input = cell.getByRole('spinbutton');
+  await input.fill(String(value));
+  await input.press('Enter');
+}
+
 async function shiftSignal(nmrium: NmriumPage) {
   const signalColumnLocator = await getTableCell(
     nmrium.getPanel('rangesPanel').getByRole('table'),
@@ -67,19 +82,18 @@ async function resizeRange(nmrium: NmriumPage) {
 
   const {
     x,
+    y,
     height,
-    width: DragElementWidth,
+    width: dragElementWidth,
   } = (await rightResizer.boundingBox()) as BoundingBox;
+  const handleX = x + dragElementWidth / 2;
+  const handleY = y + height / 2;
 
-  await nmrium.page.mouse.move(x + DragElementWidth / 2, height / 2, {
-    steps: 15,
-  });
+  await nmrium.page.mouse.move(handleX, handleY, { steps: 15 });
 
   await nmrium.page.mouse.down({ button: 'left' });
 
-  await nmrium.page.mouse.move(x + DragElementWidth / 2 + 10, height / 2, {
-    steps: 15,
-  });
+  await nmrium.page.mouse.move(handleX + 10, handleY, { steps: 15 });
   await nmrium.page.mouse.up();
 
   const greenArea = nmrium.page
@@ -88,10 +102,12 @@ async function resizeRange(nmrium: NmriumPage) {
     .locator('rect')
     .nth(0);
 
-  const { width } = (await greenArea.boundingBox()) as BoundingBox;
-
-  expect(width).toBeGreaterThan(19);
-  expect(width).toBeLessThanOrEqual(22);
+  // Wait for the range to be rendered with its new size.
+  await expect(async () => {
+    const { width } = (await greenArea.boundingBox()) as BoundingBox;
+    expect(width).toBeGreaterThan(19);
+    expect(width).toBeLessThanOrEqual(22);
+  }).toPass();
 }
 
 async function deleteRange(nmrium: NmriumPage) {
@@ -149,9 +165,7 @@ test('Automatic ranges detection should work', async ({ page }) => {
     .getByRole('button', { name: 'Auto ranges picking', exact: true })
     .click();
 
-  expect(await nmrium.page.getByTestId('range').count()).toBeGreaterThanOrEqual(
-    10,
-  );
+  await expect(nmrium.page.getByTestId('range')).toHaveCount(10);
   const ranges = getTableRows(
     nmrium.getPanel('rangesPanel').getByRole('table'),
   );
@@ -254,9 +268,9 @@ test('Multiplicity should be visible', async ({ page }) => {
     ).toBeVisible();
 
     // Check multiplicity tree is visible.
-    expect(
-      await nmrium.page.getByTestId('multiplicity-tree').count(),
-    ).toBeGreaterThan(0);
+    await expect(nmrium.page.getByTestId('multiplicity-tree')).not.toHaveCount(
+      0,
+    );
   });
 
   await test.step('Check that multiplicity tree btn save state', async () => {
@@ -341,17 +355,15 @@ test('Range state', async ({ page }) => {
       ),
     ).toHaveAttribute('aria-pressed', 'true');
     // Check peaks within ranges are visible
-    expect(
-      await nmrium.page.getByTestId('range-peak-annotation').count(),
-    ).toBeGreaterThan(0);
+    await expect(
+      nmrium.page.getByTestId('range-peak-annotation'),
+    ).not.toHaveCount(0);
     // Check integrals within ranges are visible
-    expect(
-      await nmrium.page.getByTestId('range-integral').count(),
-    ).toBeGreaterThan(0);
+    await expect(nmrium.page.getByTestId('range-integral')).not.toHaveCount(0);
     // Check multiplicity tree is visible
-    expect(
-      await nmrium.page.getByTestId('multiplicity-tree').count(),
-    ).toBeGreaterThan(0);
+    await expect(nmrium.page.getByTestId('multiplicity-tree')).not.toHaveCount(
+      0,
+    );
   });
   await test.step('Check that first spectrum range state saved', async () => {
     // Change spectra
@@ -375,17 +387,15 @@ test('Range state', async ({ page }) => {
     ).toHaveAttribute('aria-pressed', 'true');
 
     // Check range peaks
-    expect(
-      await nmrium.page.getByTestId('range-peak-annotation').count(),
-    ).toBeGreaterThan(0);
+    await expect(
+      nmrium.page.getByTestId('range-peak-annotation'),
+    ).not.toHaveCount(0);
     // Check range integrals
-    expect(
-      await nmrium.page.getByTestId('range-integral').count(),
-    ).toBeGreaterThan(0);
+    await expect(nmrium.page.getByTestId('range-integral')).not.toHaveCount(0);
     // Check multiplicity tree is visible
-    expect(
-      await nmrium.page.getByTestId('multiplicity-tree').count(),
-    ).toBeGreaterThan(0);
+    await expect(nmrium.page.getByTestId('multiplicity-tree')).not.toHaveCount(
+      0,
+    );
   });
 });
 
@@ -498,15 +508,8 @@ test('2D spectra reference change', async ({ page }) => {
   await test.step('Change reference', async () => {
     const x = 1000;
     const y = 2000;
-    await zoneCell(nmrium, 1).click();
-
-    await nmrium.page.keyboard.type(x.toString());
-    await nmrium.page.keyboard.press('Enter');
-
-    await zoneCell(nmrium, 2).click();
-
-    await nmrium.page.keyboard.type(y.toString());
-    await nmrium.page.keyboard.press('Enter');
+    await editZoneCell(nmrium, 1, x);
+    await editZoneCell(nmrium, 2, y);
 
     await expect(zoneCell(nmrium, 1)).toHaveText(x.toFixed(2));
     await expect(zoneCell(nmrium, 2)).toHaveText(y.toFixed(2));
