@@ -242,19 +242,22 @@ export default class NmriumPage {
     await expect(lastTick).toHaveText(max.toString());
   }
 
-  async getNumberOfDistinctColors() {
-    const linesLocator = this.page.getByTestId('spectrum-line');
-    // Get all lines from the locator.
-    const lines = await linesLocator.all();
-    // Get all colours from lines.
-    const colors = await Promise.all(
-      lines.map(async (line) => {
-        return line.getAttribute('stroke');
-      }),
-    );
-    // remove duplicates
-    const distinctColors = Array.from(new Set(colors));
-    return distinctColors.length;
+  /**
+   * Assert the number of distinct colors of the spectra lines.
+   * @param expected - The expected number of distinct colors.
+   */
+  async expectNumberOfDistinctColors(expected: number) {
+    await expect
+      .poll(() =>
+        this.page
+          .getByTestId('spectrum-line')
+          // Read all the colors at once, so they come from the same render.
+          .evaluateAll(
+            (lines) =>
+              new Set(lines.map((line) => line.getAttribute('stroke'))).size,
+          ),
+      )
+      .toBe(expected);
   }
 
   async applyPhaseCorrection(
