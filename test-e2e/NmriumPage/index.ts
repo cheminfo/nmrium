@@ -329,15 +329,25 @@ export default class NmriumPage {
 
   async saveWorkspaceModal(name: string) {
     // Save changes.
-    await this.page.click('div[role="dialog"] >> text=Apply and Save');
+    await this.page
+      .getByRole('dialog', { name: 'General settings', exact: true })
+      .getByRole('button', { name: 'Apply and Save', exact: true })
+      .click();
+
+    const saveWorkspaceDialog = this.page.getByRole('dialog', {
+      name: 'Save workspace',
+      exact: true,
+    });
 
     // Enter a name for the workspace.
-    await this.page.locator('input[name="workspaceName"]').fill(name);
+    await saveWorkspaceDialog
+      .getByRole('textbox', { name: 'New Workspace name' })
+      .fill(name);
 
     // Save the user workspace.
-    await this.page.click(
-      'div[role="dialog"] >> button:has-text("Save workspace")',
-    );
+    await saveWorkspaceDialog
+      .getByRole('button', { name: 'Save workspace', exact: true })
+      .click();
     await this.dismissAlert('Preferences saved');
   }
 
