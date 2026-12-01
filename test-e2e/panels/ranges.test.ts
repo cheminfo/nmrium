@@ -144,7 +144,10 @@ test('Automatic ranges detection should work', async ({ page }) => {
   await nmrium.clickNMRViewerTool('rangePicking');
 
   //apply auto ranges detection
-  await nmrium.page.click('text=Auto ranges picking');
+  await nmrium
+    .getToolOptions()
+    .getByRole('button', { name: 'Auto ranges picking', exact: true })
+    .click();
 
   expect(await nmrium.page.getByTestId('range').count()).toBeGreaterThanOrEqual(
     10,
@@ -225,7 +228,10 @@ test('Multiplicity should be visible', async ({ page }) => {
     await nmrium.clickNMRViewerTool('rangePicking');
 
     //apply auto ranges detection
-    await nmrium.page.click('text=Auto ranges picking');
+    await nmrium
+      .getToolOptions()
+      .getByRole('button', { name: 'Auto ranges picking', exact: true })
+      .click();
   });
 
   await test.step('Check multiplicity tree tool', async () => {

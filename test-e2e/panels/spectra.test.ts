@@ -444,7 +444,12 @@ test('Multiple spectra analysis', async ({ page }) => {
       .getSpectraTable()
       .getByRole('columnheader', { name: 'Spectrum Name', exact: true })
       .click({ button: 'right' });
-    await nmrium.page.click('text="Recolor based on distinct value"');
+    await nmrium.page
+      .getByRole('menuitem', {
+        name: 'Recolor based on distinct value',
+        exact: true,
+      })
+      .click();
     expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
   });
   await test.step('Check recolour based on pulse', async () => {
@@ -452,7 +457,12 @@ test('Multiple spectra analysis', async ({ page }) => {
       .getSpectraTable()
       .getByRole('columnheader', { name: 'Pulse', exact: true })
       .click({ button: 'right' });
-    await nmrium.page.click('text="Recolor based on distinct value"');
+    await nmrium.page
+      .getByRole('menuitem', {
+        name: 'Recolor based on distinct value',
+        exact: true,
+      })
+      .click();
     expect(await nmrium.getNumberOfDistinctColors()).toBe(1);
   });
   await test.step('Check again recolour based on spectrum name', async () => {
@@ -460,7 +470,12 @@ test('Multiple spectra analysis', async ({ page }) => {
       .getSpectraTable()
       .getByRole('columnheader', { name: 'Spectrum Name', exact: true })
       .click({ button: 'right' });
-    await nmrium.page.click('text="Recolor based on distinct value"');
+    await nmrium.page
+      .getByRole('menuitem', {
+        name: 'Recolor based on distinct value',
+        exact: true,
+      })
+      .click();
     expect(await nmrium.getNumberOfDistinctColors()).toBe(13);
   });
   await test.step('Check recolour based on solvent', async () => {
@@ -468,7 +483,12 @@ test('Multiple spectra analysis', async ({ page }) => {
       .getSpectraTable()
       .getByRole('columnheader', { name: 'Solvent', exact: true })
       .click({ button: 'right' });
-    await nmrium.page.click('text="Recolor based on distinct value"');
+    await nmrium.page
+      .getByRole('menuitem', {
+        name: 'Recolor based on distinct value',
+        exact: true,
+      })
+      .click();
     expect(await nmrium.getNumberOfDistinctColors()).toBe(1);
   });
   await test.step('Check Recolour BarButton', async () => {
