@@ -29,8 +29,8 @@ export default function detectSignals(
   if (!corrected) return [];
 
   const { data: detectionData, baselineAt } = corrected;
-  const fromIndex = 0;
-  const toIndex = detectionData.x.length - 1;
+  const fromIndex = indices.fromIndex;
+  const toIndex = indices.toIndex;
   const noiseLevel = xAbsoluteMedian(data.y) * RANGE_PEAK_NOISE_FACTOR;
   const maxPoint = xyMaxYPoint(detectionData, { fromIndex, toIndex });
 
@@ -39,8 +39,6 @@ export default function detectSignals(
   const signals =
     toIndex <= 16 || toIndex >= MAX_LENGTH
       ? detectSignalsByAutoRangesPicking(detectionData, {
-          from: detectionData.x[fromIndex],
-          to: detectionData.x[toIndex],
           frequency,
           nucleus,
           noiseLevel,
@@ -105,8 +103,6 @@ function correctRangeBaseline(
 }
 
 interface DetectSignalsByAutoRangesPickingOptions {
-  from: number;
-  to: number;
   frequency: number;
   nucleus: string;
   noiseLevel: number;
@@ -117,8 +113,9 @@ function detectSignalsByAutoRangesPicking(
   data: DataXY<Float64Array>,
   options: DetectSignalsByAutoRangesPickingOptions,
 ) {
-  const { from, to, frequency, nucleus, noiseLevel, logger } = options;
-  const frequencyCluster = (to - from) * frequency;
+  const { frequency, nucleus, noiseLevel, logger } = options;
+  const frequencyCluster =
+    Math.abs(data.x[0] - (data.x.at(-1) ?? 0)) * frequency;
   const ranges = xyAutoRangesPicking(data, {
     logger,
     peakPicking: {
@@ -126,8 +123,6 @@ function detectSignalsByAutoRangesPicking(
         windowSize: 7,
         polynomial: 3,
       },
-      to,
-      from,
       frequency,
       noiseLevel,
       broadRatio: 0.0025,

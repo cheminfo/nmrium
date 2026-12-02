@@ -26,18 +26,9 @@ export function detectSignalsByMultipletAnalysis(
   data: DataXY<Float64Array>,
   options: DetectSignalsByMultipletAnalysisOptions,
 ) {
-  const { fromIndex, toIndex, frequency, noiseLevel } = options;
-  const dataRoi = {
-    x: data.x.slice(fromIndex, toIndex),
-    y: data.y.slice(fromIndex, toIndex),
-  };
-  const from = data.x[fromIndex];
-  const to = data.x[toIndex];
-  const widthHz = (to - from) * frequency;
+  const { frequency, noiseLevel } = options;
 
   const peaks = xyAutoPeaksPicking(data, {
-    from,
-    to,
     frequency,
     noiseLevel,
     minMaxRatio: 0.1,
@@ -62,11 +53,11 @@ export function detectSignalsByMultipletAnalysis(
 
   const initialWidth = Math.abs(peaks[0].x - (peaks.at(-1) || peaks[0]).x);
   const { logs, optimizedPeaks } = optimizePeaksWithLogs(
-    dataRoi,
+    data,
     [
       {
         x: cs,
-        y: xMaxValue(dataRoi.y),
+        y: xMaxValue(data.y),
         width: initialWidth,
         parameters: {
           width: { max: initialWidth * 4, min: initialWidth * 0.8 },
@@ -94,10 +85,11 @@ export function detectSignalsByMultipletAnalysis(
     }
   }
 
+  const widthHz = ((data.x.at(-1) ?? 0) - data.x[0]) * frequency;
   const result = xreimMultipletAnalysis(
     {
-      x: dataRoi.x,
-      re: dataRoi.y,
+      x: data.x,
+      re: data.y,
     },
     {
       autoPhase: true,
