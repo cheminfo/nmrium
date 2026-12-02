@@ -2,6 +2,7 @@ import type { DataXY, Logger } from 'cheminfo-types';
 import {
   xAbsoluteMedian,
   xGetFromToIndex,
+  xMinMaxValues,
   xyMaxYPoint,
 } from 'ml-spectra-processing';
 import { xyAutoRangesPicking } from 'nmr-processing';
@@ -32,7 +33,8 @@ export default function detectSignals(
   const fromIndex = indices.fromIndex;
   const toIndex = indices.toIndex;
   const noiseLevel = xAbsoluteMedian(data.y) * RANGE_PEAK_NOISE_FACTOR;
-  const maxPoint = xyMaxYPoint(detectionData, { fromIndex, toIndex });
+
+  const maxPoint = xyMaxYPoint(detectionData);
 
   if (maxPoint.y <= noiseLevel) return [];
 
@@ -84,22 +86,47 @@ function correctRangeBaseline(
   const lastX = data.x[toIndex];
   const firstY = data.y[fromIndex];
   const lastY = data.y[toIndex];
-  if (
-    !(lastX > firstX) ||
-    !Number.isFinite(firstY) ||
-    !Number.isFinite(lastY)
-  ) {
-    return undefined;
-  }
+
   const endpointLineAt = (x: number) =>
     firstY + ((x - firstX) / (lastX - firstX)) * (lastY - firstY);
   const x = data.x.subarray(fromIndex, toIndex + 1);
-  const y = data.y
-    .subarray(fromIndex, toIndex + 1)
-    .map((value, i) => value - endpointLineAt(x[i]));
+  const rawY = data.y.subarray(fromIndex, toIndex + 1);
 
-  const baselineAt = (x: number) => endpointLineAt(x);
-  return { data: { x, y }, baselineAt };
+  if (hasPointsOnBothSidesOfLine(rawY, x, endpointLineAt)) {
+    return { data: { x, y: rawY }, baselineAt: () => 0 };
+  }
+
+  const y = rawY.map((value, i) => value - endpointLineAt(x[i]));
+
+  return { data: { x, y }, baselineAt: endpointLineAt };
+}
+
+/**
+ * Returns true only when the range holds points on both sides of the line.
+ */
+function hasPointsOnBothSidesOfLine(
+  y: Float64Array,
+  x: Float64Array,
+  lineAt: (x: number) => number,
+) {
+  const tolerance = getYRange(y) * 1e-9;
+  let above = false;
+  let below = false;
+  for (let i = 0; i < y.length; i++) {
+    const residual = y[i] - lineAt(x[i]);
+    if (residual > tolerance) {
+      above = true;
+    } else if (residual < -tolerance) {
+      below = true;
+    }
+    if (above && below) return true;
+  }
+  return false;
+}
+
+function getYRange(y: Float64Array) {
+  const { min, max } = xMinMaxValues(y);
+  return max - min;
 }
 
 interface DetectSignalsByAutoRangesPickingOptions {
@@ -138,7 +165,11 @@ function detectSignalsByAutoRangesPicking(
       clean: 0.5,
     },
   });
-  return ranges
-    .flatMap((r) => r.signals || [])
-    .map((s) => ({ multiplicity: '', js: [], ...s }));
+  const signals = [];
+  for (const range of ranges) {
+    for (const signal of range.signals || []) {
+      signals.push({ multiplicity: '', js: [], ...signal });
+    }
+  }
+  return signals;
 }
