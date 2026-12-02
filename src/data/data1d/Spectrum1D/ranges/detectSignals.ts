@@ -24,22 +24,29 @@ export default function detectSignals(
   options: DetectSignalsOptions,
 ) {
   const { from, to, frequency, nucleus, logger } = options;
+  const indices = xGetFromToIndex(data.x, { from, to });
+  const corrected = correctRangeBaseline(data, indices);
+  if (!corrected) return [];
 
-  const { fromIndex, toIndex } = xGetFromToIndex(data.x, { from, to });
+  const { data: detectionData, baselineAt } = corrected;
+  const fromIndex = 0;
+  const toIndex = detectionData.x.length - 1;
   const noiseLevel = xAbsoluteMedian(data.y) * RANGE_PEAK_NOISE_FACTOR;
-  const size = toIndex - fromIndex;
+  const maxPoint = xyMaxYPoint(detectionData, { fromIndex, toIndex });
+
+  if (maxPoint.y <= noiseLevel) return [];
 
   const signals =
-    size <= 16 || size >= MAX_LENGTH
-      ? detectSignalsByAutoRangesPicking(data, {
-          from,
-          to,
+    toIndex <= 16 || toIndex >= MAX_LENGTH
+      ? detectSignalsByAutoRangesPicking(detectionData, {
+          from: detectionData.x[fromIndex],
+          to: detectionData.x[toIndex],
           frequency,
           nucleus,
           noiseLevel,
           logger,
         })
-      : detectSignalsByMultipletAnalysis(data, {
+      : detectSignalsByMultipletAnalysis(detectionData, {
           fromIndex,
           toIndex,
           frequency,
@@ -47,32 +54,54 @@ export default function detectSignals(
         });
 
   if (signals.length > 0) {
+    for (const signal of signals) {
+      for (const peak of signal.peaks || []) {
+        peak.y += baselineAt(peak.x);
+      }
+    }
     return signals;
   }
 
-  // The range may be too narrow (or its signals too weak) for the multiplet
-  // analysis. When there is something above the baseline inside it, the point
-  // of maximum intensity is reported as a signal of unknown multiplicity, so
-  // that the range is never left without a signal. A range that only contains
-  // noise stays empty.
-  const maxPoint = xyMaxYPoint(data, { fromIndex, toIndex });
-  if (maxPoint.y > noiseLevel) {
-    logger?.warn(
-      'No signal could be detected inside the range: it may be too narrow or its signals too weak for the multiplet analysis. The point of maximum intensity is used as signal.',
-    );
-    return [
-      {
-        delta: maxPoint.x,
-        multiplicity: '',
-        kind: 'signal' as const,
-        js: [],
-        diaIDs: [],
-        peaks: [],
-      },
-    ];
-  }
+  logger?.warn(
+    'No signal could be detected inside the range: it may be too narrow or its signals too weak for the multiplet analysis. The point of maximum intensity is used as signal.',
+  );
 
-  return signals;
+  return [
+    {
+      delta: maxPoint.x,
+      multiplicity: '',
+      kind: 'signal' as const,
+      js: [],
+      diaIDs: [],
+      peaks: [],
+    },
+  ];
+}
+
+function correctRangeBaseline(
+  data: DataXY<Float64Array>,
+  { fromIndex, toIndex }: { fromIndex: number; toIndex: number },
+) {
+  const firstX = data.x[fromIndex];
+  const lastX = data.x[toIndex];
+  const firstY = data.y[fromIndex];
+  const lastY = data.y[toIndex];
+  if (
+    !(lastX > firstX) ||
+    !Number.isFinite(firstY) ||
+    !Number.isFinite(lastY)
+  ) {
+    return undefined;
+  }
+  const endpointLineAt = (x: number) =>
+    firstY + ((x - firstX) / (lastX - firstX)) * (lastY - firstY);
+  const x = data.x.subarray(fromIndex, toIndex + 1);
+  const y = data.y
+    .subarray(fromIndex, toIndex + 1)
+    .map((value, i) => value - endpointLineAt(x[i]));
+
+  const baselineAt = (x: number) => endpointLineAt(x);
+  return { data: { x, y }, baselineAt };
 }
 
 interface DetectSignalsByAutoRangesPickingOptions {
