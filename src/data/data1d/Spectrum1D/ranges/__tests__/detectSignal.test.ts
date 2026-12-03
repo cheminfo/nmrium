@@ -1,4 +1,4 @@
-import { rangesToXY } from 'nmr-processing';
+import { generateSpectrum } from 'spectrum-generator';
 import { expect, test } from 'vitest';
 
 import detectSignals from '../detectSignals.js';
@@ -7,6 +7,12 @@ const from = 0.98;
 const to = 1.02;
 const frequency = 400;
 const BASELINE_PAD = 0.1;
+
+const DELTA = 1; // ppm, chemical shift of the multiplet
+const COUPLING = 7.2; // Hz
+const LINE_WIDTH = 0.002; // ppm, half-height width of one line
+const AMPLITUDE = 1e5; // intensity of the outer lines (the central one is twice)
+const NB_POINTS = 2048;
 
 test('lineBroadening: simple x, re, im to 1 Hz exp.', () => {
   const data = generateTriplet({});
@@ -68,31 +74,27 @@ function generateTriplet({
 }: {
   offset?: number;
   rise?: number;
-  sign?: number;
 }) {
-  const { x, y } = rangesToXY(
+  const xStart = from - BASELINE_PAD;
+  const xEnd = to + BASELINE_PAD;
+  // A coupling of 7.2 Hz splits the triplet in lines 7.2 / 400 ppm apart.
+  const splitting = COUPLING / frequency;
+
+  return generateSpectrum(
     [
-      {
-        from,
-        to,
-        signals: [
-          {
-            delta: 1,
-            multiplicity: 't',
-            js: [{ coupling: 7.2, multiplicity: 't' }],
-          },
-        ],
-      },
+      { x: DELTA - splitting, y: AMPLITUDE },
+      { x: DELTA, y: 2 * AMPLITUDE },
+      { x: DELTA + splitting, y: AMPLITUDE },
     ],
     {
-      from: from - BASELINE_PAD,
-      to: to + BASELINE_PAD,
-      nbPoints: 2048,
-      frequency,
+      generator: {
+        from: xStart,
+        to: xEnd,
+        nbPoints: NB_POINTS,
+        shape: { kind: 'lorentzian' },
+      },
+      peakOptions: { width: LINE_WIDTH },
+      baseline: (x) => offset + (rise * (x - xStart)) / (xEnd - xStart),
     },
   );
-  for (let i = 0; i < y.length; i++) {
-    y[i] = y[i] + offset + (rise * i) / (y.length - 1);
-  }
-  return { x, y };
 }
