@@ -30,16 +30,15 @@ export default function detectSignals(
   if (!corrected) return [];
 
   const { data: detectionData, baselineAt } = corrected;
-  const fromIndex = indices.fromIndex;
-  const toIndex = indices.toIndex;
   const noiseLevel = xAbsoluteMedian(data.y) * RANGE_PEAK_NOISE_FACTOR;
 
   const maxPoint = xyMaxYPoint(detectionData);
 
   if (maxPoint.y <= noiseLevel) return [];
 
+  const size = detectionData.x.length;
   const signals =
-    toIndex <= 16 || toIndex >= MAX_LENGTH
+    size <= 16 || size >= MAX_LENGTH
       ? detectSignalsByAutoRangesPicking(detectionData, {
           frequency,
           nucleus,
@@ -47,8 +46,6 @@ export default function detectSignals(
           logger,
         })
       : detectSignalsByMultipletAnalysis(detectionData, {
-          fromIndex,
-          toIndex,
           frequency,
           noiseLevel,
         });

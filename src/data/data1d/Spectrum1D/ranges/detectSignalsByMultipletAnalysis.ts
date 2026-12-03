@@ -12,8 +12,6 @@ import {
 } from 'nmr-processing';
 
 interface DetectSignalsByMultipletAnalysisOptions {
-  fromIndex: number;
-  toIndex: number;
   frequency: number;
   /**
    * Baseline noise of the whole spectrum. It replaces the cutoff that
