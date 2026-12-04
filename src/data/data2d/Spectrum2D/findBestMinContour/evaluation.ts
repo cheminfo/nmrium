@@ -126,7 +126,7 @@ export function evaluateThreshold(
   contourRatio: number,
   persistenceLevels: number,
   ridgeCoverageThreshold: number,
-  includeRidgeScores = true,
+  includeRidgeScores: boolean,
   thresholdIndex?: ThresholdIndex,
 ): EvaluatedThreshold {
   const threshold = sigmaMultiplier * noiseLevel;

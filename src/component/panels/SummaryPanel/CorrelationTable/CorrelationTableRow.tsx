@@ -215,7 +215,11 @@ export default function CorrelationTableRow(props: CorrelationTableRowProps) {
         {
           text: 'Yes',
           onClick: () => {
-            onEditCorrelationTableCellHandler([correlation], 'removeAll');
+            onEditCorrelationTableCellHandler(
+              [correlation],
+              'removeAll',
+              undefined,
+            );
           },
           intent: 'danger',
         },
