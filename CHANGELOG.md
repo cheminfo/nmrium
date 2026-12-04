@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.1](https://github.com/cheminfo/nmrium/compare/v3.2.0...v3.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* improve accessibility and update Playwright ([#4453](https://github.com/cheminfo/nmrium/issues/4453)) ([1dab10a](https://github.com/cheminfo/nmrium/commit/1dab10a6bd93c3daf006db456a3ec074a9e1d32e))
+
 ## [3.2.0](https://github.com/cheminfo/nmrium/compare/v3.1.0...v3.2.0) (2026-12-03)
 
 
