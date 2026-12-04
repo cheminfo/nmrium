@@ -52,39 +52,37 @@ export function PanelsBar({ itemHeight = 44 }) {
   if (items.length === 0 || general?.hidePanelsBar) return null;
 
   return (
-    <div ref={ref}>
-      <ActivityBar aria-label="Panels bar">
-        {visibleItems.map((item) => {
-          const panelOptions = getPanelPreferences(item);
-          return (
-            <ActivityBarItem
-              key={item.id}
-              id={item.id}
-              tooltip={item.title}
-              icon={item.icon}
-              active={panelOptions.display}
-              onClick={() => togglePanel(item.id)}
-            />
-          );
-        })}
-        {menu.length > 0 && (
-          <Toolbar>
-            <ToolbarPopoverItem
-              placement="left"
-              tooltipProps={{ placement: 'left' }}
-              options={menu}
-              tooltip={`More panels [ +${menu.length} ]`}
-              icon="more"
-              onClick={(data) => {
-                if (data?.id) {
-                  togglePanel(data.id);
-                }
-              }}
-              active={isMenuActive}
-            />
-          </Toolbar>
-        )}
-      </ActivityBar>
-    </div>
+    <ActivityBar aria-label="Panels bar" ref={ref}>
+      {visibleItems.map((item) => {
+        const panelOptions = getPanelPreferences(item);
+        return (
+          <ActivityBarItem
+            key={item.id}
+            id={item.id}
+            tooltip={item.title}
+            icon={item.icon}
+            active={panelOptions.display}
+            onClick={() => togglePanel(item.id)}
+          />
+        );
+      })}
+      {menu.length > 0 && (
+        <Toolbar>
+          <ToolbarPopoverItem
+            placement="left"
+            tooltipProps={{ placement: 'left' }}
+            options={menu}
+            tooltip={`More panels [ +${menu.length} ]`}
+            icon="more"
+            onClick={(data) => {
+              if (data?.id) {
+                togglePanel(data.id);
+              }
+            }}
+            active={isMenuActive}
+          />
+        </Toolbar>
+      )}
+    </ActivityBar>
   );
 }
