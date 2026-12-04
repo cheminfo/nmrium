@@ -166,10 +166,9 @@ test('process 13c spectrum with shortcuts', async ({ page }) => {
 test('Processed spectra filters', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open 13c spectrum', async () => {
-    await nmrium.openDemo('Cytisine', 'Processed 13C FID');
-
-    // wait spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Cytisine', 'Processed 13C FID', {
+      waitFor1DSpectrum: '13c.fid',
+    });
   });
   await test.step('Check filters panel', async () => {
     //Open peaks panel
@@ -182,13 +181,9 @@ test('Processed spectra filters', async ({ page }) => {
 test('Exclusion zones', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open Coffee example', async () => {
-    await nmrium.openDemo('Multiple spectra', 'Coffee');
-
-    // wait spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
-
-    // select the 1H tab
-    await nmrium.getSpectraTab('1H').click();
+    await nmrium.openDemo('Multiple spectra', 'Coffee', {
+      waitFor1DSpectrum: 'coffee_1316',
+    });
   });
 
   await test.step('activate exclusion zones tool', async () => {

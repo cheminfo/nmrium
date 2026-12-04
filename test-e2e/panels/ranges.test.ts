@@ -402,8 +402,9 @@ test('Range state', async ({ page }) => {
 test('Auto peak picking on all spectra', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open FULL ethylbenzene 2D spectrum', async () => {
-    await nmrium.openDemo('Cytisine', 'Full cytisine');
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Cytisine', 'Full cytisine', {
+      waitFor2DSpectrumContours: true,
+    });
   });
 
   await test.step('Check spectrum tabs', async () => {
@@ -476,8 +477,9 @@ test('2D spectra reference change', async ({ page }) => {
   const yAxisDefault = [0, 20, 40, 60, 80, 100, 120, 140, 160];
   const nmrium = await NmriumPage.create(page);
   await test.step('Open 2D spectrum', async () => {
-    await nmrium.openDemo('Cytisine', 'HSQC cytisine + 1D spectra');
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Cytisine', 'HSQC cytisine + 1D spectra', {
+      waitFor2DSpectrumContours: 'HSQC_Cytisin',
+    });
 
     await expect(
       nmrium.viewer.horizontalAxis.getByTestId('axis-primary-tick-label'),

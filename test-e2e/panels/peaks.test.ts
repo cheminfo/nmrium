@@ -116,10 +116,9 @@ test('Automatic peak picking should work', async ({ page }) => {
 test('Processed spectra peaks', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open Processed 13C FID', async () => {
-    await nmrium.openDemo('Cytisine', 'Processed 13C FID');
-
-    // Wait for the spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Cytisine', 'Processed 13C FID', {
+      waitFor1DSpectrum: '13c.fid',
+    });
   });
   await test.step('Check peaks', async () => {
     //Close spectra panel
@@ -156,10 +155,9 @@ test('Processed spectra peaks', async ({ page }) => {
 test('Check no negative peaks in processed spectra', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open 13c spectrum', async () => {
-    await nmrium.openDemo('Cytisine', 'Processed 13C FID');
-
-    // Wait for the spectrum to load.
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Cytisine', 'Processed 13C FID', {
+      waitFor1DSpectrum: '13c.fid',
+    });
   });
   await test.step('Check negative peaks', async () => {
     // Close spectra panel.

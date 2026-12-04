@@ -161,9 +161,9 @@ test('2d spectrum', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
   await test.step('Open COSY ethylbenzene 2D spectrum', async () => {
-    await nmrium.openDemo('Simple spectra', 'COSY ethylbenzene');
-    // Wait the spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Simple spectra', 'COSY ethylbenzene', {
+      waitFor2DSpectrumContours: 'cosy',
+    });
 
     await nmrium.getSpectraTab('1H').click();
   });
@@ -357,9 +357,9 @@ test('show/hide spectrum', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
   await test.step('Open Coffee spectrum', async () => {
-    await nmrium.openDemo('Multiple spectra', 'Coffee');
-    // Wait the spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Multiple spectra', 'Coffee', {
+      waitFor1DSpectrum: 'coffee_1246',
+    });
     await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(13);
   });
   await test.step('Check hide spectra', async () => {
@@ -431,9 +431,9 @@ test('Multiple spectra analysis', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
   await test.step('Open Coffee spectrum and check 13 spectra', async () => {
-    await nmrium.openDemo('Multiple spectra', 'Coffee');
-    // Wait the spectrum to load
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Multiple spectra', 'Coffee', {
+      waitFor1DSpectrum: 'coffee_1246',
+    });
     await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(13);
   });
   await test.step('Check spectra colors', async () => {
@@ -498,10 +498,12 @@ test('Multiple spectra analysis', async ({ page }) => {
     await nmrium.expectNumberOfDistinctColors(13);
   });
 });
+
 test('Load JResolv', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
-  await nmrium.openDemo('Cytisine', 'jResolv cytisine');
+  await nmrium.openDemo('Cytisine', 'jResolv cytisine', {
+    waitFor2DSpectrumContours: 'j-resolv',
+  });
 
-  await expect(nmrium.viewer.graph).toBeVisible();
   await expect(nmrium.page.getByTestId('spectrum-line')).toHaveCount(2);
 });

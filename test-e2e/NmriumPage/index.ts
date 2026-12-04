@@ -17,8 +17,10 @@ interface OpenDemoOptions {
   waitFor1DSpectrum?: string;
   /**
    * If set to the name of a 2D spectrum, assert that it is rendered (as FT contours).
+   * If set to a boolean, any 2D spectrum can be rendered. This is useful to avoid flakiness
+   * for examples that can load multiple 2D nuclei in an unpredictable order.
    */
-  waitFor2DSpectrumContours?: string;
+  waitFor2DSpectrumContours?: string | boolean;
 }
 
 export default class NmriumPage {
@@ -58,9 +60,23 @@ export default class NmriumPage {
         this.viewer.getOneDSpectrum(options.waitFor1DSpectrum),
       ).toBeVisible();
     } else if (options.waitFor2DSpectrumContours) {
-      await expect(
-        this.viewer.getTwoDSpectrumContours(options.waitFor2DSpectrumContours),
-      ).toBeVisible();
+      if (typeof options.waitFor2DSpectrumContours === 'boolean') {
+        await expect(
+          this.viewer.twoDData
+            .getByRole('group', { name: 'FT data', exact: true })
+            .getByRole('list', { name: 'Spectra contour lines', exact: true })
+            .getByRole('listitem', {
+              name: 'Spectrum contours',
+            })
+            .first(),
+        ).toBeVisible();
+      } else {
+        await expect(
+          this.viewer.getTwoDSpectrumContours(
+            options.waitFor2DSpectrumContours,
+          ),
+        ).toBeVisible();
+      }
     }
   }
 

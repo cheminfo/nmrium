@@ -6,8 +6,9 @@ test('Matrix generation panel', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
   await test.step('open 1H ethylvinylether spectrum', async () => {
-    await nmrium.openDemo('Simple spectra', '1H ethylvinylether');
-    await expect(nmrium.viewer.graph).toBeVisible();
+    await nmrium.openDemo('Simple spectra', '1H ethylvinylether', {
+      waitFor1DSpectrum: '1h',
+    });
   });
 
   await test.step('activate matrix generation panel', async () => {

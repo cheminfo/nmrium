@@ -27,8 +27,9 @@ test('should load and display the 1D and 2D spectrum', async ({ page }) => {
 test('check callbacks count', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
-  await nmrium.openDemo('Props debug', 'Callback - Full cytisine');
-  await expect(nmrium.viewer.graph).toBeVisible();
+  await nmrium.openDemo('Props debug', 'Callback - Full cytisine', {
+    waitFor2DSpectrumContours: true,
+  });
 
   const dataCount = nmrium.page.getByTestId('data-count');
   const viewCount = nmrium.page.getByTestId('view-count');
