@@ -7,6 +7,7 @@ const Menu = styled.ul`
   margin: 0;
   padding: 0;
 `;
+
 const MenuItem = styled.li`
   border-bottom: 0.55px solid #f9f9f9;
   color: black;
@@ -20,10 +21,6 @@ const MenuItem = styled.li`
   :hover {
     background-color: #f6f6f6;
   }
-`;
-
-const ItemButton = styled.button`
-  width: 100%;
 `;
 
 const Text = styled.span`
@@ -46,19 +43,17 @@ function DropDownList({
         {data.map((item, index) => (
           <MenuItem
             key={item.key}
+            aria-label={item.label}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(index);
+            }}
             style={{
               display: !('visible' in item) || item.visible ? 'block' : 'none',
+              cursor: 'pointer',
             }}
           >
-            <ItemButton
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect(index);
-              }}
-            >
-              {renderItem?.(item) || <Text>{item.label}</Text>}
-            </ItemButton>
+            {renderItem?.(item) || <Text>{item.label}</Text>}
           </MenuItem>
         ))}
       </Menu>

@@ -24,7 +24,7 @@ test('workspaces given with an older version are migrated', async ({
   // The second workspace of the same object is migrated as well.
   await workspaceButton.click();
   await nmrium.page
-    .getByRole('button', { name: 'Legacy ranges (v19)' })
+    .getByRole('listitem', { name: 'Legacy ranges (v19)' })
     .click();
 
   await expect(workspaceButton).toHaveText('Legacy ranges (v19)');
