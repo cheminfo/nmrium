@@ -23,10 +23,6 @@ export interface DropDownListProps<T> {
 }
 
 interface DropDownButtonProps<T> extends DropDownListProps<T> {
-  /**
-   * What the selected value is, for the accessible name of the button
-   * (for example "Workspace").
-   */
   label?: string;
   selectedKey?: string;
   onSelect?: (item: DropDownListItem) => void;
@@ -84,10 +80,7 @@ function DropDownButton<T extends DropDownListItem>(
       <PopoverButton
         style={{ boxShadow: 'none', ...style }}
         endIcon="chevron-down"
-        aria-label={
-          label && item ? `${label}: ${formatSelectedValue(item)}` : label
-        }
-        aria-expanded={open}
+        aria-label={label}
         onClick={() => setOpen((flag) => !flag)}
       >
         {!item ? <FaEllipsisH /> : formatSelectedValue(item)}

@@ -23,15 +23,7 @@ const MenuItem = styled.li`
 `;
 
 const ItemButton = styled.button`
-  display: block;
   width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
 `;
 
 const Text = styled.span`

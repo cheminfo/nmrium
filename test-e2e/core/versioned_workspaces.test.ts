@@ -10,7 +10,8 @@ test('workspaces given with an older version are migrated', async ({
   await nmrium.openDemo('Workspaces', 'Versioned workspaces (v19)');
 
   const workspaceButton = nmrium.page.getByRole('button', {
-    name: /^Workspace:/,
+    name: 'Workspace selector',
+    exact: true,
   });
   const peaksPanel = nmrium.getPanelButton('peaksPanel');
   const rangesPanel = nmrium.getPanelButton('rangesPanel');

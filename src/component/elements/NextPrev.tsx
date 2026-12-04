@@ -18,8 +18,6 @@ const ArrowButton = styled.button<{
   background-color: #f7f7f7;
   border: none;
   border-radius: 50%;
-  color: inherit;
-  padding: 0;
   cursor: pointer;
   display: inline-flex;
   height: 40px;

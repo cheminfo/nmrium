@@ -169,7 +169,7 @@ function HeaderInner(props: HeaderInnerProps) {
 
           {!hideWorkspaces && (
             <DropDownButton
-              label="Workspace"
+              label="Workspace selector"
               data={workspacesList}
               selectedKey={workspace.current}
               onSelect={changeWorkspaceHandler}
