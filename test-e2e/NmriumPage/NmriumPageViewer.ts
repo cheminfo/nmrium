@@ -11,10 +11,57 @@ interface MoveMouseOptions {
 export class NmriumPageViewer {
   readonly page: Page;
   readonly locator: Locator;
+  readonly graph: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.locator = page.getByTestId('viewer');
+    this.locator = page.getByRole('region', {
+      name: 'NMR viewer',
+      exact: true,
+    });
+    // There is no more specific cross-browser compatible role. Firefox sets "graphics-document", but other browsers don't.
+    this.graph = this.locator.getByRole('group', {
+      name: 'NMR graph',
+      exact: true,
+    });
+  }
+
+  get oneDData() {
+    return this.graph.getByRole('group', { name: '1D data', exact: true });
+  }
+
+  get twoDData() {
+    return this.graph.getByRole('group', { name: '2D data', exact: true });
+  }
+
+  get horizontalAxis() {
+    return this.graph.getByRole('group', {
+      name: 'Horizontal axis',
+      exact: true,
+    });
+  }
+
+  get verticalAxis() {
+    return this.graph.getByRole('group', {
+      name: 'Vertical axis',
+      exact: true,
+    });
+  }
+
+  getOneDSpectrum(name: string) {
+    return this.oneDData
+      .getByRole('list', { name: 'Spectra', exact: true })
+      .getByRole('listitem', { name: `Spectrum (${name})`, exact: true });
+  }
+
+  getTwoDSpectrumContours(name: string) {
+    return this.twoDData
+      .getByRole('group', { name: 'FT data', exact: true })
+      .getByRole('list', { name: 'Spectra contour lines', exact: true })
+      .getByRole('listitem', {
+        name: `Spectrum contours (${name})`,
+        exact: true,
+      });
   }
 
   async getBoundingBox() {

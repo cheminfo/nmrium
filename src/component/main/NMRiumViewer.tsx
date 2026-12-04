@@ -79,9 +79,9 @@ export function NMRiumViewer(props: NMRiumViewerProps) {
   }
 
   return (
-    <div
+    <section
       id="nmrium-viewer"
-      data-testid="viewer"
+      aria-label="NMR viewer"
       ref={!viewportSize ? viewerRef : null}
       style={{
         width: '100%',
@@ -96,7 +96,7 @@ export function NMRiumViewer(props: NMRiumViewerProps) {
       <FloatPublicationString />
       <SpectraInsets />
       <FloatMolecules />
-    </div>
+    </section>
   );
 }
 

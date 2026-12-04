@@ -13,6 +13,15 @@ const SpectrumSettingContent = styled.div`
   max-height: 390px;
   overflow-y: auto;
 `;
+
+const SettingsButton = styled.button`
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+`;
+
 interface SpectrumSettingProps {
   data: any;
   display: Display1D | Display2D;
@@ -49,6 +58,8 @@ export function SpectrumSetting({
       canEscapeKeyClose
       content={
         <SpectrumSettingContent
+          role="dialog"
+          aria-label="Spectrum settings"
           onClick={(event) => event.stopPropagation()}
           onContextMenu={(e) => e.stopPropagation()}
         >
@@ -60,7 +71,9 @@ export function SpectrumSetting({
         </SpectrumSettingContent>
       }
       renderTarget={({ isOpen, onClick, ...targetProps }) => (
-        <div
+        <SettingsButton
+          type="button"
+          aria-label="Spectrum settings"
           {...targetProps}
           onClick={(event) => {
             event.stopPropagation();
@@ -68,7 +81,7 @@ export function SpectrumSetting({
           }}
         >
           <ColorIndicator display={display} dimension={dimension} />
-        </div>
+        </SettingsButton>
       )}
     />
   );

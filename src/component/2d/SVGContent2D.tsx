@@ -18,7 +18,7 @@ interface Chart2DProps {
 
 export function SVGContent2D({ spectra }: Chart2DProps) {
   return (
-    <g>
+    <g role="group" aria-label="2D data">
       <FTContainer spectra={spectra} />
       <FidContainer />
       <ClipPathContainer>

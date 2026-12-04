@@ -43,7 +43,7 @@ type EditCorrelationAction =
 export type OnEditCorrelationCallback = (
   editedCorrelations: Correlation[],
   action: EditCorrelationAction,
-  link?: CorrelationLink,
+  link: CorrelationLink | undefined,
   options?: CorrelationBuildOptions,
 ) => void;
 
@@ -423,7 +423,7 @@ function SummaryPanel() {
     (
       editedCorrelations: Correlation[],
       action: string,
-      link?: CorrelationLink,
+      link: CorrelationLink | undefined,
       options?: CorrelationBuildOptions,
     ) => {
       if (

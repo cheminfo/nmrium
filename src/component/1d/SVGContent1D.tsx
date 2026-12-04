@@ -28,7 +28,7 @@ export function SVGContent1D() {
   const isExperimental = useCheckExperimentalFeature();
 
   return (
-    <g>
+    <g role="group" aria-label="1D data">
       <ClipPathContainer>
         <LinesSeries />
         <ApodizationLine />
