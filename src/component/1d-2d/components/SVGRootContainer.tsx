@@ -46,6 +46,9 @@ export function SVGRootContainer(props: SVGRootContainerProps) {
       id={id}
       x={x}
       y={y}
+      // Firefox sets the "graphics-document" role by default, but other browsers don't support it.
+      role="group"
+      aria-label="NMR graph"
       width={width}
       height={height}
       viewBox={viewBox}

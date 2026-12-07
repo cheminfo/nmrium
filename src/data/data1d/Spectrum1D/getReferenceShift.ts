@@ -43,7 +43,7 @@ export function getReferenceShift(
 // This is a copy of the function defined in https://github.com/cheminfo/spectra-processor/blob/b87f6f6c4d45a64dc16f3f9692d5f5dc7e398e5e/src/spectrum/xyCalibrate.js
 function xyCalibrate(
   data: DataXY,
-  range: { to?: number; from?: number } = {},
+  range: { to?: number; from?: number },
   options: {
     targetX?: number;
     nbPeaks?: number;

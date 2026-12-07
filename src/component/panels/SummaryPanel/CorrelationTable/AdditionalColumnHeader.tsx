@@ -30,7 +30,7 @@ export interface AdditionalColumnHeaderProps {
   onEdit: (
     editedCorrelations: Correlation[],
     action: string,
-    link?: CorrelationLink,
+    link: CorrelationLink | undefined,
     options?: CorrelationBuildOptions,
   ) => void;
 }
@@ -171,7 +171,7 @@ function AdditionalColumnHeader(props: AdditionalColumnHeaderProps) {
         {
           text: 'Yes',
           onClick: () => {
-            onEdit([correlation], 'removeAll');
+            onEdit([correlation], 'removeAll', undefined);
           },
           intent: 'danger',
         },
@@ -215,10 +215,8 @@ function AdditionalColumnHeader(props: AdditionalColumnHeaderProps) {
           : ''}
       </p>
       <p style={equivalenceTextStyle}>
-        {typeof equivalence === 'number'
-          ? Number.isSafeInteger(equivalence)
-            ? equivalence
-            : equivalence.toFixed(2)
+        {typeof equivalence === 'number' && !Number.isSafeInteger(equivalence)
+          ? equivalence.toFixed(2)
           : equivalence}
       </p>
     </ContextMenu>

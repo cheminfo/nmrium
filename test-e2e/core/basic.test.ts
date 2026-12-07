@@ -1,26 +1,23 @@
 import { expect, test } from '@playwright/test';
 
 import NmriumPage from '../NmriumPage/index.js';
+import { expectPathToBeDrawn } from '../svg.ts';
 
 test('should load and display the 1D and 2D spectrum', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   expect(await nmrium.page.title()).toBe('NMRium');
 
-  await nmrium.page.click('li >> text=Simple spectra');
-  await nmrium.page.click('li >> text=FULL ethylbenzene');
+  await nmrium.openDemo('Simple spectra', 'FULL ethylbenzene');
 
   //switch to 1d
-  await nmrium.page.click('_react=Tab[tabid="1H"]');
+  await nmrium.getSpectraTab('1H').click();
 
-  const path = (await nmrium.page.getAttribute(
-    '#nmrSVG path.line ',
-    'd',
-  )) as string;
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.viewer.oneDData.getByTestId('spectrum-line'),
+  );
 
   //switch to 2d
-  await nmrium.page.click('_react=Tab[tabid="1H,1H"]');
+  await nmrium.getSpectraTab('1H,1H').click();
 
   const spectrumLineLocator = nmrium.page.getByTestId('spectrum-line').nth(0);
 
@@ -30,9 +27,9 @@ test('should load and display the 1D and 2D spectrum', async ({ page }) => {
 test('check callbacks count', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
 
-  await nmrium.page.click('li >> text=Props debug');
-  await nmrium.page.click('li >> text=Callback - Full cytisine');
-  await expect(nmrium.page.locator('#nmrSVG')).toBeVisible();
+  await nmrium.openDemo('Props debug', 'Callback - Full cytisine', {
+    waitFor2DSpectrumContours: true,
+  });
 
   const dataCount = nmrium.page.getByTestId('data-count');
   const viewCount = nmrium.page.getByTestId('view-count');
@@ -41,15 +38,12 @@ test('check callbacks count', async ({ page }) => {
   await expect(viewCount).toContainText(/[2-7]/);
 
   //switch to 1d
-  await nmrium.page.click('_react=Tab[tabid="1H"]');
+  await nmrium.getSpectraTab('1H').click();
 
   //test to 1d
-  const path = (await nmrium.page.getAttribute(
-    '#nmrSVG path.line ',
-    'd',
-  )) as string;
-  expect(path.length).toBeGreaterThan(1000);
-  expect(path).not.toContain('NaN');
+  await expectPathToBeDrawn(
+    nmrium.viewer.oneDData.getByTestId('spectrum-line'),
+  );
 
   await expect(dataCount).toContainText('0');
   await expect(viewCount).toContainText(/[3-7]/);

@@ -56,7 +56,17 @@ test('sorted threshold counts preserve direct comparison semantics', () => {
 
 test('skipping ridge metrics preserves threshold selection metrics', () => {
   const matrix = new Float64Array([0, 2, 3, 0]);
-  const withRidgeMetrics = evaluateThreshold(matrix, 2, 2, 1, 2, 1.5, 2, 0.5);
+  const withRidgeMetrics = evaluateThreshold(
+    matrix,
+    2,
+    2,
+    1,
+    2,
+    1.5,
+    2,
+    0.5,
+    true,
+  );
   const withoutRidgeMetrics = evaluateThreshold(
     matrix,
     2,

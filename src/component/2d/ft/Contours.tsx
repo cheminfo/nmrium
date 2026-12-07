@@ -91,14 +91,16 @@ function ContoursPaths({
         (preferences?.current?.general?.dimmedSpectraOpacity ?? 0.1);
 
   return (
-    <path
-      fill="none"
-      data-testid="spectrum-line"
-      stroke={color}
-      strokeWidth="1"
-      opacity={opacity}
-      d={path}
-    />
+    <g data-testid={`contours-${sign}`}>
+      <path
+        fill="none"
+        data-testid="spectrum-line"
+        stroke={color}
+        strokeWidth="1"
+        opacity={opacity}
+        d={path}
+      />
+    </g>
   );
 }
 
@@ -117,6 +119,8 @@ function SpectrumContours(options: SpectrumContoursProps) {
 
   return (
     <g
+      role="listitem"
+      aria-label={`Spectrum contours (${spectrum.info.name})`}
       style={{
         transform: `translate(${x}px, ${y}px)`,
         willChange: 'transform',
@@ -160,7 +164,7 @@ function ContoursInner({ spectra }: ContoursInnerProps) {
   }
 
   return (
-    <g className="contours">
+    <g role="list" aria-label="Spectra contour lines" className="contours">
       {spectra?.map((spectrum) => {
         return (
           <SpectrumContours

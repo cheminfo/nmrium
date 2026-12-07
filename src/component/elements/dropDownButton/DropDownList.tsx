@@ -7,6 +7,7 @@ const Menu = styled.ul`
   margin: 0;
   padding: 0;
 `;
+
 const MenuItem = styled.li`
   border-bottom: 0.55px solid #f9f9f9;
   color: black;
@@ -42,6 +43,7 @@ function DropDownList({
         {data.map((item, index) => (
           <MenuItem
             key={item.key}
+            aria-label={item.label}
             onClick={(e) => {
               e.stopPropagation();
               onSelect(index);

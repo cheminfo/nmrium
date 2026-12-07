@@ -29,9 +29,9 @@ function LinesSeries() {
   const { id: insetKey = 'primary' } = useInsetOptions() || {};
 
   return (
-    <g className="spectra">
+    <g role="list" aria-label="Spectra" className="spectra">
       {spectra.map((d, i) => (
-        <g key={d.id}>
+        <g role="listitem" aria-label={`Spectrum (${d.info.name})`} key={d.id}>
           <SpectrumLabel index={i} spectrum={d} />
           <Line display={d.display} id={d.id} data={get1DDataXY(d)} index={i} />
           <HeadlightRectStackMode spectrumID={d.id} index={i} />

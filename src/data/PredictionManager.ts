@@ -40,6 +40,14 @@ export type PredictedSpectraResult = Partial<
   Record<Experiment, PredictionBase1D | PredictionBase2D>
 >;
 
+/**
+ * A 2D prediction without signals cannot produce a meaningful 2D spectrum:
+ * `signals2DToZ` would build an all-zero matrix.
+ */
+export function isEmpty2DPrediction(spectrum: PredictionBase2D): boolean {
+  return spectrum.signals.length === 0;
+}
+
 export interface PredictionOptions {
   name: string;
   frequency: number;
@@ -151,8 +159,10 @@ export function generateSpectra(
         case 'cosy':
         case 'hsqc':
         case 'hmbc': {
+          const prediction = spectrum as PredictionBase2D;
+          if (isEmpty2DPrediction(prediction)) break;
           const datum = generated2DSpectrum({
-            spectrum: spectrum as PredictionBase2D,
+            spectrum: prediction,
             options,
             experiment,
             color,

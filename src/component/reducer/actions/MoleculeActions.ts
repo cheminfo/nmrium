@@ -21,7 +21,10 @@ import type {
   PredictedSpectraResult,
   PredictionOptions,
 } from '../../../data/PredictionManager.js';
-import { generateSpectra } from '../../../data/PredictionManager.js';
+import {
+  generateSpectra,
+  isEmpty2DPrediction,
+} from '../../../data/PredictionManager.js';
 import { changeSpectraRelativeSum } from '../../../data/data1d/Spectrum1D/SumManager.js';
 import { initializeContoursLevels } from '../../../data/data2d/Spectrum2D/contours.ts';
 import type { MoleculeBoundingRect } from '../../../data/molecules/Molecule.js';
@@ -416,8 +419,9 @@ export function handlePredictSpectraFromMolecule(
     molecule,
     action: predictionAction = 'save',
   } = action.payload;
-  checkPredictions(predictedSpectra, options, molecule.molfile, logger);
+  checkPredictions(predictedSpectra, options, molecule, logger);
   const color = generateColor({ usedColors: draft.usedColors['1d'] });
+
   const spectraIds: string[] = [];
   for (const spectrum of generateSpectra(
     predictedSpectra,
@@ -448,8 +452,7 @@ export function handlePredictSpectraFromMolecule(
     });
   }
 
-  if (id) {
-    //save a set of the predicted spectra Ids by molecule ID in the view object in case we predict the spectra again we remove the old ones
+  if (id && spectraIds.length > 0) {
     setPredictedSpectraReference(draft, id, spectraIds);
   }
   draft.usedColors['1d'] = draft.usedColors['1d'].filter(
@@ -464,7 +467,7 @@ export function handlePredictSpectraFromMolecule(
 function checkPredictions(
   predictedSpectra: PredictedSpectraResult,
   inputOptions: PredictionOptions,
-  molfile: string,
+  { molfile, label }: StateMolecule,
   logger: Logger,
 ) {
   const { spectra } = inputOptions;
@@ -473,7 +476,20 @@ function checkPredictions(
   const { atoms } = getAtoms(molecule);
   for (const entry of Object.entries(spectra)) {
     const [experiment, required] = entry as [Experiment, boolean];
-    if (!required || predictedSpectra[experiment]) continue;
+
+    if (!required) continue;
+
+    const prediction = predictedSpectra[experiment];
+    if (prediction) {
+      if ('nuclei' in prediction && isEmpty2DPrediction(prediction)) {
+        const forMolecule = label ? ` for ${label}` : '';
+        logger.warn(
+          `${experiment.toUpperCase()} prediction${forMolecule} is empty: no spectrum was simulated.`,
+        );
+      }
+      continue;
+    }
+
     let message = '';
     switch (experiment) {
       case 'proton': {
@@ -496,9 +512,7 @@ function checkPredictions(
         break;
       case 'hsqc':
       case 'hmbc':
-        if (!predictedSpectra[experiment]) {
-          missing2DPrediction.push(experiment);
-        }
+        missing2DPrediction.push(experiment);
         break;
       default:
         break;

@@ -8,7 +8,10 @@ import { getSpectraByNucleus } from '../utility/getSpectraByNucleus.ts';
 
 import { reduce2DSpectrum } from './reduce2DSpectrum.ts';
 
-export interface SpectrumFTData extends Pick<Spectrum2D, 'display' | 'id'> {
+export interface SpectrumFTData extends Pick<
+  Spectrum2D,
+  'display' | 'id' | 'info'
+> {
   data: NmrData2DContent;
 }
 
@@ -28,7 +31,7 @@ export function use2DReducer(): SpectrumFTData[] {
     const outputSpectra: SpectrumFTData[] = [];
     const spectra = getSpectraByNucleus(activeTab, data).filter(isSpectrum2DFt);
     for (const spectrum of spectra) {
-      const { id, display, data } = spectrum;
+      const { id, display, data, info } = spectrum;
       const { rr } = data;
 
       const reducedData = reduce2DSpectrum(rr, {
@@ -44,6 +47,7 @@ export function use2DReducer(): SpectrumFTData[] {
         data: reducedData,
         id,
         display,
+        info,
       });
     }
     return outputSpectra;

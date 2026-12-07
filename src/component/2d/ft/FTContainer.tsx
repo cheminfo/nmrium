@@ -20,13 +20,13 @@ export function FTContainer(props: FTContainerProps) {
   if (activeSpectrum && !isSpectrum2DFt(activeSpectrum)) return null;
 
   return (
-    <>
+    <g role="group" aria-label="FT data">
       {spectra.x && <Top1DChart data={spectra.x} />}
       {spectra.y && <Left1DChart data={spectra.y} />}
 
       <ClipPathContainer>
         <Contours />
       </ClipPathContainer>
-    </>
+    </g>
   );
 }

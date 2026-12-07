@@ -37,6 +37,8 @@ interface AssignmentExportOptions {
  */
 export function exportAssignments(options: AssignmentExportOptions): string {
   const { fields, data } = getAssignmentExportData(options);
+  // Package is not ESM.
+  // eslint-disable-next-line import/no-named-as-default-member
   return papa.unparse(
     { fields, data },
     { delimiter: options.delimiter, escapeFormulae: true },

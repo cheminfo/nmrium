@@ -16,10 +16,10 @@ export function FidContainer() {
   if (!isSpectrum2DFid(spectrum)) return null;
 
   return (
-    <>
+    <g role="group" aria-label="FID data">
       <TrackerContainer />
       <FidCanvas />
-    </>
+    </g>
   );
 }
 

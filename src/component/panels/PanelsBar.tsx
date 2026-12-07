@@ -1,8 +1,6 @@
-import { ButtonGroup, Colors } from '@blueprintjs/core';
-import styled from '@emotion/styled';
 import type { NMRiumPanelPreferences } from '@zakodium/nmrium-core';
 import { useResizeObserver } from 'react-d3-utils';
-import { ActivityBarItem, Toolbar } from 'react-science/ui';
+import { ActivityBar, ActivityBarItem, Toolbar } from 'react-science/ui';
 
 import { usePreferences } from '../context/PreferencesContext.js';
 import type { ToolbarPopoverMenuItem } from '../elements/ToolbarPopoverItem.js';
@@ -12,15 +10,6 @@ import type { AccordionItem } from './accordionItems.js';
 import { useAccordionItems } from './hooks/useAccordionItems.js';
 import { useGetPanelOptions } from './hooks/useGetPanelOptions.js';
 import { useTogglePanel } from './hooks/useTogglePanel.js';
-
-const PanelsBarContainer = styled(ButtonGroup)`
-  background-color: ${Colors.WHITE};
-  border-left: 1px solid ${Colors.LIGHT_GRAY4};
-  flex-wrap: nowrap;
-  gap: 4px;
-  height: 100%;
-  padding: 4px;
-`;
 
 function useHiddenItemsMenu(
   items: AccordionItem[],
@@ -63,7 +52,7 @@ export function PanelsBar({ itemHeight = 44 }) {
   if (items.length === 0 || general?.hidePanelsBar) return null;
 
   return (
-    <PanelsBarContainer vertical size="large" variant="minimal" ref={ref}>
+    <ActivityBar aria-label="Panels bar" ref={ref}>
       {visibleItems.map((item) => {
         const panelOptions = getPanelPreferences(item);
         return (
@@ -94,6 +83,6 @@ export function PanelsBar({ itemHeight = 44 }) {
           />
         </Toolbar>
       )}
-    </PanelsBarContainer>
+    </ActivityBar>
   );
 }
