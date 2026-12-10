@@ -56,6 +56,7 @@ function InfoItem(props: InfoItemProps) {
   } = props;
   return (
     <InfoContainer
+      data-testid="footer-info-item"
       autoHide={autoHide}
       display={display}
       className={className}
@@ -84,4 +85,24 @@ InfoItem.Unit = styled(Span)`
   font-size: 10px;
 `;
 
-export { FooterContainer, InfoItem };
+interface InfoEntryProps extends InfoContainerProps {
+  label: ReactNode;
+  value: ReactNode;
+  unit?: string;
+}
+
+function InfoEntry(props: InfoEntryProps) {
+  const { label, value, unit, ...infoContainerProps } = props;
+  return (
+    <InfoItem {...infoContainerProps}>
+      <InfoItem.Label>
+        {label}
+        <span aria-hidden>: </span>
+      </InfoItem.Label>
+      <InfoItem.Value>{value}</InfoItem.Value>
+      {unit && <InfoItem.Unit>{unit}</InfoItem.Unit>}
+    </InfoItem>
+  );
+}
+
+export { FooterContainer, InfoEntry, InfoItem };
