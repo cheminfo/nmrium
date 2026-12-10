@@ -1,9 +1,12 @@
-import { isSpectrum2D, isSpectrum2DFidData } from '@zakodium/nmrium-core';
+import type { Spectrum1D } from '@zakodium/nmrium-core';
+import {
+  isSpectrum2D,
+  isSpectrum2DFidData,
+  isSpectrum2DFt,
+} from '@zakodium/nmrium-core';
 import { xFindClosestIndex } from 'ml-spectra-processing';
-import { Fragment, useMemo } from 'react';
 import { MF } from 'react-mf';
 
-import { get1DDataXY } from '../../data/data1d/Spectrum1D/index.js';
 import { useBrushTracker } from '../EventsTrackers/BrushTracker.js';
 import { useMouseTracker } from '../EventsTrackers/MouseTracker.js';
 import { useChartData } from '../context/ChartContext.js';
@@ -14,8 +17,8 @@ import { options } from '../toolbar/ToolTypes.js';
 
 import type { Spectrum1DTraces } from './useTracesSpectra.js';
 import type { Get2DDimensionLayoutReturn } from './utilities/DimensionLayout.js';
-import { LAYOUT, getLayoutID } from './utilities/DimensionLayout.js';
-import { get1DYScale, get2DXScale, get2DYScale } from './utilities/scale.js';
+import { getLayoutID } from './utilities/DimensionLayout.js';
+import { useScale2DX, useScale2DY } from './utilities/scale.js';
 
 interface FooterBannerProps {
   layout: Get2DDimensionLayoutReturn;
@@ -30,15 +33,11 @@ export default function FooterBanner(props: FooterBannerProps) {
     margin,
     width,
     height,
-    xDomain,
-    yDomain,
-    yDomains,
     view: {
       spectra: { activeTab },
     },
     data: spectra,
     toolOptions: { selectedTool },
-    mode,
   } = useChartData();
 
   const activeSpectrum = useActiveSpectrum();
@@ -50,59 +49,26 @@ export default function FooterBanner(props: FooterBannerProps) {
     });
 
   const nuclei = activeTab.split(',');
-  const [formatX, formatY] = useFormatNumberByNucleus(nuclei);
-  const hasTraces = data1D.x || data1D.y;
+  const [formatF2, formatF1] = useFormatNumberByNucleus(nuclei);
+  const scaleF2 = useScale2DX();
+  const scaleF1 = useScale2DY();
 
-  const scaleX = useMemo(() => {
-    if (selectedTool === options.slicing.id || !trackID) {
-      return null;
-    }
+  // The traces are not displayed for FIDs, and are covered by the slices when slicing.
+  const hasVisibleTraces =
+    selectedTool !== options.slicing.id &&
+    activeSpectrum !== null &&
+    isSpectrum2DFt(spectra[activeSpectrum.index]);
 
-    if (!hasTraces || trackID === 'MAIN' || trackID === 'TOP') {
-      return get2DXScale({ width, margin, xDomain, mode });
-    }
+  const topTrace = hasVisibleTraces && trackID === 'TOP' ? data1D.x : null;
+  const leftTrace = hasVisibleTraces && trackID === 'LEFT' ? data1D.y : null;
 
-    return get2DYScale({ height, margin, yDomain });
-  }, [
-    hasTraces,
-    selectedTool,
-    width,
-    margin,
-    xDomain,
-    mode,
-    trackID,
-    height,
-    yDomain,
-  ]);
+  // There is nothing to measure in the corner or in a margin without a trace.
+  const hasData = trackID === 'MAIN' || topTrace || leftTrace;
 
-  const scaleY = useMemo(() => {
-    if (selectedTool === options.slicing.id || !trackID) {
-      return null;
-    }
-
-    if (!hasTraces || trackID === 'MAIN') {
-      return get2DYScale({ height, margin, yDomain });
-    }
-
-    if (trackID === 'TOP') {
-      return data1D.x ? get1DYScale(yDomains[data1D.x.id], margin.top) : null;
-    }
-
-    return data1D.y ? get1DYScale(yDomains[data1D.y.id], margin.left) : null;
-  }, [
-    data1D.x,
-    data1D.y,
-    hasTraces,
-    height,
-    margin,
-    selectedTool,
-    trackID,
-    yDomain,
-    yDomains,
-  ]);
   if (
     !activeSpectrum ||
     !position ||
+    !hasData ||
     position.y < 10 ||
     position.x < 10 ||
     position.x > width - margin.right ||
@@ -110,136 +76,111 @@ export default function FooterBanner(props: FooterBannerProps) {
   ) {
     return <FooterContainer />;
   }
-  const getRealYValue = (coordinate: number) => {
-    let axis: 'x' | 'y' | null = null;
-    if (trackID === LAYOUT.top) {
-      axis = 'x';
-    } else if (trackID === LAYOUT.left) {
-      axis = 'y';
-    }
-    const spectrum = axis && data1D[axis];
 
-    if (!scaleX || !spectrum) {
-      return 1;
-    }
+  const f2 = scaleF2.invert(position.x);
+  const f1 = scaleF1.invert(position.y);
 
-    const datum = get1DDataXY(spectrum);
-    const xIndex = xFindClosestIndex(datum.x, scaleX.invert(coordinate));
-    return datum.y[xIndex];
-  };
+  const getIntensity = () => {
+    if (topTrace) return formatF2(getTraceIntensity(topTrace, f2));
+    if (leftTrace) return formatF1(getTraceIntensity(leftTrace, f1));
 
-  const getXValue = (x: number | null = null) => {
-    if (!scaleX || !trackID) return 0;
-
-    if (trackID === 'MAIN') {
-      return scaleX.invert(x || position.y);
-    }
-    // return if the trackID = "MAIN" | "TOP"
-    return scaleX.invert(x || position.x);
-  };
-
-  const getYValue = () => {
-    if (!scaleY || !trackID) return 0;
-
-    if (trackID === 'LEFT') {
-      return scaleY.invert(position.x);
-    }
-
-    return scaleY.invert(position.y);
-  };
-
-  const getRation = () => {
-    if (!trackID || trackID === 'MAIN') return 0;
-
-    if (trackID === 'TOP') {
-      return (
-        (getRealYValue(startX) / (getRealYValue(endX) || Number.MIN_VALUE)) *
-        100
-      ).toFixed(2);
-    }
-
-    // tracKId = "LEFT"
-    return (
-      (getRealYValue(startY) / (getRealYValue(endY) || Number.MIN_VALUE)) *
-      100
-    ).toFixed(2);
-  };
-
-  const getDeltaX = () => {
-    if (!trackID || trackID === 'MAIN') return 0;
-
-    if (trackID === 'TOP') {
-      return (getXValue(startX) - getXValue(endX)).toPrecision(6);
-    }
-
-    return (getXValue(startY) - getXValue(endY)).toPrecision(6);
-  };
-
-  const getLabel = (label2d: string, label1d: string, nucleus: string) => {
-    return trackID === LAYOUT.main ? (
-      <Fragment>
-        {label2d} ( <MF mf={nucleus} /> )
-      </Fragment>
-    ) : (
-      label1d
-    );
-  };
-
-  const getZValue = () => {
     const spectrum = spectra[activeSpectrum.index];
+    if (!isSpectrum2D(spectrum)) return 0;
 
-    if (trackID === LAYOUT.main && isSpectrum2D(spectrum)) {
-      const { data } = spectrum;
-      const { maxX, maxY, minX, minY, z } = isSpectrum2DFidData(data)
-        ? data.re
-        : data.rr;
+    const { data } = spectrum;
+    const { maxX, maxY, minX, minY, z } = isSpectrum2DFidData(data)
+      ? data.re
+      : data.rr;
 
-      const xStep = (maxX - minX) / (z[0].length - 1);
-      const yStep = (maxY - minY) / (z.length - 1);
+    const xStep = (maxX - minX) / (z[0].length - 1);
+    const yStep = (maxY - minY) / (z.length - 1);
 
-      const xIndex = Math.floor((getXValue() - minX) / xStep);
-      if (xIndex < 0 || xIndex >= z[0].length) return 0;
+    const xIndex = Math.floor((f2 - minX) / xStep);
+    if (xIndex < 0 || xIndex >= z[0].length) return 0;
 
-      const yIndex = Math.floor((getYValue() - minY) / yStep);
-      if (yIndex < 0 || yIndex >= z.length) return 0;
+    const yIndex = Math.floor((f1 - minY) / yStep);
+    if (yIndex < 0 || yIndex >= z.length) return 0;
 
-      return z[yIndex][xIndex];
+    return z[yIndex][xIndex];
+  };
+
+  const getBrushInfo = () => {
+    if (topTrace) {
+      return getTraceBrushInfo(
+        topTrace,
+        scaleF2.invert(startX),
+        scaleF2.invert(endX),
+      );
     }
-    return 0;
+    if (leftTrace) {
+      return getTraceBrushInfo(
+        leftTrace,
+        scaleF1.invert(startY),
+        scaleF1.invert(endY),
+      );
+    }
+    return { delta: 0, ratio: 0 };
   };
 
   const isBrushing = step === 'brushing' && mouseButton === 'main';
+  const brushInfo = isBrushing ? getBrushInfo() : null;
 
   return (
     <FooterContainer>
-      <InfoItem>
-        <InfoItem.Label>{getLabel('F2', 'X', nuclei[0])} :</InfoItem.Label>
-        <InfoItem.Value>{formatX(getXValue())}</InfoItem.Value>
-        <InfoItem.Unit>ppm</InfoItem.Unit>
-      </InfoItem>
-
-      <InfoItem>
-        <InfoItem.Label>{getLabel('F1', 'Y', nuclei[1])} :</InfoItem.Label>
-        <InfoItem.Value>{formatY(getYValue())}</InfoItem.Value>
-        <InfoItem.Unit>ppm</InfoItem.Unit>
-      </InfoItem>
-      <InfoItem autoHide>
-        <InfoItem.Label>Intensity :</InfoItem.Label>
-        <InfoItem.Value>{getZValue()}</InfoItem.Value>
-      </InfoItem>
-      {isBrushing && (
-        <InfoItem autoHide>
-          <InfoItem.Label> Δppm :</InfoItem.Label>
-          <InfoItem.Value>{getDeltaX()}</InfoItem.Value>
+      {!leftTrace && (
+        <InfoItem>
+          <InfoItem.Label>
+            F2 ( <MF mf={nuclei[0]} /> ) :
+          </InfoItem.Label>
+          <InfoItem.Value>{formatF2(f2)}</InfoItem.Value>
+          <InfoItem.Unit>ppm</InfoItem.Unit>
         </InfoItem>
       )}
-
-      {isBrushing && (
-        <InfoItem autoHide>
-          <InfoItem.Label> ratio :</InfoItem.Label>
-          <InfoItem.Value>{getRation()}%</InfoItem.Value>
+      {!topTrace && (
+        <InfoItem>
+          <InfoItem.Label>
+            F1 ( <MF mf={nuclei[1]} /> ) :
+          </InfoItem.Label>
+          <InfoItem.Value>{formatF1(f1)}</InfoItem.Value>
+          <InfoItem.Unit>ppm</InfoItem.Unit>
         </InfoItem>
+      )}
+      <InfoItem autoHide>
+        <InfoItem.Label>Intensity :</InfoItem.Label>
+        <InfoItem.Value>{getIntensity()}</InfoItem.Value>
+      </InfoItem>
+      {brushInfo && (
+        <>
+          <InfoItem autoHide>
+            <InfoItem.Label> Δppm :</InfoItem.Label>
+            <InfoItem.Value>{brushInfo.delta}</InfoItem.Value>
+          </InfoItem>
+          <InfoItem autoHide>
+            <InfoItem.Label> ratio :</InfoItem.Label>
+            <InfoItem.Value>{brushInfo.ratio}%</InfoItem.Value>
+          </InfoItem>
+        </>
       )}
     </FooterContainer>
   );
+}
+
+/**
+ * Get the intensity of a trace at a chemical shift.
+ * The traces always display the real part of the spectrum.
+ * @param trace - The 1D spectrum displayed as a trace.
+ * @param shift - The chemical shift in ppm.
+ */
+function getTraceIntensity(trace: Spectrum1D, shift: number) {
+  const { x, re } = trace.data;
+  return re[xFindClosestIndex(x, shift)];
+}
+
+function getTraceBrushInfo(trace: Spectrum1D, start: number, end: number) {
+  const startIntensity = getTraceIntensity(trace, start);
+  const endIntensity = getTraceIntensity(trace, end) || Number.MIN_VALUE;
+  return {
+    delta: (start - end).toPrecision(6),
+    ratio: ((startIntensity / endIntensity) * 100).toFixed(2),
+  };
 }
