@@ -1,29 +1,37 @@
 import { MenuItem, SubMenu } from 'rc-menu';
 import { cloneElement, createElement } from 'react';
 
-function buildMenu(array: any[] = []) {
+type RouteClickHandler = (route: any) => void;
+
+function buildMenu(array: any[], onRouteClick: RouteClickHandler) {
   const menu: any[] = [];
   for (const item of array) {
     if (item.children && Array.isArray(item.children)) {
-      menu.push(getMenu(item.groupName, [item], []));
+      menu.push(getMenu(item.groupName, [item], [], onRouteClick));
     } else {
-      const { queryParams: query, ...itemProps } = item;
-      menu.push(
-        createElement(
-          MenuItem,
-          { key: itemProps.title, query, ...itemProps },
-          itemProps.title,
-        ),
-      );
+      menu.push(createMenuItem(item.title, item, onRouteClick));
     }
   }
   return menu;
 }
 
+function createMenuItem(
+  key: string,
+  route: any,
+  onRouteClick: RouteClickHandler,
+) {
+  return createElement(
+    MenuItem,
+    { key, title: route.title, onClick: () => onRouteClick(route) },
+    route.title,
+  );
+}
+
 function getMenu(
   key: any,
-  array: any[] = [],
-  nodes: any[] = [],
+  array: any[],
+  nodes: any[],
+  onRouteClick: RouteClickHandler,
   parentIndex = 0,
 ) {
   const _nodes = nodes;
@@ -42,17 +50,9 @@ function getMenu(
       });
       _nodes.push(node);
       // eslint-disable-next-line unicorn/no-useless-recursion
-      return getMenu(index + key, array[index].children, _nodes, 0);
+      return getMenu(index + key, array[index].children, _nodes, onRouteClick);
     } else {
-      const { queryParams: query, ...itemProps } = array[index];
-
-      children.push(
-        createElement(
-          MenuItem,
-          { key: index + key, query, ...itemProps },
-          itemProps.title,
-        ),
-      );
+      children.push(createMenuItem(index + key, array[index], onRouteClick));
     }
   }
   return _nodes;

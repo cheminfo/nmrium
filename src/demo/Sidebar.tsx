@@ -101,8 +101,15 @@ export default memo(function Sidebar(props: SidebarProps) {
 
   const navigate = useNavigate();
   const menu = useMemo(() => {
-    return buildMenu(routes);
-  }, [routes]);
+    return buildMenu(routes, (route) => {
+      const id = Math.random().toString(36).replace('0.', '');
+      const view = (route.view || 'View') + getKey(route.file);
+      void navigate({
+        pathname: `/SamplesDashboard/${id}/${view}`,
+        search: createSearchParams(route.queryParams || {}).toString(),
+      });
+    });
+  }, [routes, navigate]);
 
   return (
     <SidebarContainer isMenuClosed={menuIsClosed} className="demo-side-bar">
@@ -116,23 +123,7 @@ export default memo(function Sidebar(props: SidebarProps) {
       </SidebarHeader>
       <SidebarWrapper isMenuClosed={menuIsClosed}>
         {/* @ts-expect-error menu typings are wrong */}
-        <Menu
-          onClick={(e: any) => {
-            // TODO: use non-deprecated API of rc-menu
-            const itemProps = e.item.props;
-            void navigate({
-              pathname: `/SamplesDashboard/${Math.random()
-                .toString(36)
-                .replace('0.', '')}/${
-                (itemProps.view || 'View') + getKey(itemProps.file)
-              }`,
-              search: createSearchParams(itemProps?.query || {}).toString(),
-            });
-          }}
-          mode="inline"
-        >
-          {menu}
-        </Menu>
+        <Menu mode="inline">{menu}</Menu>
       </SidebarWrapper>
     </SidebarContainer>
   );
