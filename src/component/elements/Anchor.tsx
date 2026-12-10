@@ -362,6 +362,7 @@ export function Anchor({
       )}
 
       <AnchorItem
+        data-testid="anchor"
         cursor={cursor}
         style={{
           transform: `translate(calc(${position.x}px - 50%), calc(${position.y}px - 50%))`,

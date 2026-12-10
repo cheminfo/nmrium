@@ -178,6 +178,31 @@ test('Processed spectra filters', async ({ page }) => {
   });
 });
 
+test('Baseline anchors cannot be added outside of the spectrum', async ({
+  page,
+}) => {
+  const nmrium = await NmriumPage.create(page);
+  await nmrium.openDemo('Simple spectra', '19F with baseline problems', {
+    waitFor1DSpectrum: '19F_baseline_Re',
+  });
+  await nmrium.clickNMRViewerTool('baselineCorrection');
+
+  const anchors = nmrium.viewer.locator.getByTestId('anchor');
+  await expect(anchors).not.toHaveCount(0);
+  const initialCount = await anchors.count();
+
+  const { width } = await nmrium.viewer.getBoundingBox();
+
+  // The right margin of the viewer is after the end of the spectrum.
+  await nmrium.viewer.locator.click({ position: { x: width - 5, y: 100 } });
+  // This click is inside of the spectrum. If the previous one had also added an
+  // anchor, there would be two more.
+  await nmrium.viewer.locator.click({
+    position: { x: width / 2, y: 100 },
+  });
+  await expect(anchors).toHaveCount(initialCount + 1);
+});
+
 test('Exclusion zones', async ({ page }) => {
   const nmrium = await NmriumPage.create(page);
   await test.step('Open Coffee example', async () => {

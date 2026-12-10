@@ -28,6 +28,7 @@ import { usePreferences } from '../context/PreferencesContext.js';
 import { useScaleChecked } from '../context/ScaleContext.js';
 import { usePanelPreferences } from '../hooks/usePanelPreferences.js';
 import useSpectrum from '../hooks/useSpectrum.js';
+import useTempSpectrum from '../hooks/useTempSpectrum.js';
 import { useVerticalAlign } from '../hooks/useVerticalAlign.js';
 import MultipletAnalysisModal from '../modal/MultipletAnalysisModal.js';
 import { sortRange } from '../reducer/helper/getRange.js';
@@ -79,6 +80,7 @@ export function BrushTracker1D({ children }: Required<PropsWithChildren>) {
   const isClickDebounced = clickDebounceTools.has(selectedTool);
   const brushStartRef = useRef<number | null>(null);
   const spectrum = useSpectrum();
+  const tempSpectrum = useTempSpectrum();
   const align = useVerticalAlign();
   const dispatch = useDispatch();
   const { dispatch: dispatchPreferences, current: currentPreferences } =
@@ -471,6 +473,13 @@ export function BrushTracker1D({ children }: Required<PropsWithChildren>) {
 
             break;
           case 'baselineCorrection': {
+            if (!isSpectrum1D(tempSpectrum)) break;
+
+            const { x } = tempSpectrum.data;
+            const lastX = x.at(-1);
+            // Anchors outside of the data range would distort the baseline.
+            if (lastX === undefined || xPPM < x[0] || xPPM > lastX) break;
+
             updateFilterOptions((prev) => {
               const { anchors = [], ...other } = prev || {};
               return {
@@ -495,6 +504,7 @@ export function BrushTracker1D({ children }: Required<PropsWithChildren>) {
       selectedTool,
       showStocsy,
       spectrum,
+      tempSpectrum,
       updateFilterOptions,
     ],
   );
