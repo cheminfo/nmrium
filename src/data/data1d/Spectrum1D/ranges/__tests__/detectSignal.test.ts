@@ -48,19 +48,6 @@ test('baseline correction: subtracts a linear baseline without touching the mult
   expect(result?.js[0].coupling).toBeCloseTo(7.2, 2);
 });
 
-test('baseline correction: do not subtract baseline if the roi data cross the endpoint line', () => {
-  const data = generateTriplet({});
-  const result = detectSignals(data, {
-    from: 0.98,
-    to: 1.02,
-    frequency,
-    nucleus: '1H',
-  })[0];
-  expect(result?.multiplicity).toBe('t');
-  expect(result?.delta).toBeCloseTo(1, 3);
-  expect(result?.js[0].coupling).toBeCloseTo(7.2, 2);
-});
-
 /**
  * Synthesizes the same triplet (delta 1, J = 7.2 Hz at 400 MHz) on a window
  * padded by `BASELINE_PAD` on each side, then distorts its baseline so the

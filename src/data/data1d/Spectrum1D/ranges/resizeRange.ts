@@ -4,7 +4,9 @@ import type { Logger } from 'cheminfo-types';
 import { xyIntegration } from 'ml-spectra-processing';
 import { mapRanges } from 'nmr-processing';
 
-import detectSignals from './detectSignals.js';
+import { isAssigned } from '../isRangeAssigned.js';
+
+import detectSignals, { BELOW_MANUAL_CUTOFF_WARNING } from './detectSignals.js';
 
 export function resizeRange(
   spectrum: Spectrum1D,
@@ -41,6 +43,18 @@ export function resizeRange(
     ],
     spectrum,
   );
+
+  if (newRange && signals.length === 0 && newRange.signals.length === 0) {
+    const hadAssignments = range.signals.some(
+      (signal) => signal.assignment || isAssigned(signal),
+    );
+    const warning = `${BELOW_MANUAL_CUTOFF_WARNING} The range was resized without signals.`;
+    logger?.warn(
+      hadAssignments
+        ? `${warning} Existing signal assignments were removed.`
+        : warning,
+    );
+  }
 
   return newRange;
 }
