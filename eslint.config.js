@@ -78,18 +78,34 @@ export default defineConfig(
       'no-restricted-imports': [
         'error',
         {
-          name: 'lodash',
-          message:
-            "Use a deep import instead, like for example 'lodash/merge.js'",
-        },
-        {
-          name: '@simbathesailor/use-what-changed',
-          message: 'Remove use-what-changed before committing the code',
-        },
-        {
-          name: 'file-saver',
-          message:
-            'Use our internal utility at `src/component/utility/save_as.ts`',
+          paths: [
+            {
+              name: 'lodash',
+              message:
+                "Use a deep import instead, like for example 'lodash/merge.js'",
+            },
+            {
+              name: '@simbathesailor/use-what-changed',
+              message: 'Remove use-what-changed before committing the code',
+            },
+            {
+              name: 'file-saver',
+              message:
+                'Use our internal utility at `src/component/utility/save_as.ts`',
+            },
+            {
+              name: 'react-icons',
+              message:
+                "Import Lucide icons from 'react-icons/lu'. See https://lucide.dev/icons",
+            },
+          ],
+          patterns: [
+            {
+              group: ['react-icons/*', '!react-icons/lu'],
+              message:
+                "Only Lucide react-icons are allowed: import from 'react-icons/lu'. See https://lucide.dev/icons",
+            },
+          ],
         },
       ],
     },
