@@ -4,8 +4,6 @@ import type { Logger } from 'cheminfo-types';
 import { xyIntegration } from 'ml-spectra-processing';
 import { mapRanges } from 'nmr-processing';
 
-import { isAssigned } from '../isRangeAssigned.js';
-
 import detectSignals, { BELOW_MANUAL_CUTOFF_WARNING } from './detectSignals.js';
 
 export function resizeRange(
@@ -18,7 +16,7 @@ export function resizeRange(
 
   const absolute = xyIntegration({ x, y }, { from, to });
 
-  const signals = detectSignals(
+  const detectedSignals = detectSignals(
     { x, y },
     {
       from,
@@ -28,6 +26,13 @@ export function resizeRange(
       logger,
     },
   ) as Signal1D[];
+  const lower = Math.min(from, to);
+  const upper = Math.max(from, to);
+  const retainedSignals = range.signals.filter(
+    (signal) => signal.delta >= lower && signal.delta <= upper,
+  );
+  const signals =
+    detectedSignals.length > 0 ? detectedSignals : retainedSignals;
 
   const [newRange] = mapRanges(
     [
@@ -44,15 +49,9 @@ export function resizeRange(
     spectrum,
   );
 
-  if (newRange && signals.length === 0 && newRange.signals.length === 0) {
-    const hadAssignments = range.signals.some(
-      (signal) => signal.assignment || isAssigned(signal),
-    );
-    const warning = `${BELOW_MANUAL_CUTOFF_WARNING} The range was resized without signals.`;
+  if (newRange && detectedSignals.length === 0) {
     logger?.warn(
-      hadAssignments
-        ? `${warning} Existing signal assignments were removed.`
-        : warning,
+      `${BELOW_MANUAL_CUTOFF_WARNING} Existing signals and assignments within the resized range were preserved.`,
     );
   }
 
