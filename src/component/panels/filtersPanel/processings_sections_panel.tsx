@@ -4,7 +4,7 @@ import type {
 } from '@zakodium/nmr-types';
 import type { ProcessingOperatorUI } from '@zakodium/nmrium-core';
 import { useMemo } from 'react';
-import { FaRegTrashAlt } from 'react-icons/fa';
+import { LuTrash2 } from 'react-icons/lu';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
 import { useChartData } from '../../context/ChartContext.tsx';
@@ -96,7 +96,7 @@ export function ProcessingsSectionsPanel() {
             id="delete-button"
             onClick={handleDeleteFilter}
             tooltip="Delete all filters"
-            icon={<FaRegTrashAlt />}
+            icon={<LuTrash2 />}
             intent="danger"
             disabled={!processings?.length}
           />

@@ -1,8 +1,7 @@
 import type { Zone } from '@zakodium/nmr-types';
 import type { Spectrum2D, ZonesViewState } from '@zakodium/nmrium-core';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { FaUnlink } from 'react-icons/fa';
-import { LuMessageSquareText } from 'react-icons/lu';
+import { LuMessageSquareText, LuUnlink } from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -219,7 +218,7 @@ const MemoizedZonesPanel = memo(function ZonesPanelInner(
           leftButtons={[
             {
               disabled: !hasZones,
-              icon: <FaUnlink />,
+              icon: <LuUnlink />,
               tooltip: 'Remove all assignments',
               onClick: handleOnRemoveAssignments,
             },

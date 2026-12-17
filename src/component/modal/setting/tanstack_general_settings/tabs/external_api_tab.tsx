@@ -2,7 +2,7 @@ import { Classes } from '@blueprintjs/core';
 import { useField } from '@tanstack/react-form';
 import { EXTERNAL_API_KEYS } from '@zakodium/nmrium-core';
 import { useMemo } from 'react';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button, createTableColumnHelper, withForm } from 'react-science/ui';
 import type { z } from 'zod';
 
@@ -104,13 +104,13 @@ export const ExternalApiTab = withForm({
                 intent="success"
                 onClick={() => insertValue(index, emptyApi())}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </CellActionsButton>
               <CellActionsButton
                 intent="danger"
                 onClick={() => removeValue(index)}
               >
-                <FaRegTrashAlt className={Classes.ICON} />
+                <LuTrash2 className={Classes.ICON} />
               </CellActionsButton>
             </CellActions>
           ),

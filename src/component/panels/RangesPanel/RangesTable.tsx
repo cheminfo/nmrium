@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import type { Info1D } from '@zakodium/nmr-types';
 import type { WorkspacePanelPreferences } from '@zakodium/nmrium-core';
-import { FaLink } from 'react-icons/fa';
+import { LuLink } from 'react-icons/lu';
 
 import { withDialog } from '../../elements/DialogManager.js';
 import { EmptyText } from '../../elements/EmptyText.js';
@@ -138,7 +138,7 @@ export default function RangesTable(props: RangesTableProps) {
 
             {tablePreferences.showAssignment && (
               <th title="Assign multiplets">
-                <FaLink style={{ fontSize: 10, margin: 'auto' }} />
+                <LuLink style={{ fontSize: 10, margin: 'auto' }} />
               </th>
             )}
             {tablePreferences.showKind && <th>Kind</th>}

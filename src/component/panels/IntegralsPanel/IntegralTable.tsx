@@ -2,7 +2,7 @@ import type { Info1D, Integral, SignalKind } from '@zakodium/nmr-types';
 import dlv from 'dlv';
 import { isIntegralSignalKind } from 'nmr-processing';
 import { memo, useCallback, useMemo } from 'react';
-import { FaRegTrashAlt } from 'react-icons/fa';
+import { LuTrash2 } from 'react-icons/lu';
 
 import { SIGNAL_KINDS } from '../../../data/constants/signalsKinds.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -155,7 +155,7 @@ function IntegralTable(props: IntegralTableProps) {
       columns.push(
         createActionColumn<Integral>({
           id: 'delete-action',
-          icon: <FaRegTrashAlt />,
+          icon: <LuTrash2 />,
           onClick: deleteIntegralHandler,
         }),
       );

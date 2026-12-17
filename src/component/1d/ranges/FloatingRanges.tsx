@@ -8,8 +8,7 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { isMultiplicityValid } from 'nmr-processing';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { BsArrowsMove } from 'react-icons/bs';
-import { FaCog, FaLink, FaTimes } from 'react-icons/fa';
+import { LuLink, LuMove, LuSettings, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import { isSignalRange } from '../../../data/utilities/RangeUtilities.js';
@@ -261,7 +260,7 @@ function InnerSVGRangesTable(props: RangesTableProps) {
       {
         prefKey: 'showAssignment',
         accessorKey: 'nbAssignment',
-        header: <FaLink x="15px" y="8px" style={{ fontSize: 10 }} />,
+        header: <LuLink x="15px" y="8px" style={{ fontSize: 10 }} />,
         width: 40,
       },
       {
@@ -400,14 +399,14 @@ function DraggableRanges(props: DraggablePublicationStringProps) {
 
   const actionButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       intent: 'none',
       title: 'Move ranges table',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <FaCog />,
+      icon: <LuSettings />,
       intent: 'none',
       title: 'Table preferences',
       onClick: () => {
@@ -415,7 +414,7 @@ function DraggableRanges(props: DraggablePublicationStringProps) {
       },
     },
     {
-      icon: <FaTimes />,
+      icon: <LuX />,
       intent: 'danger',
       title: 'Hide ranges table',
       onClick: handleRemove,

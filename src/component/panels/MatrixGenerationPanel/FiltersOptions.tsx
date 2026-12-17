@@ -1,6 +1,6 @@
 import { Button, Classes } from '@blueprintjs/core';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 
 import type { MatrixFilter } from '../../../data/matrixGeneration.js';
 import {
@@ -198,7 +198,7 @@ function FiltersPanelGroupHeader({ index }: { index: number }) {
           variant="outlined"
           onClick={() => handleAdd(index + 1)}
         >
-          <FaPlus className={Classes.ICON} />
+          <LuPlus className={Classes.ICON} />
         </Button>
         <Button
           size="small"
@@ -206,7 +206,7 @@ function FiltersPanelGroupHeader({ index }: { index: number }) {
           intent="danger"
           onClick={() => handleDelete(index)}
         >
-          <FaRegTrashAlt className={Classes.ICON} />
+          <LuTrash2 className={Classes.ICON} />
         </Button>
       </div>
     </div>

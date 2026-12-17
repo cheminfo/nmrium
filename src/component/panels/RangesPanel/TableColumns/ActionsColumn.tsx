@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { FaEdit, FaRegTrashAlt, FaSearchPlus } from 'react-icons/fa';
+import { LuSquarePen, LuTrash2, LuZoomIn } from 'react-icons/lu';
 
 import { SIGNAL_KINDS } from '../../../../data/constants/signalsKinds.js';
 import { useDispatch } from '../../../context/DispatchContext.js';
@@ -75,7 +75,7 @@ function ActionsColumn({
               className="delete-button"
               onClick={() => deleteRange(row?.id)}
             >
-              <FaRegTrashAlt />
+              <LuTrash2 />
             </button>
           )}
           {showZoomAction && (
@@ -84,7 +84,7 @@ function ActionsColumn({
               className="zoom-button"
               onClick={() => zoomRange(row)}
             >
-              <FaSearchPlus title="Zoom to range in spectrum" />
+              <LuZoomIn title="Zoom to range in spectrum" />
             </button>
           )}
           {showEditAction && (
@@ -107,7 +107,7 @@ function ActionsColumn({
                 openDialog(EditRangeModal, row.id);
               }}
             >
-              <FaEdit color="blue" />
+              <LuSquarePen color="blue" />
             </button>
           )}
         </ActionsCell>

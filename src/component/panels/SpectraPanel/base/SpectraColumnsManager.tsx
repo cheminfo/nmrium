@@ -2,7 +2,7 @@ import { Checkbox, Classes } from '@blueprintjs/core';
 import type { SpectraTableColumn } from '@zakodium/nmrium-core';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 
 import type { InputStyle } from '../../../elements/Input.js';
@@ -144,7 +144,7 @@ export function SpectraColumnsManager(props: SpectraColumnsManagerProps) {
                 tooltipProps={{ content: '', disabled: true }}
                 onClick={() => onAdd(nucleus, row.index + 1)}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </Button>
               {!record?.name && (
                 <Button
@@ -154,7 +154,7 @@ export function SpectraColumnsManager(props: SpectraColumnsManagerProps) {
                   tooltipProps={{ content: '', disabled: true }}
                   onClick={() => onDelete(nucleus, row.index)}
                 >
-                  <FaRegTrashAlt className={Classes.ICON} />
+                  <LuTrash2 className={Classes.ICON} />
                 </Button>
               )}
             </div>

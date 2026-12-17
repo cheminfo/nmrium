@@ -2,7 +2,7 @@ import type { Info1D, Integrals } from '@zakodium/nmr-types';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrIntegrate } from 'cheminfo-font';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { ImLink } from 'react-icons/im';
+import { LuLink } from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -141,7 +141,7 @@ function IntegralPanelInner(props: IntegralPanelInnerProps) {
               ),
             },
             {
-              icon: <ImLink />,
+              icon: <LuLink />,
               tooltip: 'Fixed integration values',
               onClick: toggleConstantSumHandler,
               active: integrals?.options?.isSumConstant,

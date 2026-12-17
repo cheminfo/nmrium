@@ -1,37 +1,37 @@
 import {
-  FaCopy,
-  FaDownload,
-  FaFile,
-  FaFileDownload,
-  FaFileImage,
-} from 'react-icons/fa';
+  LuCopy,
+  LuDownload,
+  LuFile,
+  LuFileDown,
+  LuFileImage,
+} from 'react-icons/lu';
 
 import type { ToolbarPopoverMenuItem } from '../elements/ToolbarPopoverItem.js';
 
 const IMPORT_MENU: ToolbarPopoverMenuItem[] = [
   {
-    icon: <FaFile />,
+    icon: <LuFile />,
     text: 'Import from file system (Press Ctrl+o)',
     data: {
       id: 'importFile',
     },
   },
   {
-    icon: <FaFile />,
+    icon: <LuFile />,
     text: 'Add JCAMP-DX from URL',
     data: {
       id: 'importJDX',
     },
   },
   {
-    icon: <FaFile />,
+    icon: <LuFile />,
     text: 'Generate spectrum from publication string',
     data: {
       id: 'importPublicationString',
     },
   },
   {
-    icon: <FaFile />,
+    icon: <LuFile />,
     text: 'Import meta information',
     data: {
       id: 'importMetaInformation',
@@ -52,7 +52,7 @@ export type ExportMenuItems = Array<
 >;
 const EXPORT_MENU: ExportMenuItems = [
   {
-    icon: <FaFileDownload />,
+    icon: <LuFileDown />,
     text: 'Save data',
     tooltip: {
       title: 'Save data',
@@ -63,7 +63,7 @@ const EXPORT_MENU: ExportMenuItems = [
     },
   },
   {
-    icon: <FaFileDownload />,
+    icon: <LuFileDown />,
     text: 'Save as',
     tooltip: {
       title: 'Save as',
@@ -74,28 +74,28 @@ const EXPORT_MENU: ExportMenuItems = [
     },
   },
   {
-    icon: <FaDownload />,
+    icon: <LuDownload />,
     text: 'Export as SVG',
     data: {
       id: 'svg',
     },
   },
   {
-    icon: <FaFileImage />,
+    icon: <LuFileImage />,
     text: 'Export as PNG',
     data: {
       id: 'png',
     },
   },
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy image to clipboard (Press Ctrl+c)',
     data: {
       id: 'copy',
     },
   },
   {
-    icon: <FaFileDownload />,
+    icon: <LuFileDown />,
     text: 'Export as NMReData',
     data: {
       id: 'nmre',

@@ -1,4 +1,4 @@
-import { FaRegEyeSlash } from 'react-icons/fa';
+import { LuEyeOff } from 'react-icons/lu';
 
 interface EmptyDataRowProps {
   numColumns: number;
@@ -13,7 +13,7 @@ export function EmptyDataRow(props: EmptyDataRowProps) {
         colSpan={numColumns}
         style={{ textAlign: 'center', padding: '0.5em' }}
       >
-        <FaRegEyeSlash
+        <LuEyeOff
           style={{
             display: 'inline-block',
             margin: '0px 10px',

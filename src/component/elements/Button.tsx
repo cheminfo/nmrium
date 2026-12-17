@@ -9,7 +9,7 @@ import type {
   ElementType,
   MouseEvent,
 } from 'react';
-import { FaInfoCircle } from 'react-icons/fa';
+import { LuInfo } from 'react-icons/lu';
 
 type Size = 'xSmall' | 'small' | 'medium' | 'large';
 
@@ -342,7 +342,7 @@ Button.Info = function ButtonInfo<E extends ElementType = 'button'>(
 ) {
   return (
     <Button {...props}>
-      <FaInfoCircle />
+      <LuInfo />
     </Button>
   );
 };

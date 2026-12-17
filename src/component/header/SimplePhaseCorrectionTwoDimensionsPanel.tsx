@@ -1,6 +1,5 @@
 import { Select } from '@blueprintjs/select';
-import { FaRulerHorizontal, FaRulerVertical } from 'react-icons/fa';
-import { MdLooksTwo } from 'react-icons/md';
+import { LuMove, LuMoveHorizontal, LuMoveVertical } from 'react-icons/lu';
 import { Button, Toolbar } from 'react-science/ui';
 
 import ActionButtons from '../elements/ActionButtons.js';
@@ -53,13 +52,13 @@ export function SimplePhaseCorrectionTwoDimensionsPanel() {
             <Toolbar>
               <Toolbar.Item
                 tooltip="Horizontal"
-                icon={<FaRulerHorizontal />}
+                icon={<LuMoveHorizontal />}
                 active={activeTraceDirection === 'horizontal'}
                 onClick={() => onChangeHandler('horizontal')}
               />
               <Toolbar.Item
                 tooltip="Vertical"
-                icon={<FaRulerVertical />}
+                icon={<LuMoveVertical />}
                 active={activeTraceDirection === 'vertical'}
                 onClick={() => onChangeHandler('vertical')}
               />
@@ -69,7 +68,7 @@ export function SimplePhaseCorrectionTwoDimensionsPanel() {
             <Toolbar>
               <Toolbar.Item
                 tooltip="Add the trace in both directions"
-                icon={<MdLooksTwo />}
+                icon={<LuMove />}
                 active={addTracesToBothDirections}
                 onClick={handleToggleAddTraceToBothDirections}
               />

@@ -6,7 +6,7 @@ import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { splitPatterns } from 'nmr-processing';
 import { useCallback, useMemo, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { FaSearchPlus } from 'react-icons/fa';
+import { LuZoomIn } from 'react-icons/lu';
 
 import { useDispatch } from '../../context/DispatchContext.js';
 import type { DialogProps } from '../../elements/DialogManager.js';
@@ -138,7 +138,7 @@ function InnerEditRangeModal(props: InnerEditRangeModalProps) {
               intent="success"
               style={{ marginRight: '5px', borderRadius: '5px' }}
               icon={
-                <FaSearchPlus title="Set to default view on range in spectrum" />
+                <LuZoomIn title="Set to default view on range in spectrum" />
               }
               variant="minimal"
               onClick={handleOnZoom}

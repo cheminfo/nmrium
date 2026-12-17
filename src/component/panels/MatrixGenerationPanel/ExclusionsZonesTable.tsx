@@ -1,7 +1,7 @@
 import { Button, Classes } from '@blueprintjs/core';
 import { useCallback, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { FaRegTrashAlt } from 'react-icons/fa';
+import { LuTrash2 } from 'react-icons/lu';
 
 import { NumberInput2Controller } from '../../elements/NumberInput2Controller.js';
 import {
@@ -66,7 +66,7 @@ export function ExclusionsZonesTable() {
               intent="danger"
               onClick={() => handleDelete(row.index)}
             >
-              <FaRegTrashAlt className={Classes.ICON} />
+              <LuTrash2 className={Classes.ICON} />
             </Button>
           );
         },

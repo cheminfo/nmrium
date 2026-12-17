@@ -1,7 +1,7 @@
 import { Classes } from '@blueprintjs/core';
 import { useField } from '@tanstack/react-form';
 import { useCallback, useMemo } from 'react';
-import { FaLink, FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuLink, LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button, createTableColumnHelper, withForm } from 'react-science/ui';
 import type { z } from 'zod';
 
@@ -124,13 +124,13 @@ export const DatabaseTab = withForm({
                 intent="success"
                 onClick={() => handleAdd(index + 1)}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </CellActionsButton>
               <CellActionsButton
                 intent="danger"
                 onClick={() => handleDelete(index)}
               >
-                <FaRegTrashAlt className={Classes.ICON} />
+                <LuTrash2 className={Classes.ICON} />
               </CellActionsButton>
 
               {isGoogleDocument(original.url) && (
@@ -139,7 +139,7 @@ export const DatabaseTab = withForm({
                   onClick={() => window.open(original.url, '_blank')}
                   tooltipProps={{ content: 'Open document', compact: true }}
                 >
-                  <FaLink className={Classes.ICON} />
+                  <LuLink className={Classes.ICON} />
                 </CellActionsButton>
               )}
             </CellActions>

@@ -2,8 +2,7 @@ import type { Spectrum } from '@zakodium/nmrium-core';
 import dlv from 'dlv';
 import { useState } from 'react';
 import { useResizeObserver } from 'react-d3-utils';
-import { BsArrowsMove } from 'react-icons/bs';
-import { FaTimes } from 'react-icons/fa';
+import { LuMove, LuX } from 'react-icons/lu';
 import { SVGStyledText } from 'react-science/ui';
 
 import { useIsInset } from '../../1d/inset/InsetProvider.js';
@@ -149,7 +148,7 @@ export default function SpectrumInfoBlock() {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       onPointerDown: (event) => {
         event.stopPropagation();
         onPointerDown(event);
@@ -159,7 +158,7 @@ export default function SpectrumInfoBlock() {
       style: { cursor: 'move' },
     },
     {
-      icon: <FaTimes />,
+      icon: <LuX />,
       onClick: () => {
         dispatch({
           type: 'TOGGLE_INFORMATION_BLOCK',

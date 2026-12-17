@@ -3,8 +3,7 @@ import type { BoundingBox, Spectrum, TextStyle } from '@zakodium/nmrium-core';
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import type { SVGProps } from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BsArrowsMove } from 'react-icons/bs';
-import { FaEdit, FaTimes } from 'react-icons/fa';
+import { LuMove, LuSquarePen, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 import { SVGStyledText } from 'react-science/ui';
 
@@ -346,14 +345,14 @@ function DraggablePublicationString(props: DraggablePublicationStringProps) {
 
   const actionButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       intent: 'none',
       title: 'Move publication string',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <FaEdit />,
+      icon: <LuSquarePen />,
       intent: 'primary',
       title: 'Configure publication string',
       onClick: () => {
@@ -361,7 +360,7 @@ function DraggablePublicationString(props: DraggablePublicationStringProps) {
       },
     },
     {
-      icon: <FaTimes />,
+      icon: <LuX />,
       intent: 'danger',
       title: 'Hide publication string',
       onClick: handleRemove,

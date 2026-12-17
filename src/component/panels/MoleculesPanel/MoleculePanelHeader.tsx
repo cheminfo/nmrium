@@ -3,22 +3,24 @@ import { autoLabel } from 'openchemlib-utils';
 import type { ReactNode } from 'react';
 import { useCallback } from 'react';
 import {
-  FaCopy,
-  FaDatabase,
-  FaDownload,
-  FaFileExport,
-  FaFileImage,
-  FaHashtag,
-  FaMinusSquare,
-  FaPaste,
-  FaPlus,
-  FaPlusSquare,
-  FaRegBookmark,
-  FaRegTrashAlt,
-} from 'react-icons/fa';
-import { FaMaximize, FaMinimize } from 'react-icons/fa6';
-import { IoOpenOutline } from 'react-icons/io5';
-import { MdFlashAuto, MdOutlineLabelOff } from 'react-icons/md';
+  LuBookmark,
+  LuClipboardPaste,
+  LuCopy,
+  LuDatabase,
+  LuDownload,
+  LuEraser,
+  LuExternalLink,
+  LuFileImage,
+  LuFileOutput,
+  LuHash,
+  LuMaximize2,
+  LuMinimize2,
+  LuPlus,
+  LuSquareMinus,
+  LuSquarePlus,
+  LuTrash2,
+  LuWandSparkles,
+} from 'react-icons/lu';
 import { PanelHeader, Toolbar, TooltipHelpContent } from 'react-science/ui';
 
 import type {
@@ -66,49 +68,49 @@ interface ExportDataItem {
 
 const MOL_EXPORT_MENU: Array<ToolbarPopoverMenuItem<ExportDataItem>> = [
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy as SMILES',
     data: {
       id: 'CopyAsSmiles',
     },
   },
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy as molfile V2',
     data: {
       id: 'CopyAsMolfileV2',
     },
   },
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy as molfile V3',
     data: {
       id: 'CopyAsMolfileV3',
     },
   },
   {
-    icon: <FaDownload />,
+    icon: <LuDownload />,
     text: 'Save as molfile V2',
     data: {
       id: 'SaveAsMolfileV2',
     },
   },
   {
-    icon: <FaDownload />,
+    icon: <LuDownload />,
     text: 'Save as molfile V3',
     data: {
       id: 'SaveAsMolfileV3',
     },
   },
   {
-    icon: <FaFileImage />,
+    icon: <LuFileImage />,
     text: 'Copy as PNG',
     data: {
       id: 'CopyAsPng',
     },
   },
   {
-    icon: <FaDownload />,
+    icon: <LuDownload />,
     text: 'Export as SVG',
     data: {
       id: 'SaveAsSvg',
@@ -363,25 +365,25 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
   const showCounter = hasMolecules && renderSource !== 'predictionPanel';
   const moreMenu: ToolbarPopoverMenuItem[] = [
     {
-      icon: <FaMaximize />,
+      icon: <LuMaximize2 />,
       text: 'Expand all hydrogens',
       disabled: !hasMolecules,
       onClick: () => expandMoleculeHydrogens(true),
     },
     {
-      icon: <FaMinimize />,
+      icon: <LuMinimize2 />,
       text: 'Collapse all hydrogens',
       disabled: !hasMolecules,
       onClick: () => expandMoleculeHydrogens(false),
     },
     {
-      icon: <MdOutlineLabelOff />,
+      icon: <LuEraser />,
       text: 'Clear custom atom labels',
       disabled: !hasMolecules,
       onClick: () => clearCustomAtomLabels(),
     },
     {
-      icon: <MdFlashAuto />,
+      icon: <LuWandSparkles />,
       text: 'Auto label atoms',
       disabled: !hasMolecules,
       tooltip: {
@@ -393,17 +395,17 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
       onClick: () => autoLabels(),
     },
     {
-      icon: <FaDatabase />,
+      icon: <LuDatabase />,
       text: 'Template database',
       onClick: () => openDialog('autoLabelDatabaseDialog'),
     },
     {
-      icon: <FaPlusSquare />,
+      icon: <LuSquarePlus />,
       text: 'Add prochirality',
       onClick: () => toggleProchirality('add'),
     },
     {
-      icon: <FaMinusSquare />,
+      icon: <LuSquareMinus />,
       text: 'Remove prochirality',
       onClick: () => toggleProchirality('remove'),
     },
@@ -426,20 +428,20 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
             onClick={exportHandler}
             disabled={!hasMolecules}
             tooltip="Export As"
-            icon={<FaFileExport />}
+            icon={<LuFileOutput />}
             id="molecule-export-as"
           />
         )}
         <Toolbar.Item
           tooltip="Paste SMILES, molfile or chemical groups"
-          icon={<FaPaste />}
+          icon={<LuClipboardPaste />}
           onClick={handlePasteMoleculeAction}
           data-testid="paste-molecule-action"
         />
         {renderSource === 'moleculePanel' && (
           <Toolbar.Item
             tooltip="Add molecule"
-            icon={<FaPlus />}
+            icon={<LuPlus />}
             onClick={onOpenMoleculeEditor}
           />
         )}
@@ -448,7 +450,7 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
           <>
             <Toolbar.Item
               tooltip="Delete molecule"
-              icon={<FaRegTrashAlt />}
+              icon={<LuTrash2 />}
               onClick={handleDelete}
               disabled={!hasMolecules}
             />
@@ -458,7 +460,7 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
 
             <Toolbar.Item
               tooltip={`${booleanToString(!isActiveAnnotation('atom-numbers'))} atom number`}
-              icon={<FaHashtag />}
+              icon={<LuHash />}
               onClick={() => toggleAtomAnnotation('atom-numbers')}
               active={isActiveAnnotation('atom-numbers')}
               disabled={!hasMolecules}
@@ -471,7 +473,7 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
                   link="https://docs.nmrium.org/help/structure-labelling/"
                 />
               }
-              icon={<FaRegBookmark />}
+              icon={<LuBookmark />}
               onClick={() => toggleAtomAnnotation('custom-labels')}
               active={isActiveAnnotation('custom-labels')}
               disabled={!hasMolecules}
@@ -481,7 +483,7 @@ export default function MoleculePanelHeader(props: MoleculePanelHeaderProps) {
 
         <Toolbar.Item
           tooltip="Float molecule"
-          icon={<IoOpenOutline />}
+          icon={<LuExternalLink />}
           onClick={floatMoleculeHandler}
           active={moleculesView?.[moleculeKey]?.floating.visible}
           disabled={!hasMolecules}

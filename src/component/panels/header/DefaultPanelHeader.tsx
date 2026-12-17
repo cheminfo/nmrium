@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Fragment, useState } from 'react';
-import { FaFilter, FaRegTrashAlt } from 'react-icons/fa';
+import { LuFilter, LuTrash2 } from 'react-icons/lu';
 import type { ToolbarItemProps as BaseToolbarItemProps } from 'react-science/ui';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
@@ -81,7 +81,7 @@ function DefaultPanelHeader(props: DefaultPanelHeaderProps) {
               id="delete-button"
               onClick={onDelete}
               tooltip={deleteTooltip}
-              icon={<FaRegTrashAlt />}
+              icon={<LuTrash2 />}
               intent="danger"
               disabled={!total || disableDelete}
             />
@@ -93,7 +93,7 @@ function DefaultPanelHeader(props: DefaultPanelHeaderProps) {
               onClick={handleFilter}
               tooltip={filterTooltip}
               active={isFiltered}
-              icon={<FaFilter />}
+              icon={<LuFilter />}
             />
           )}
           {mapToolbarButtons(leftButtons)}

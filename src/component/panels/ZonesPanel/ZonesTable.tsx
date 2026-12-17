@@ -5,7 +5,7 @@ import type {
   Zones2DNucleusPreferences,
 } from '@zakodium/nmrium-core';
 import type { ReactNode } from 'react';
-import { FaLink } from 'react-icons/fa';
+import { LuLink } from 'react-icons/lu';
 
 import { withDialog } from '../../elements/DialogManager.js';
 import { EmptyText } from '../../elements/EmptyText.js';
@@ -128,7 +128,7 @@ function ZonesTable(props: ZonesTableProps) {
             {(deltaX.show || deltaY.show) && <th colSpan={2}>δ (ppm)</th>}
             {showAssignment && (
               <th colSpan={2}>
-                <FaLink />
+                <LuLink />
               </th>
             )}
             {showKind && <th rowSpan={2}>Kind</th>}

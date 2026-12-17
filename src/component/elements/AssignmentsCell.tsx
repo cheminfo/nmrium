@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import type { HTMLAttributes } from 'react';
-import { FaMinusCircle } from 'react-icons/fa';
+import { LuCircleMinus } from 'react-icons/lu';
 
 interface AssignmentTableCellProps {
   hideRemoveAssignmentButton?: boolean;
@@ -38,7 +38,7 @@ export function AssignmentsCell(props: AssignmentsCellProps) {
           }}
           onClick={onRemove}
         >
-          <FaMinusCircle color="red" />
+          <LuCircleMinus color="red" />
         </button>
       </sup>
     </AssignmentTableCell>

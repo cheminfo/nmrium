@@ -6,7 +6,7 @@ import { getShiftX } from 'nmr-processing';
 import type { CSSProperties } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Toolbar } from 'react-science/ui';
 
 import { NumberInput2Controller } from '../../../../../elements/NumberInput2Controller.js';
@@ -202,7 +202,7 @@ export function SignalPeaksTable(props: SignalPeaksTableProps) {
                   intent="danger"
                   onClick={() => deleteHandler(row.index)}
                 >
-                  <FaRegTrashAlt className={Classes.ICON} />
+                  <LuTrash2 className={Classes.ICON} />
                 </Button>
               )}
             </div>
@@ -223,13 +223,13 @@ export function SignalPeaksTable(props: SignalPeaksTableProps) {
       <div style={{ padding: '5px 0', display: 'flex' }}>
         <Toolbar>
           <Toolbar.Item
-            icon={<FaPlus />}
+            icon={<LuPlus />}
             tooltip="Add a new peak"
             intent="success"
             onClick={() => addHandler(signal?.peaks || [])}
           />
           <Toolbar.Item
-            icon={<FaRegTrashAlt />}
+            icon={<LuTrash2 />}
             tooltip="Delete all peaks"
             intent="danger"
             onClick={deleteAllHandler}

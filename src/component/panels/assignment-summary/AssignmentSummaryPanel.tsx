@@ -3,7 +3,7 @@ import { Molecule } from 'openchemlib';
 import type { GroupedDiaID } from 'openchemlib-utils';
 import { TopicMolecule } from 'openchemlib-utils';
 import { useMemo, useState } from 'react';
-import { FaHashtag } from 'react-icons/fa';
+import { LuHash } from 'react-icons/lu';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
 import type { StateMoleculeExtended } from '../../../data/molecules/Molecule.js';
@@ -221,7 +221,7 @@ function AssignmentSummary(props: AssignmentSummaryProps) {
       <PanelHeader>
         <Toolbar>
           <Toolbar.Item
-            icon={<FaHashtag />}
+            icon={<LuHash />}
             tooltip={`${booleanToString(!showAtomNumbers)} atom numbers column`}
             active={showAtomNumbers}
             onClick={onToggleAtomNumbers}

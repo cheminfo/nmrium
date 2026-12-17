@@ -1,12 +1,7 @@
 import styled from '@emotion/styled';
 import { assertDefined } from '@zakodium/utils';
 import { memo, useMemo } from 'react';
-import {
-  FaFilm,
-  FaQuestionCircle,
-  FaRegSave,
-  FaRegWindowMaximize,
-} from 'react-icons/fa';
+import { LuCircleHelp, LuFilm, LuMaximize, LuSave } from 'react-icons/lu';
 import { Button as RSButton, Toolbar, useFullscreen } from 'react-science/ui';
 
 import { docsBaseUrl } from '../../constants.js';
@@ -186,7 +181,7 @@ function HeaderInner(props: HeaderInnerProps) {
                   id="user-manual"
                   tooltip="User manual"
                   onClick={() => window.open(docsBaseUrl, '_blank')}
-                  icon={<FaQuestionCircle />}
+                  icon={<LuCircleHelp />}
                 />
               )}
               <Toolbar.Item
@@ -195,7 +190,7 @@ function HeaderInner(props: HeaderInnerProps) {
                 onClick={() =>
                   window.open('https://www.nmrium.org/tutorials', '_blank')
                 }
-                icon={<FaFilm />}
+                icon={<LuFilm />}
               />
 
               {!hideGeneralSettings && (
@@ -207,7 +202,7 @@ function HeaderInner(props: HeaderInnerProps) {
                   id="full-screen"
                   onClick={fullscreen.toggle}
                   tooltip="Full screen"
-                  icon={<FaRegWindowMaximize />}
+                  icon={<LuMaximize />}
                 />
               )}
             </Toolbar>
@@ -243,7 +238,7 @@ function SaveButton() {
         })}
         toolTip="Save workspace locally in the browser"
       >
-        <FaRegSave />
+        <LuSave />
       </Button.Done>
       <SaveSettingsModal />
     </>

@@ -2,9 +2,7 @@ import styled from '@emotion/styled';
 import type { MoleculeView } from '@zakodium/nmrium-core';
 import { useEffect, useState } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { BsArrowsMove } from 'react-icons/bs';
-import { FaHashtag, FaRegBookmark, FaTimes } from 'react-icons/fa';
-import { MdFormatColorText } from 'react-icons/md';
+import { LuBaseline, LuBookmark, LuHash, LuMove, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import type {
@@ -110,14 +108,14 @@ export function DraggableStructure(props: DraggableStructureProps) {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       intent: 'none',
       title: 'Move molecule',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <FaTimes />,
+      icon: <LuX />,
       intent: 'danger',
       title: 'Hide molecule',
       onClick: floatMoleculeHandler,
@@ -126,7 +124,7 @@ export function DraggableStructure(props: DraggableStructureProps) {
       elementType: 'separator',
     },
     {
-      icon: <MdFormatColorText />,
+      icon: <LuBaseline />,
       title: `${booleanToString(!moleculeView.showLabel)} molecule label`,
       onClick: handleToggleMoleculeLabel,
       active: moleculeView.showLabel,
@@ -135,13 +133,13 @@ export function DraggableStructure(props: DraggableStructureProps) {
       elementType: 'separator',
     },
     {
-      icon: <FaHashtag />,
+      icon: <LuHash />,
       title: `${booleanToString(!isActiveAnnotation('atom-numbers'))} atom number`,
       onClick: () => toggleAtomAnnotation('atom-numbers'),
       active: isActiveAnnotation('atom-numbers'),
     },
     {
-      icon: <FaRegBookmark />,
+      icon: <LuBookmark />,
       title: `${booleanToString(!isActiveAnnotation('custom-labels'))} custom labels`,
       onClick: () => toggleAtomAnnotation('custom-labels'),
       active: isActiveAnnotation('custom-labels'),

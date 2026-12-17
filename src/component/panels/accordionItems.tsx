@@ -8,7 +8,7 @@ import {
   SvgNmrRangePicking,
 } from 'cheminfo-font';
 import type { CSSProperties, ReactElement } from 'react';
-import { FaDiceFour } from 'react-icons/fa';
+import { LuGrid2X2 } from 'react-icons/lu';
 import type { AccordionItemProps } from 'react-science/ui';
 
 import type { DisplayerMode } from '../reducer/Reducer.js';
@@ -106,7 +106,7 @@ export const accordions: Record<
     title: 'Zones',
     component: <ZonesPanel />,
     mode: '2D',
-    icon: <FaDiceFour />,
+    icon: <LuGrid2X2 />,
     openWithTool: 'zonePicking',
   },
   summaryPanel: {

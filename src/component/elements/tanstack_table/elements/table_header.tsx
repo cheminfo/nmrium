@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react';
-import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
+import { LuArrowDownWideNarrow, LuArrowUpNarrowWide } from 'react-icons/lu';
 
 import type {
   TanStackReactTable,
@@ -101,9 +101,9 @@ function HeaderCell<TData extends TanStackRowData>(
       <span style={sortIconStyle}>
         {isSorted ? (
           isSorted === 'desc' ? (
-            <FaSortAmountDown />
+            <LuArrowDownWideNarrow />
           ) : (
-            <FaSortAmountUp />
+            <LuArrowUpNarrowWide />
           )
         ) : null}
       </span>

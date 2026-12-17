@@ -1,4 +1,4 @@
-import { FaWrench } from 'react-icons/fa';
+import { LuWrench } from 'react-icons/lu';
 import { Toolbar, useOnOff } from 'react-science/ui';
 
 import { useSaveSettings } from '../../hooks/useSaveSettings.js';
@@ -20,7 +20,7 @@ export function GeneralSettingsToolbarItem(props: GeneralSettingsModalProps) {
         id="general-settings"
         onClick={open}
         tooltip="General settings"
-        icon={<FaWrench />}
+        icon={<LuWrench />}
       />
 
       <GeneralSettingsDialog

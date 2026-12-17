@@ -4,7 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import type { Spectrum } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 import { array, mixed, object, string } from 'yup';
 
@@ -442,7 +442,7 @@ function InnerInformationPanel(props: InnerInformationPanelProps) {
                   addHandler(row.index + 1);
                 }}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </Button>
               <Button
                 size="small"
@@ -454,7 +454,7 @@ function InnerInformationPanel(props: InnerInformationPanelProps) {
                   deleteHandler(row.index);
                 }}
               >
-                <FaRegTrashAlt className={Classes.ICON} />
+                <LuTrash2 className={Classes.ICON} />
               </Button>
             </div>
           );

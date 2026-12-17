@@ -2,7 +2,7 @@ import { Classes, DialogFooter, RadioCard } from '@blueprintjs/core';
 import styled from '@emotion/styled';
 import type { GroupedDiaID } from 'openchemlib-utils';
 import { useState } from 'react';
-import { FaCopy, FaDownload, FaFileExport } from 'react-icons/fa';
+import { LuCopy, LuDownload, LuFileOutput } from 'react-icons/lu';
 import { AppForm, Button, useForm } from 'react-science/ui';
 
 import type { StateMoleculeExtended } from '../../../data/molecules/Molecule.js';
@@ -32,8 +32,8 @@ interface RowOption {
 }
 
 const EXPORT_MENU = [
-  { text: 'Copy as TSV', icon: <FaCopy />, data: 'copy' },
-  { text: 'Export as CSV', icon: <FaDownload />, data: 'export' },
+  { text: 'Copy as TSV', icon: <LuCopy />, data: 'copy' },
+  { text: 'Export as CSV', icon: <LuDownload />, data: 'export' },
 ] satisfies Array<ToolbarPopoverMenuItem<ExportAction>>;
 
 const ROW_OPTIONS: RowOption[] = [
@@ -139,7 +139,7 @@ export function AssignmentsExportModal(props: AssignmentsExportModalProps) {
     <>
       <ToolbarPopoverItem<ExportAction>
         id="assignment-export"
-        icon={<FaFileExport />}
+        icon={<LuFileOutput />}
         tooltip="Export"
         options={exportMenu}
         disabled={groups.length === 0}
@@ -236,7 +236,7 @@ function AssignmentsExportModalContent(
               </Button>
               <form.SubmitButton
                 intent="primary"
-                icon={isCopy ? <FaCopy /> : <FaDownload />}
+                icon={isCopy ? <LuCopy /> : <LuDownload />}
               >
                 {`${isCopy ? 'Copy' : 'Download'} ${formatLabel}`}
               </form.SubmitButton>

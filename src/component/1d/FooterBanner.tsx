@@ -2,8 +2,7 @@ import styled from '@emotion/styled';
 import type { ActiveSpectrum, Spectrum1D } from '@zakodium/nmrium-core';
 import { xFindClosestIndex } from 'ml-spectra-processing';
 import { memo, useMemo } from 'react';
-import { BsCursor } from 'react-icons/bs';
-import { IoPulseSharp } from 'react-icons/io5';
+import { LuActivity, LuMousePointer2 } from 'react-icons/lu';
 
 import { get1DDataXY } from '../../data/data1d/Spectrum1D/get1DDataXY.js';
 import { useBrushTracker } from '../EventsTrackers/BrushTracker.js';
@@ -105,7 +104,7 @@ function FooterBannerInner({
   const ratio = (Math.abs(intensity) / maxIntensityAbsValue) * 100;
   return (
     <FooterContainer>
-      <BsCursor />
+      <LuMousePointer2 />
       <InfoBlock>
         <InfoItem.Label> 𝛅: </InfoItem.Label>
         <InfoItem.Value>{format(scaleX().invert(position.x))}</InfoItem.Value>
@@ -170,7 +169,7 @@ function FooterBannerInner({
       {activeSpectrum && (
         <FlexInfoItem display="flex" autoHide hideThreshold={550}>
           <Separator />
-          <IoPulseSharp />
+          <LuActivity />
           <InfoBlock>
             <InfoItem.Label>Intensity: </InfoItem.Label>
             <InfoItem.Value style={{ minWidth: 80 }}>

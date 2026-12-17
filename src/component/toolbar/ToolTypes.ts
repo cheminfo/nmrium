@@ -19,16 +19,17 @@ import {
 import { Filters1D, Filters2D } from 'nmr-processing';
 import type { ComponentType } from 'react';
 import {
-  FaDiceFour,
-  FaExpand,
-  FaFileExport,
-  FaFileImport,
-  FaICursor,
-} from 'react-icons/fa';
-import { GrShift } from 'react-icons/gr';
-import { LuLink } from 'react-icons/lu';
-import { PiKnifeBold, PiSelectionPlusDuotone } from 'react-icons/pi';
-import { TbZoom } from 'react-icons/tb';
+  LuArrowLeftRight,
+  LuExpand,
+  LuFileInput,
+  LuFileOutput,
+  LuGrid2X2,
+  LuLink,
+  LuPictureInPicture2,
+  LuSlice,
+  LuTextCursor,
+  LuZoomIn,
+} from 'react-icons/lu';
 
 import type { DisplayerMode } from '../reducer/Reducer.js';
 
@@ -97,7 +98,7 @@ export const options: RecordOptions = {
   zoom: {
     id: 'zoom',
     label: 'Zoom in / out',
-    icon: TbZoom,
+    icon: LuZoomIn,
     hasOptionPanel: false,
     isFilter: false,
     isToggle: true,
@@ -135,7 +136,7 @@ export const options: RecordOptions = {
   inset: {
     id: 'inset',
     label: 'Inset Tool',
-    icon: PiSelectionPlusDuotone,
+    icon: LuPictureInPicture2,
     hasOptionPanel: false,
     isFilter: false,
     mode: '1D',
@@ -149,7 +150,7 @@ export const options: RecordOptions = {
   zonePicking: {
     id: 'zonePicking',
     label: 'Zone tool',
-    icon: FaDiceFour,
+    icon: LuGrid2X2,
     hasOptionPanel: true,
     isFilter: false,
     mode: '2D',
@@ -177,7 +178,7 @@ export const options: RecordOptions = {
   slicing: {
     id: 'slicing',
     label: 'Slicing tool',
-    icon: PiKnifeBold,
+    icon: LuSlice,
     hasOptionPanel: false,
     isFilter: false,
     mode: '2D',
@@ -359,12 +360,12 @@ export const options: RecordOptions = {
       },
     ],
     isToggle: true,
-    icon: FaICursor,
+    icon: LuTextCursor,
   },
   exportAs: {
     id: 'exportAs',
     label: 'Export as',
-    icon: FaFileExport,
+    icon: LuFileOutput,
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -438,7 +439,7 @@ export const options: RecordOptions = {
   import: {
     id: 'import',
     label: 'Import',
-    icon: FaFileImport,
+    icon: LuFileInput,
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -488,7 +489,7 @@ export const options: RecordOptions = {
   zoomOut: {
     id: 'zoomOut',
     label: 'Zoom out',
-    icon: FaExpand,
+    icon: LuExpand,
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -536,7 +537,7 @@ export const options: RecordOptions = {
   alignTwoDimensionsSpectra: {
     id: 'alignTwoDimensionsSpectra',
     label: 'Align Two Dimensions Spectra',
-    icon: GrShift,
+    icon: LuArrowLeftRight,
     hasOptionPanel: false,
     isFilter: false,
     mode: '2D',

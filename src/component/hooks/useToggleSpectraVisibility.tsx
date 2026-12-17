@@ -1,5 +1,4 @@
-import { FaEye, FaEyeSlash, FaMinus, FaPlus } from 'react-icons/fa';
-import { GrRadialSelected } from 'react-icons/gr';
+import { LuCircleDot, LuEye, LuEyeOff, LuMinus, LuPlus } from 'react-icons/lu';
 import { TooltipHelpContent } from 'react-science/ui';
 
 import { useDispatch } from '../context/DispatchContext.js';
@@ -46,7 +45,7 @@ export function useToggleSpectraVisibility(
     const output: ToolbarItemProps[] = [];
     if (enableShowAll) {
       output.push({
-        icon: <FaEye />,
+        icon: <LuEye />,
         tooltip: <TooltipHelpContent title="Show all spectra" />,
         onClick: () => showSpectraHandler('all'),
       });
@@ -54,7 +53,7 @@ export function useToggleSpectraVisibility(
     if (enableShowSelected) {
       output.push({
         disabled,
-        icon: <FaPlus />,
+        icon: <LuPlus />,
         tooltip: <TooltipHelpContent title="Show selected spectra" />,
         onClick: () => showSpectraHandler('selected'),
       });
@@ -63,7 +62,7 @@ export function useToggleSpectraVisibility(
     if (enableShowSelectedOnly) {
       output.push({
         disabled,
-        icon: <GrRadialSelected />,
+        icon: <LuCircleDot />,
         tooltip: <TooltipHelpContent title="Focus on selected spectra" />,
         onClick: () => showSpectraHandler('selectedOnly'),
       });
@@ -72,14 +71,14 @@ export function useToggleSpectraVisibility(
     if (enableHideSelected) {
       output.push({
         disabled,
-        icon: <FaMinus />,
+        icon: <LuMinus />,
         tooltip: <TooltipHelpContent title="Hide selected spectra" />,
         onClick: () => hideSpectraHandler('selected'),
       });
     }
     if (enableHideAll) {
       output.push({
-        icon: <FaEyeSlash />,
+        icon: <LuEyeOff />,
         tooltip: <TooltipHelpContent title="Hide all spectra" />,
         onClick: () => hideSpectraHandler('all'),
       });

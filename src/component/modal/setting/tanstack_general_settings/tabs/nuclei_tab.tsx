@@ -1,7 +1,7 @@
 import { Classes } from '@blueprintjs/core';
 import { useField } from '@tanstack/react-form';
 import { useCallback, useMemo } from 'react';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button, createTableColumnHelper, withForm } from 'react-science/ui';
 import type { z } from 'zod';
 
@@ -106,13 +106,13 @@ export const NucleiTab = withForm({
                 intent="success"
                 onClick={() => insertNucleus(index + 1)}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </CellActionsButton>
               <CellActionsButton
                 intent="danger"
                 onClick={() => deleteNucleus(index)}
               >
-                <FaRegTrashAlt className={Classes.ICON} />
+                <LuTrash2 className={Classes.ICON} />
               </CellActionsButton>
             </CellActions>
           ),

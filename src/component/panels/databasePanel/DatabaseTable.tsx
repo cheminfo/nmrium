@@ -5,7 +5,7 @@ import type { DatabaseNMREntry } from 'nmr-processing';
 import type { CSSProperties } from 'react';
 import { memo, useCallback, useMemo } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { FaDownload, FaInfoCircle, FaMinus, FaPlus } from 'react-icons/fa';
+import { LuDownload, LuInfo, LuMinus, LuPlus } from 'react-icons/lu';
 import { IdcodeSvgRenderer, SmilesSvgRenderer } from 'react-ocl';
 import { Button } from 'react-science/ui';
 
@@ -25,7 +25,7 @@ import { DatabaseInfo } from './DatabaseInfo.js';
 const contextMenu: ContextMenuItem[] = [
   {
     text: 'Add all spectra',
-    icon: <FaPlus />,
+    icon: <LuPlus />,
     data: { id: 'addAllSpectra' },
     disabled: (data) => !data.jcampFullURL,
   },
@@ -213,7 +213,7 @@ function DatabaseTable(props: DatabaseTableProps) {
               style={{ padding: 0 }}
               minimal
               small
-              icon={<FaInfoCircle />}
+              icon={<LuInfo />}
               tooltipProps={{
                 content: (
                   <DatabaseInfo data={row.original as DatabaseNMREntry} />
@@ -262,7 +262,7 @@ function DatabaseTable(props: DatabaseTableProps) {
                   onClick={() => onSave(row.original)}
                   disabled={!jcampURL}
                 >
-                  <FaDownload className={Classes.ICON} />
+                  <LuDownload className={Classes.ICON} />
                 </Button>
               )}
             </ColumnWrapper>
@@ -341,9 +341,9 @@ function ToggleBtn(props: ToggleBtnProps) {
       }}
     >
       {isAdded ? (
-        <FaMinus className={Classes.ICON} />
+        <LuMinus className={Classes.ICON} />
       ) : (
-        <FaPlus className={Classes.ICON} />
+        <LuPlus className={Classes.ICON} />
       )}
     </Button>
   );

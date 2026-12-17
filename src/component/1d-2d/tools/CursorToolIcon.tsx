@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { createElement } from 'react';
-import { TbRulerMeasure } from 'react-icons/tb';
+import { LuRuler } from 'react-icons/lu';
 import { match } from 'ts-pattern';
 
 import { useMouseTracker } from '../../EventsTrackers/MouseTracker.js';
@@ -118,7 +118,7 @@ export function CursorToolIcon({
             />
           ),
         )
-        .with({ showRulerIcon: true }, () => <TbRulerMeasure size={size} />)
+        .with({ showRulerIcon: true }, () => <LuRuler size={size} />)
         .otherwise(() => (
           <ToolIconRenderer
             toolId={isPrimary ? selectedTool : 'zoom'}

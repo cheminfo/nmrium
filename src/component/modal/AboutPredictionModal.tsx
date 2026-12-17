@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { FaInfo } from 'react-icons/fa';
+import { LuInfo } from 'react-icons/lu';
 import { Toolbar, useOnOff } from 'react-science/ui';
 
 import { StandardDialog } from '../elements/StandardDialog.tsx';
@@ -43,7 +43,7 @@ export default function AboutPredictionModal() {
   return (
     <>
       <Toolbar.Item
-        icon={<FaInfo />}
+        icon={<LuInfo />}
         onClick={openDialog}
         tooltip="About prediction"
       />

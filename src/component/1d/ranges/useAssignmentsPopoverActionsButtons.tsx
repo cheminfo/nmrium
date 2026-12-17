@@ -1,6 +1,10 @@
-import { FaSitemap } from 'react-icons/fa';
-import { LuLink, LuUnlink } from 'react-icons/lu';
-import { PiTextTBold, PiTextTSlashBold } from 'react-icons/pi';
+import {
+  LuLink,
+  LuNetwork,
+  LuRemoveFormatting,
+  LuType,
+  LuUnlink,
+} from 'react-icons/lu';
 
 import { useDispatch } from '../../context/DispatchContext.js';
 import { useShareData } from '../../context/ShareDataContext.js';
@@ -54,7 +58,7 @@ export function useAssignmentsPopoverActionsButtons(
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <FaSitemap />,
+      icon: <LuNetwork />,
       title: `${booleanToString(!showMultiplicityTrees)} J Graph`,
       onClick: handleShowJGraph,
       visible: isToggleMultiplicityTreeButtonVisible && !showMultiplicityTrees,
@@ -74,14 +78,14 @@ export function useAssignmentsPopoverActionsButtons(
       visible: isUnAssignButtonVisible,
     },
     {
-      icon: <PiTextTBold />,
+      icon: <LuType />,
       onClick: () => addNewAssignmentLabel(rangeId),
       intent: 'success',
       title: 'Add assignment label',
       visible: isAssignLabelButtonVisible,
     },
     {
-      icon: <PiTextTSlashBold />,
+      icon: <LuRemoveFormatting />,
       onClick: removeAssignmentLabel,
       intent: 'danger',
       title: 'Remove assignment label',

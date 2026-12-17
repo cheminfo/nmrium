@@ -6,7 +6,7 @@ import type {
 import type { NmrData1D } from 'cheminfo-types';
 import { xGetFromToIndex } from 'ml-spectra-processing';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { FaCopy } from 'react-icons/fa';
+import { LuCopy } from 'react-icons/lu';
 
 import { ClipboardFallbackModal } from '../../../utils/clipboard/clipboardComponents.js';
 import { useClipboard } from '../../../utils/clipboard/clipboardHooks.js';
@@ -27,7 +27,7 @@ import RangesTable from './RangesTable.js';
 const rangesContextMenuOptions: BaseContextMenuProps['options'] = [
   {
     text: 'Copy to clipboard',
-    icon: <FaCopy />,
+    icon: <LuCopy />,
   },
 ];
 

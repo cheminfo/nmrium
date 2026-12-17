@@ -1,7 +1,6 @@
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrExportAsMatrix } from 'cheminfo-font';
-import { IoAnalytics } from 'react-icons/io5';
-import { TbBrandGoogleAnalytics } from 'react-icons/tb';
+import { LuChartCandlestick, LuChartLine } from 'react-icons/lu';
 import { TooltipHelpContent } from 'react-science/ui';
 
 import { useChartData } from '../../context/ChartContext.js';
@@ -73,14 +72,14 @@ export function MatrixGenerationPanelHeader(
         ...getToggleVisibilityButtons(),
         {
           disabled: !signalProcessingFilterData,
-          icon: <IoAnalytics />,
+          icon: <LuChartLine />,
           tooltip: <StocsyTooltip showStocsy={showStocsy} />,
           onClick: handleToggleStocsy,
           active: showStocsy,
         },
         {
           disabled: !signalProcessingFilterData,
-          icon: <TbBrandGoogleAnalytics />,
+          icon: <LuChartCandlestick />,
           tooltip: <BoxPlotTooltip showBoxPlot={showBoxPlot} />,
           onClick: handleToggleBoxplot,
           active: showBoxPlot,

@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 import { useField } from '@tanstack/react-form';
 import { useSelector } from '@tanstack/react-store';
 import { useCallback, useMemo, useState } from 'react';
-import { FaRegTrashAlt } from 'react-icons/fa';
+import { LuTrash2 } from 'react-icons/lu';
 import {
   Button,
   FieldGroupSVGTextStyleFields,
@@ -162,7 +162,7 @@ const TableFields = withForm({
                   intent="danger"
                   onClick={() => onDeleteAt(index)}
                 >
-                  <FaRegTrashAlt className={Classes.ICON} />
+                  <LuTrash2 className={Classes.ICON} />
                 </CellActionsButton>
               </CellActions>
             );

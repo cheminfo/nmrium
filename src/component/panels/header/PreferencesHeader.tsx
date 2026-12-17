@@ -1,4 +1,4 @@
-import { FaCheck, FaTimes } from 'react-icons/fa';
+import { LuCheck, LuX } from 'react-icons/lu';
 import { Toolbar } from 'react-science/ui';
 
 interface PreferencesHeaderProps {
@@ -20,14 +20,14 @@ export default function PreferencesHeader({
           onClick={onSave}
           tooltip="Save preferences"
           intent="success"
-          icon={<FaCheck />}
+          icon={<LuCheck />}
         />
         <Toolbar.Item
           id="close-button"
           tooltip="Close preferences"
           onClick={onClose}
           intent="danger"
-          icon={<FaTimes />}
+          icon={<LuX />}
         />
       </Toolbar>
     </div>

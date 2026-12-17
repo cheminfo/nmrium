@@ -1,6 +1,6 @@
 import { memo, useCallback, useRef, useState } from 'react';
 import { useResizeObserver } from 'react-d3-utils';
-import { BsArrowsMove } from 'react-icons/bs';
+import { LuMove } from 'react-icons/lu';
 
 import { useGlobal } from '../../context/GlobalContext.js';
 import { usePreferences } from '../../context/PreferencesContext.js';
@@ -101,7 +101,7 @@ function PeakAnnotationsSpreadMode(props: PeakAnnotationsSpreadModeProps) {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       onPointerDown: (event) => {
         event.stopPropagation();
         onPointerDown(event);

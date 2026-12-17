@@ -1,7 +1,6 @@
 import type { Zone as ZoneType } from '@zakodium/nmr-types';
 import { useEffect, useState } from 'react';
-import { LuLink } from 'react-icons/lu';
-import { PiTextTBold } from 'react-icons/pi';
+import { LuLink, LuType } from 'react-icons/lu';
 
 import { checkZoneKind } from '../../../data/utilities/ZoneUtilities.js';
 import { useAssignment } from '../../assignment/AssignmentsContext.js';
@@ -103,7 +102,7 @@ function Zone(props: ZoneProps) {
       disabled: assignments.length === 0,
     },
     {
-      icon: <PiTextTBold />,
+      icon: <LuType />,
       onClick: () => setData({ id: signals[0]?.id }),
       intent: 'success',
       title: 'Add assignment label',

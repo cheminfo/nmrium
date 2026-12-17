@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import type { ReactNode } from 'react';
 import { useCallback, useState } from 'react';
 import * as dropzone from 'react-dropzone';
-import { FaUpload } from 'react-icons/fa';
+import { LuUpload } from 'react-icons/lu';
 
 import { useChartData } from '../context/ChartContext.js';
 import { LoaderContext } from '../context/LoaderContext.js';
@@ -22,9 +22,8 @@ const DropContainer = styled.div`
   z-index: 8;
 
   svg {
-    fill: white;
+    color: white;
     font-size: 3rem !important;
-    stroke-width: 0;
   }
 `;
 
@@ -93,7 +92,7 @@ export default function DropZone(props: DropZoneProps) {
               marginLeft: '30px',
             }}
           >
-            <FaUpload />
+            <LuUpload />
             <DropText>Drop your files here</DropText>
           </DropContainer>
         )}

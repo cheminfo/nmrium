@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { FaPlus } from 'react-icons/fa';
+import { LuPlus } from 'react-icons/lu';
 
 import { TabTitle } from '../../../../elements/TabTitle.js';
 import { useTabsController } from '../../../../elements/TabsProvider.js';
@@ -127,7 +127,7 @@ function SignalsContent({ range }: SignalsFormProps) {
             textWrap: 'nowrap',
           }}
         >
-          <FaPlus style={{ display: 'inline-block' }} />
+          <LuPlus style={{ display: 'inline-block' }} />
           <span style={{ display: 'inline-block' }}>New Signal</span>
         </div>
       </Tab>

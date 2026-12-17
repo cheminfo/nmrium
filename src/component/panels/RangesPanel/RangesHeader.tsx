@@ -7,15 +7,15 @@ import {
 } from 'cheminfo-font';
 import { rangesToTSV } from 'nmr-processing';
 import {
-  FaChartBar,
-  FaCopy,
-  FaDownload,
-  FaFileExport,
-  FaSitemap,
-  FaUnlink,
-} from 'react-icons/fa';
-import { ImLink } from 'react-icons/im';
-import { LuMessageSquareText } from 'react-icons/lu';
+  LuChartBar,
+  LuCopy,
+  LuDownload,
+  LuFileOutput,
+  LuLink,
+  LuMessageSquareText,
+  LuNetwork,
+  LuUnlink,
+} from 'react-icons/lu';
 
 import { useDispatch } from '../../context/DispatchContext.js';
 import { useAlert } from '../../elements/Alert.js';
@@ -49,14 +49,14 @@ const EXPORT_MENU: ExportItem[] = [
     title: 'Export',
   },
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy publication string',
     data: {
       id: 'publicationString',
     },
   },
   {
-    icon: <FaDownload />,
+    icon: <LuDownload />,
     text: 'Export ranges as TSV',
     data: {
       id: 'rangesToTSV',
@@ -231,7 +231,7 @@ function RangesHeader(props: RangesHeaderProps) {
       component: (
         <ToolbarPopoverItem<ExportData>
           disabled={!hasRanges}
-          icon={<FaFileExport />}
+          icon={<LuFileOutput />}
           tooltip="Export"
           options={EXPORT_MENU}
           onClick={exportHandler}
@@ -249,27 +249,27 @@ function RangesHeader(props: RangesHeaderProps) {
       ),
     },
     {
-      icon: <ImLink />,
+      icon: <LuLink />,
       tooltip: 'Fixed integration sum',
       onClick: changeSumConstantFlagHandler,
       active: ranges?.options?.isSumConstant,
     },
     {
       disabled: !hasRanges,
-      icon: <FaUnlink />,
+      icon: <LuUnlink />,
       tooltip: 'Remove all assignments',
       onClick: handleOnRemoveAssignments,
     },
     {
       disabled: !hasRanges,
-      icon: <FaSitemap />,
+      icon: <LuNetwork />,
       tooltip: `${booleanToString(!showMultiplicityTrees)} multiplicity trees in spectrum`,
       onClick: handleSetShowMultiplicityTrees,
       active: showMultiplicityTrees,
     },
     {
       disabled: !hasRanges,
-      icon: <FaChartBar />,
+      icon: <LuChartBar />,
       tooltip: `${booleanToString(!showJGraph)} J Graph`,
       onClick: handleShowJGraph,
       active: showJGraph,
@@ -314,7 +314,7 @@ function RangesHeader(props: RangesHeaderProps) {
     },
     {
       disabled: !hasRanges,
-      icon: <FaCopy />,
+      icon: <LuCopy />,
       tooltip: booleanToString(!showPublicationString, {
         trueLabel: 'Display publication string',
         falseLabel: 'Hide publication string',

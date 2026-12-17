@@ -13,9 +13,7 @@ import {
   SvgNmrPeaksTopLabels,
 } from 'cheminfo-font';
 import { useEffect, useState } from 'react';
-import { BsArrowsMove } from 'react-icons/bs';
-import { FaSitemap, FaTimes } from 'react-icons/fa';
-import { LuMessageSquareText } from 'react-icons/lu';
+import { LuMessageSquareText, LuMove, LuNetwork, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import { SVGRootContainer } from '../../1d-2d/components/SVGRootContainer.js';
@@ -288,7 +286,7 @@ function createRangesActionsButtons(
 ) {
   return [
     {
-      icon: <FaSitemap />,
+      icon: <LuNetwork />,
       title: `${booleanToString(!view.ranges.showMultiplicityTrees)} multiplicity trees in spectrum`,
       onClick: () => onClick('ranges/showMultiplicityTrees'),
       active: view.ranges.showMultiplicityTrees,
@@ -376,14 +374,14 @@ function useActionButtons(insetKey: string, view: InsetView) {
 
   let actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <BsArrowsMove />,
+      icon: <LuMove />,
       intent: 'none',
       title: 'Move inset',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <FaTimes />,
+      icon: <LuX />,
       intent: 'danger',
       title: 'Remove inset',
       onClick: handleRemove,

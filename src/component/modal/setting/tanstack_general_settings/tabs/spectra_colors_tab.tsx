@@ -1,7 +1,7 @@
 import { Classes } from '@blueprintjs/core';
 import { useField } from '@tanstack/react-form';
 import { useCallback, useMemo } from 'react';
-import { FaPlus, FaRegTrashAlt } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import {
   Button,
   createTableColumnHelper,
@@ -126,14 +126,14 @@ const Spectra1DColors = withForm({
                 intent="success"
                 onClick={() => handleAdd(index + 1)}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </CellActionsButton>
               {!('name' in original) && (
                 <CellActionsButton
                   intent="danger"
                   onClick={() => handleDelete(index)}
                 >
-                  <FaRegTrashAlt className={Classes.ICON} />
+                  <LuTrash2 className={Classes.ICON} />
                 </CellActionsButton>
               )}
             </CellActions>
@@ -254,14 +254,14 @@ const Spectra2DColors = withForm({
                 intent="success"
                 onClick={() => handleAdd(index + 1)}
               >
-                <FaPlus className={Classes.ICON} />
+                <LuPlus className={Classes.ICON} />
               </CellActionsButton>
               {!('name' in original) && (
                 <CellActionsButton
                   intent="danger"
                   onClick={() => handleDelete(index)}
                 >
-                  <FaRegTrashAlt className={Classes.ICON} />
+                  <LuTrash2 className={Classes.ICON} />
                 </CellActionsButton>
               )}
             </CellActions>

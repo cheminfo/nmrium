@@ -1,6 +1,6 @@
 import { isSpectrum2DQuadrants } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
-import { FaDownload } from 'react-icons/fa';
+import { LuDownload } from 'react-icons/lu';
 import type {
   ToolbarItemProps,
   TooltipHelpContentProps,
@@ -68,7 +68,7 @@ function useExportList() {
 
   if (spectrum) {
     exportMenu.push({
-      icon: <FaDownload />,
+      icon: <LuDownload />,
       text: 'Export as JCAMP-DX',
       data: { id: 'exportAsJcamp' },
     });

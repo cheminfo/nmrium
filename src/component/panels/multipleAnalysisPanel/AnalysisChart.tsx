@@ -9,7 +9,7 @@ import dlv from 'dlv';
 import type { ChangeEvent } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { FaCopy, FaFileExport, FaFileImage } from 'react-icons/fa';
+import { LuCopy, LuFileImage, LuFileOutput } from 'react-icons/lu';
 import { Axis, LineSeries, Plot } from 'react-plot';
 import { Button, Toolbar } from 'react-science/ui';
 
@@ -33,14 +33,14 @@ import { getSpectraObjectPaths } from '../../utility/getSpectraObjectPaths.js';
 
 const MOL_EXPORT_MENU: ToolbarPopoverMenuItem[] = [
   {
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     text: 'Copy chart to clipboard',
     data: {
       id: 'copyChart',
     },
   },
   {
-    icon: <FaFileImage />,
+    icon: <LuFileImage />,
     text: 'Copy tab-delimited to clipboard',
     data: {
       id: 'copyData',
@@ -389,7 +389,7 @@ export default function AnalysisChart(props: PlotChartPros) {
             options={MOL_EXPORT_MENU}
             onClick={exportHandler}
             tooltip="Export As"
-            icon={<FaFileExport />}
+            icon={<LuFileOutput />}
           />
         </Toolbar>
       </div>

@@ -10,7 +10,7 @@ import type {
 } from 'nmr-processing';
 import { correlationApi } from 'nmr-processing';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { FaFlask, FaSlidersH } from 'react-icons/fa';
+import { LuFlaskConical, LuSlidersHorizontal } from 'react-icons/lu';
 
 import {
   findRange,
@@ -476,12 +476,12 @@ function SummaryPanel() {
         }
         leftButtons={[
           {
-            icon: <FaFlask />,
+            icon: <LuFlaskConical />,
             tooltip: `Set molecular formula (${correlationsData?.options?.mf || ''})`,
             onClick: () => openDialog('molecularFormula'),
           },
           {
-            icon: <FaSlidersH />,
+            icon: <LuSlidersHorizontal />,
             tooltip: 'Set shift tolerance',
             onClick: () => openDialog('shiftToleranceModal'),
           },

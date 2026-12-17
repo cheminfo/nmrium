@@ -1,8 +1,7 @@
 import { DialogFooter } from '@blueprintjs/core';
 import type { LogEntry } from 'fifo-logger';
 import { useMemo } from 'react';
-import { FaRegTrashAlt } from 'react-icons/fa';
-import { IoBugOutline } from 'react-icons/io5';
+import { LuBug, LuTrash2 } from 'react-icons/lu';
 import { ObjectInspector } from 'react-inspector';
 import { useOnOff } from 'react-science/ui';
 
@@ -148,7 +147,7 @@ export function LogsHistoryModal(props: LogsHistoryModalProps) {
           }}
         >
           <div style={{ position: 'relative' }}>
-            <IoBugOutline fontSize="1.4em" />
+            <LuBug fontSize="1.4em" />
             {count ? (
               <span
                 style={{
@@ -192,7 +191,7 @@ export function LogsHistoryModal(props: LogsHistoryModalProps) {
           {/* eslint-disable-next-line @eslint-react/immutability */}
           <Button.Danger onClick={() => logger.clear()} fill="outline">
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <FaRegTrashAlt />
+              <LuTrash2 />
               <span style={{ paddingLeft: '5px' }}>Clear Logs</span>
             </div>
           </Button.Danger>

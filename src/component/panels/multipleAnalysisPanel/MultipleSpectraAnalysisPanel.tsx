@@ -1,8 +1,7 @@
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrOverlay } from 'cheminfo-font';
 import { memo, useCallback, useRef, useState } from 'react';
-import { FaChartBar, FaFileExport } from 'react-icons/fa';
-import { IoPulseOutline } from 'react-icons/io5';
+import { LuActivity, LuChartBar, LuFileOutput } from 'react-icons/lu';
 import { useToggle } from 'react-science/ui';
 
 import {
@@ -104,7 +103,7 @@ function MultipleSpectraAnalysisPanelInner({
 
   let lefButtons: ToolbarItemProps[] = [
     {
-      icon: <FaFileExport />,
+      icon: <LuFileOutput />,
       tooltip: 'Copy to clipboard',
       onClick: copyToClipboardHandler,
     },
@@ -119,13 +118,13 @@ function MultipleSpectraAnalysisPanelInner({
         active: calibration,
       },
       {
-        icon: <IoPulseOutline />,
+        icon: <LuActivity />,
         tooltip: 'Y spectra tracker',
         onClick: showTrackerHandler,
         active: showLegend,
       },
       {
-        icon: <FaChartBar />,
+        icon: <LuChartBar />,
         tooltip: `${booleanToString(!showAnalysisChart)} analysis chart`,
         onClick: toggleAnalysisChart,
         active: showAnalysisChart,

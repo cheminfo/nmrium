@@ -2,7 +2,7 @@ import type { Info1D, Peak1D } from '@zakodium/nmr-types';
 import dlv from 'dlv';
 import type { Dispatch, SetStateAction } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { FaEdit, FaRegTrashAlt } from 'react-icons/fa';
+import { LuSquarePen, LuTrash2 } from 'react-icons/lu';
 
 import { getPeakAbsoluteArea } from '../../../data/utilities/getPeakAbsoluteArea.ts';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -231,7 +231,7 @@ export function usePeaksTableColumns(
       columns.push(
         createActionColumn<PeakRecord>({
           id: 'edit-peak',
-          icon: <FaEdit />,
+          icon: <LuSquarePen />,
           onClick: editPeakHandler,
           style: {
             borderRight: '0px',
@@ -243,7 +243,7 @@ export function usePeaksTableColumns(
       columns.push(
         createActionColumn<PeakRecord>({
           id: 'delete-peak',
-          icon: <FaRegTrashAlt />,
+          icon: <LuTrash2 />,
           onClick: deletePeakHandler,
         }),
       );

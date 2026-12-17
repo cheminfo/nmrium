@@ -1,6 +1,6 @@
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrAssignment2 } from 'cheminfo-font';
-import { FaBolt } from 'react-icons/fa';
+import { LuZap } from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { TablePanel } from '../extra/BasicPanelStyle.js';
@@ -38,7 +38,7 @@ export default function AutomaticAssignment() {
             disabled: !enabled,
           },
           {
-            icon: <FaBolt />,
+            icon: <LuZap />,
             tooltip: 'Reset assignment',
             onClick: restAssignments,
           },

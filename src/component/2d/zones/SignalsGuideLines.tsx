@@ -2,8 +2,7 @@ import styled from '@emotion/styled';
 import type { Range, Signal1D } from '@zakodium/nmr-types';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { useRef } from 'react';
-import { LuLink, LuUnlink } from 'react-icons/lu';
-import { PiTextTBold, PiTextTSlashBold } from 'react-icons/pi';
+import { LuLink, LuRemoveFormatting, LuType, LuUnlink } from 'react-icons/lu';
 
 import { isAssigned } from '../../../data/data1d/Spectrum1D/isRangeAssigned.js';
 import { FieldEdition } from '../../1d-2d/FieldEdition.js';
@@ -286,14 +285,14 @@ function IndicationLine(props: IndicationLineProps) {
       visible: isAssignmentActive || hasDiaIDs,
     },
     {
-      icon: <PiTextTBold />,
+      icon: <LuType />,
       onClick: () => addNewAssignmentLabel(getAxisRangeId({ axis, rangeId })),
       intent: 'success',
       title: 'Add assignment label',
       visible: !assignment,
     },
     {
-      icon: <PiTextTSlashBold />,
+      icon: <LuRemoveFormatting />,
       onClick: removeAssignmentLabel,
       intent: 'danger',
       title: 'Remove assignment label',

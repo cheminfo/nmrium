@@ -3,7 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import type { Signal2D } from '@zakodium/nmr-types';
 import type { FromTo } from 'cheminfo-types';
 import { FormProvider, useForm } from 'react-hook-form';
-import { FaSearchPlus } from 'react-icons/fa';
+import { LuZoomIn } from 'react-icons/lu';
 import * as Yup from 'yup';
 
 import DefaultPathLengths from '../../../data/constants/DefaultPathLengths.js';
@@ -75,9 +75,7 @@ export function EditZoneModal(props: DialogProps<ZoneData>) {
         <Button
           intent="success"
           style={{ marginRight: '5px', borderRadius: '5px' }}
-          icon={
-            <FaSearchPlus title="Set to default view on range in spectrum" />
-          }
+          icon={<LuZoomIn title="Set to default view on range in spectrum" />}
           variant="minimal"
           onClick={() => zoomToZone(zone)}
         />

@@ -9,11 +9,14 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrResetScale, SvgNmrSameTop } from 'cheminfo-font';
 import { memo, useCallback } from 'react';
-import { AiOutlineApi } from 'react-icons/ai';
-import { FaCreativeCommonsSamplingPlus } from 'react-icons/fa';
-import { GrConnect } from 'react-icons/gr';
-import { IoColorPaletteOutline } from 'react-icons/io5';
-import { MdFormatColorFill, MdOutlineFormatColorText } from 'react-icons/md';
+import {
+  LuBaseline,
+  LuPaintBucket,
+  LuPalette,
+  LuPlug,
+  LuPlugZap,
+  LuSquarePlus,
+} from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -47,7 +50,7 @@ interface ExternalApiItem {
 
 const EXTERNAL_API_DEFINITIONS: Record<ExternalAPIKeyType, ExternalApiItem> = {
   ct: {
-    icon: <AiOutlineApi />,
+    icon: <LuPlug />,
     disable: ({ spectra, activeTab }) => {
       return activeTab !== '1H' || !spectra || spectra.length === 0;
     },
@@ -56,7 +59,7 @@ const EXTERNAL_API_DEFINITIONS: Record<ExternalAPIKeyType, ExternalApiItem> = {
   },
 
   mixonat: {
-    icon: <AiOutlineApi />,
+    icon: <LuPlug />,
     disable: ({ spectra, activeTab }) => {
       return activeTab !== '13C' || !spectra || spectra.length === 0;
     },
@@ -309,7 +312,7 @@ function SpectraPanelHeaderInner({
 
   if (displayerMode === '2D' && activeSpectrum?.info.isFt) {
     leftButtons.push({
-      icon: <FaCreativeCommonsSamplingPlus />,
+      icon: <LuSquarePlus />,
       tooltip: 'Add missing projection',
       onClick: addMissingProjectionHandler,
     });
@@ -335,17 +338,17 @@ function SpectraPanelHeaderInner({
       component: <SpectraAutomaticPickingButton />,
     },
     {
-      icon: <IoColorPaletteOutline />,
+      icon: <LuPalette />,
       tooltip: 'Default spectra recoloring',
       onClick: defaultReColorSpectraHandler,
     },
     {
-      icon: <MdFormatColorFill />,
+      icon: <LuPaintBucket />,
       tooltip: 'Distinct spectra recoloring',
       onClick: distinctReColorSpectraHandler,
     },
     {
-      icon: <MdOutlineFormatColorText />,
+      icon: <LuBaseline />,
       tooltip: `${booleanToString(!spectraLabel.visible)} spectra label`,
       active: spectraLabel.visible,
       onClick: toggleSpectraLabelHandler,
@@ -358,7 +361,7 @@ function SpectraPanelHeaderInner({
         <ToolbarPopoverItem
           options={externalApiMenuItems}
           onClick={handleServiceClick}
-          icon={<GrConnect />}
+          icon={<LuPlugZap />}
           id="trigger-external-service"
         />
       ),

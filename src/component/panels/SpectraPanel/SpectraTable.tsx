@@ -11,8 +11,7 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import type { CSSProperties, MouseEvent } from 'react';
 import { useCallback, useMemo, useState } from 'react';
-import { FaCopy, FaFileExport, FaRegTrashAlt } from 'react-icons/fa';
-import { IoColorPaletteOutline } from 'react-icons/io5';
+import { LuCopy, LuFileOutput, LuPalette, LuTrash2 } from 'react-icons/lu';
 
 import { exportForCT } from '../../../data/SpectraManager.js';
 import { ClipboardFallbackModal } from '../../../utils/clipboard/clipboardComponents.js';
@@ -71,7 +70,7 @@ interface SpectraTableProps extends OnChangeVisibilityEvent {
 const options: ContextMenuItem[] = [
   {
     text: 'Recolor based on distinct value',
-    icon: <IoColorPaletteOutline />,
+    icon: <LuPalette />,
   },
 ];
 
@@ -87,12 +86,12 @@ const SpectraContextMenuOptionsKeys = {
 const Spectra2DContextMenuOptions: ContextMenuItem[] = [
   {
     text: 'Copy to clipboard',
-    icon: <FaCopy />,
+    icon: <LuCopy />,
     data: { id: SpectraContextMenuOptionsKeys.CopyToClipboard },
   },
   {
     text: 'Delete',
-    icon: <FaRegTrashAlt />,
+    icon: <LuTrash2 />,
     data: { id: SpectraContextMenuOptionsKeys.Delete },
   },
 ];
@@ -110,22 +109,22 @@ function getSpectra1DContextMenuOptions(
     ...Spectra2DContextMenuOptions,
     {
       text: 'Export as JCAMP-DX',
-      icon: <FaFileExport />,
+      icon: <LuFileOutput />,
       data: { id: SpectraContextMenuOptionsKeys.ExportAsJcamp },
     },
     {
       text: 'Export as text',
-      icon: <FaFileExport />,
+      icon: <LuFileOutput />,
       data: { id: SpectraContextMenuOptionsKeys.ExportAsText },
     },
     {
       text: 'Copy as text',
-      icon: <FaCopy />,
+      icon: <LuCopy />,
       data: { id: SpectraContextMenuOptionsKeys.CopyAsText },
     },
     {
       text: 'Export for CT',
-      icon: <FaFileExport />,
+      icon: <LuFileOutput />,
       data: { id: SpectraContextMenuOptionsKeys.ExportForCT },
       tooltip: {
         content:

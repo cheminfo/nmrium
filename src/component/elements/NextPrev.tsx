@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import type { CSSProperties, ReactElement } from 'react';
 import { Children, useLayoutEffect, useRef, useState } from 'react';
-import { FaAngleLeft } from 'react-icons/fa';
+import { LuChevronLeft } from 'react-icons/lu';
 
 type Direction = 'right' | 'left';
 
@@ -52,7 +52,7 @@ function Arrow({ direction, onClick, style = {} }: ArrowProps) {
       direction={direction}
       style={style}
     >
-      <FaAngleLeft
+      <LuChevronLeft
         style={{ transform: `scaleX(${direction === 'right' ? '-1' : '1'})` }}
       />
     </ArrowButton>
