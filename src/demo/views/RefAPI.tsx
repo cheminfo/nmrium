@@ -3,8 +3,8 @@ import { useCallback, useRef } from 'react';
 import { Button, DropZone } from 'react-science/ui';
 
 import type { NMRiumRefAPI } from '../../component/main/index.js';
-import { NMRium } from '../../component/main/index.js';
 import { saveAs } from '../../component/utility/save_as.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 export default function RefAPI() {
   const nmriumRef = useRef<NMRiumRefAPI>(null);
@@ -46,7 +46,7 @@ export default function RefAPI() {
         }}
       >
         <div style={{ flex: 9 }}>
-          <NMRium ref={nmriumRef} />
+          <DemoNMRium ref={nmriumRef} />
         </div>
         <div
           style={{

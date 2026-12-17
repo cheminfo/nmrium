@@ -3,7 +3,7 @@ import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { useState } from 'react';
 import { Button } from 'react-science/ui';
 
-import { NMRium } from '../../component/main/index.js';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 import type { ViewProps } from './View.helpers.js';
 import { useView } from './View.helpers.js';
@@ -69,7 +69,7 @@ export default function ControllableHighlight(props: ViewProps) {
         </Button>
       </Controls>
       <NMRiumContainer>
-        <NMRium
+        <DemoNMRium
           state={data?.state}
           aggregator={data?.aggregator}
           workspace={props.workspace}

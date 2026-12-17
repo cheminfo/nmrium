@@ -6,8 +6,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { MF } from 'react-mf';
 import { CanvasMoleculeEditor } from 'react-ocl';
 
-import { NMRium } from '../../component/main/index.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 const answers: Record<string, string> = JSON.parse(
   localStorage.getItem('nmrium-exercises') || '{}',
@@ -199,7 +199,7 @@ export default function Exercise(props: any) {
         <div
           style={{ height: answerAreaVisible ? '50%' : 'calc(100% - 25px)' }}
         >
-          <NMRium
+          <DemoNMRium
             state={data?.state}
             aggregator={data?.aggregator}
             workspace="exercise"

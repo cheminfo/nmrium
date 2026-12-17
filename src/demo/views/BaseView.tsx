@@ -6,8 +6,8 @@ import type {
   NMRiumProps,
   NMRiumWorkspace,
 } from '../../component/main/index.js';
-import { NMRium } from '../../component/main/index.js';
 import type { PageConfig } from '../layouts/Main.js';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 export interface BaseViewProps extends Required<
   Pick<NMRiumProps, 'state' | 'aggregator'>
@@ -115,7 +115,7 @@ export default function BaseView(props: BaseViewProps) {
       >
         <div style={{ display: 'flex', flexDirection: 'row', width: '100%' }}>
           <div style={{ width: isCallbackVisible ? '75%' : '100%' }}>
-            <NMRium
+            <DemoNMRium
               state={state}
               aggregator={aggregator}
               onChange={changeHandler}

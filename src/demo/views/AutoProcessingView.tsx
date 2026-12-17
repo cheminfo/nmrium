@@ -1,13 +1,12 @@
 import type { NmriumState } from '@zakodium/nmrium-core';
-import { init } from '@zakodium/nmrium-core-plugins';
 import type { FileCollection } from 'file-collection';
 import { useEffect, useState } from 'react';
+
+import { demoCore } from '../utility/core.ts';
 
 import type { BaseViewProps } from './BaseView.js';
 import BaseView from './BaseView.js';
 import { Loading } from './Loading.js';
-
-const core = init();
 
 interface ExternalLoadViewProps extends Omit<BaseViewProps, 'data'> {
   file: string;
@@ -25,7 +24,7 @@ async function loadSpectrumFromURL(url: string) {
     baseURL,
   };
 
-  return await core.readFromWebSource(source, {
+  return await demoCore.readFromWebSource(source, {
     experimentalFeatures: true,
     onLoadProcessing: { autoProcessing: true },
   });

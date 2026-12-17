@@ -1,8 +1,8 @@
 import type { CoreReadReturn } from '@zakodium/nmrium-core';
 import { useEffect, useState } from 'react';
 
-import { NMRium } from '../../component/main/index.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 interface SingleViewProps {
   path: string;
@@ -59,7 +59,7 @@ export default function SingleView(props: SingleViewProps) {
           {path}
         </p>
       )}
-      <NMRium state={data?.state} aggregator={data?.aggregator} />
+      <DemoNMRium state={data?.state} aggregator={data?.aggregator} />
     </div>
   );
 }

@@ -350,6 +350,10 @@
         "file": "./data/ibuprofen.json",
         "title": "Controllable highlight",
         "view": "ControllableHighlight"
+      },
+      {
+        "title": "Minimal core",
+        "view": "MinimalCore"
       }
     ]
   },

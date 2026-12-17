@@ -1,18 +1,16 @@
 import type { CoreReadReturn, CustomWorkspaces } from '@zakodium/nmrium-core';
-import { init } from '@zakodium/nmrium-core-plugins';
 import { useCallback, useEffect, useState } from 'react';
 import { ObjectInspector } from 'react-inspector';
 
 import type { NMRiumWorkspace } from '../../component/main/index.js';
-import { NMRium } from '../../component/main/index.js';
 import type { PageConfig } from '../layouts/Main.js';
-
-const core = init();
+import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 async function loadFromURL(url: string) {
   const { pathname: relativePath, origin: baseURL } = new URL(url);
 
-  return await core.readFromWebSource({
+  return await demoCore.readFromWebSource({
     entries: [{ relativePath, baseURL }],
   });
 }
@@ -129,7 +127,7 @@ export default function WebSourceView(props: WebSourceViewProps) {
       >
         <div style={{ display: 'flex', flexDirection: 'row', width: '100%' }}>
           <div style={{ width: isCallbackVisible ? '75%' : '100%' }}>
-            <NMRium
+            <DemoNMRium
               state={data?.state}
               aggregator={data?.aggregator}
               onChange={changeHandler}

@@ -1,5 +1,5 @@
 import { HotkeysProvider } from '@blueprintjs/core';
-import { init } from '@zakodium/nmrium-core-plugins';
+import { NMRiumCore } from '@zakodium/nmrium-core';
 import type { Ref } from 'react';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useFullscreen } from 'react-science/ui';
@@ -34,6 +34,8 @@ type InnerNMRiumProps = Omit<NMRiumProps, 'onError'> & {
   apiRef?: Ref<NMRiumRefAPI>;
 };
 
+const defaultCore = new NMRiumCore();
+
 export function InnerNMRium(props: InnerNMRiumProps) {
   const {
     state,
@@ -56,9 +58,7 @@ export function InnerNMRium(props: InnerNMRiumProps) {
   const { isFullScreen } = useFullscreen();
 
   const finalCore = useMemo(() => {
-    if (!core) return init();
-
-    return core;
+    return core ?? defaultCore;
   }, [core]);
 
   const [preferencesState, dispatchPreferences] = useReducer(

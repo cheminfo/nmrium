@@ -1,8 +1,8 @@
 import type { CoreReadReturn } from '@zakodium/nmrium-core';
 import { useEffect, useState } from 'react';
 
-import { NMRium } from '../../component/main/index.js';
 import { demoCore } from '../utility/core.ts';
+import { DemoNMRium } from '../utility/demo_nmrium.tsx';
 
 const data1 = {
   spectra: [
@@ -93,14 +93,14 @@ export default function TwoInstances(props: any) {
         </p>
       )}
       <div style={{ flex: 1 }}>
-        <NMRium
+        <DemoNMRium
           key="1"
           state={aInstance?.state}
           aggregator={aInstance?.aggregator}
         />
       </div>
       <div style={{ flex: 1 }}>
-        <NMRium
+        <DemoNMRium
           key="2"
           state={bInstance?.state}
           aggregator={bInstance?.aggregator}
