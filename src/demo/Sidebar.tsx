@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import Menu from 'rc-menu';
 import { memo, useMemo } from 'react';
-import { FaBars } from 'react-icons/fa';
+import { LuMenu } from 'react-icons/lu';
 import { createSearchParams, useNavigate } from 'react-router-dom';
 
 import 'rc-menu/assets/index.css';
@@ -32,10 +32,6 @@ const MenuButton = styled.button`
   padding: 1px 6px;
   width: 30px;
   z-index: 7;
-
-  svg {
-    fill: white;
-  }
 
   :focus {
     outline: none;
@@ -118,7 +114,7 @@ export default memo(function Sidebar(props: SidebarProps) {
           <Title>NMRium</Title>
         </TitleContainer>
         <MenuButton type="button" onClick={onMenuToggle}>
-          <FaBars />
+          <LuMenu color="white" />
         </MenuButton>
       </SidebarHeader>
       <SidebarWrapper isMenuClosed={menuIsClosed}>

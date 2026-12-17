@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import type { CoreReadReturn } from '@zakodium/nmrium-core';
 import { Molecule } from 'openchemlib';
 import { useCallback, useEffect, useState } from 'react';
-import { FaCheck, FaRegCopy } from 'react-icons/fa';
+import { LuCheck, LuCopy } from 'react-icons/lu';
 import { MF } from 'react-mf';
 import { CanvasMoleculeEditor } from 'react-ocl';
 
@@ -171,7 +171,7 @@ const CopyButton = ({ result }: { result: string }) => {
   return (
     <>
       <InnerCopyButton type="button" onClick={saveToClipboardHandler}>
-        {isCopied ? <FaCheck /> : <FaRegCopy />}
+        {isCopied ? <LuCheck /> : <LuCopy />}
       </InnerCopyButton>
       <ClipboardFallbackModal
         mode={shouldFallback}
