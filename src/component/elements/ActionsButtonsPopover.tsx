@@ -192,16 +192,23 @@ export function ActionsButtonsPopover(props: ActionsButtonsPopoverProps) {
 
   const placement = getPlacement(anchorTo, anchorPlacement);
   const offset = getOffset({ anchorTo, offsetX, offsetY, cursorPosition });
+  const popoverIsOpen = closeOnAction ? isOpen : externalIsOpen;
+  // Blueprint ignores (and warns about) `onInteraction` when the popover is
+  // uncontrolled, so only pass it when `isOpen` is defined.
+  const handleInteraction: PopoverNextProps['onInteraction'] =
+    popoverIsOpen === undefined
+      ? undefined
+      : (nextOpenState, event) => {
+          onPopoverInteraction?.(nextOpenState, event);
+          if (closeOnAction) setIsOpen(nextOpenState);
+        };
   return (
     <PopoverNext
       lazy
       arrow={false}
       animation="minimal"
-      isOpen={closeOnAction ? isOpen : externalIsOpen}
-      onInteraction={(nextOpenState, event) => {
-        onPopoverInteraction?.(nextOpenState, event);
-        if (closeOnAction) setIsOpen(nextOpenState);
-      }}
+      isOpen={popoverIsOpen}
+      onInteraction={handleInteraction}
       placement={placement}
       popoverClassName="actions-buttons-popover"
       interactionKind="hover"
