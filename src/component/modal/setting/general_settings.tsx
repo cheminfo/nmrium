@@ -1,4 +1,4 @@
-import { LuWrench } from 'react-icons/lu';
+import { WrenchIcon } from '@blueprintjs/icons';
 import { Toolbar, useOnOff } from 'react-science/ui';
 
 import { useSaveSettings } from '../../hooks/useSaveSettings.js';
@@ -20,7 +20,7 @@ export function GeneralSettingsToolbarItem(props: GeneralSettingsModalProps) {
         id="general-settings"
         onClick={open}
         tooltip="General settings"
-        icon={<LuWrench />}
+        icon={<WrenchIcon />}
       />
 
       <GeneralSettingsDialog

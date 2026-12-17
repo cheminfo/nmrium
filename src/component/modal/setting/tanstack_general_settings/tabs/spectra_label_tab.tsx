@@ -1,9 +1,8 @@
-import { Classes } from '@blueprintjs/core';
+import { TrashIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { useField } from '@tanstack/react-form';
 import { useSelector } from '@tanstack/react-store';
 import { useCallback, useMemo, useState } from 'react';
-import { LuTrash2 } from 'react-icons/lu';
 import {
   Button,
   FieldGroupSVGTextStyleFields,
@@ -147,7 +146,7 @@ const TableFields = withForm({
                   intent="danger"
                   onClick={() => onDeleteAt(index)}
                 >
-                  <LuTrash2 className={Classes.ICON} />
+                  <TrashIcon />
                 </CellActionsButton>
               </CellActions>
             );

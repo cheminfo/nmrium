@@ -1,8 +1,8 @@
+import { EraserIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Signal2D, Zone, Zones as ZonesType } from '@zakodium/nmr-types';
 import type { Spectrum1D, Spectrum2D } from '@zakodium/nmrium-core';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { LuRemoveFormatting } from 'react-icons/lu';
 
 import { FieldEdition } from '../../1d-2d/FieldEdition.js';
 import { useChartData } from '../../context/ChartContext.js';
@@ -299,7 +299,7 @@ function AssignmentLabel(props: AssignmentLabelProps) {
           <SVGButton
             size={iconSize}
             title="Remove label"
-            renderIcon={(props) => <LuRemoveFormatting {...props} />}
+            renderIcon={(props) => <EraserIcon tagName={null} {...props} />}
             backgroundColor="red"
             style={{ cursor: 'hand' }}
             onClick={() => handleChange('')}

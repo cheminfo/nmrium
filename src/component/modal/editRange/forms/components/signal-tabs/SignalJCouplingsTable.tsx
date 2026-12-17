@@ -1,11 +1,11 @@
-import { Button, Callout, Classes } from '@blueprintjs/core';
+import { Button, Callout } from '@blueprintjs/core';
+import { PlusIcon, TrashIcon } from '@blueprintjs/icons';
 import type { Jcoupling, Signal1D } from '@zakodium/nmr-types';
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import dlv from 'dlv';
 import type { CSSProperties } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Toolbar } from 'react-science/ui';
 
 import { multiplets } from '../../../../../../data/constants/Multiplets.js';
@@ -222,7 +222,7 @@ export function SignalJCouplingsTable(props: SignalJCouplingsTableProps) {
                   intent="danger"
                   onClick={() => deleteHandler(row.index)}
                 >
-                  <LuTrash2 className={Classes.ICON} />
+                  <TrashIcon />
                 </Button>
               )}
             </div>
@@ -248,13 +248,13 @@ export function SignalJCouplingsTable(props: SignalJCouplingsTableProps) {
       <div style={{ padding: '5px 0', display: 'flex' }}>
         <Toolbar>
           <Toolbar.Item
-            icon={<LuPlus />}
+            icon={<PlusIcon />}
             tooltip="Add a new J coupling"
             intent="success"
             onClick={() => addHandler(signal?.js || [])}
           />
           <Toolbar.Item
-            icon={<LuTrash2 />}
+            icon={<TrashIcon />}
             tooltip="Delete all J couplings"
             intent="danger"
             onClick={deleteAllHandler}

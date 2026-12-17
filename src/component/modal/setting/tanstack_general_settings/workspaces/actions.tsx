@@ -1,7 +1,6 @@
-import { Classes } from '@blueprintjs/core';
+import { ClipboardIcon, DuplicateIcon, FlashIcon } from '@blueprintjs/icons';
 import isEqualLodash from 'lodash/isEqual.js';
 import { useMemo } from 'react';
-import { LuClipboardPaste, LuCopy, LuZap } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 
 import { ClipboardFallbackModal } from '../../../../../utils/clipboard/clipboardComponents.tsx';
@@ -71,7 +70,7 @@ function ResetWorkspaceButton(props: WorkspacesProps) {
       onClick={handleReset}
       tooltipProps={resetTooltipProps}
       disabled={isResetDisabled}
-      icon={<LuZap className={Classes.ICON} />}
+      icon={<FlashIcon />}
     />
   );
 }
@@ -148,7 +147,7 @@ function CopyPasteButtons(props: WorkspacesProps) {
         variant="outlined"
         onClick={onCopyWorkspace}
         tooltipProps={copyWorkspaceTooltipProps}
-        icon={<LuCopy className={Classes.ICON} />}
+        icon={<DuplicateIcon />}
       />
 
       <Button
@@ -156,7 +155,7 @@ function CopyPasteButtons(props: WorkspacesProps) {
         intent="success"
         onClick={onPasteWorkspace}
         tooltipProps={pasteWorkspaceTooltipProps}
-        icon={<LuClipboardPaste className={Classes.ICON} />}
+        icon={<ClipboardIcon />}
       />
 
       <ClipboardFallbackModal

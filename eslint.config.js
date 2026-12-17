@@ -96,14 +96,14 @@ export default defineConfig(
             {
               name: 'react-icons',
               message:
-                "Import Lucide icons from 'react-icons/lu'. See https://lucide.dev/icons",
+                "Use Blueprint icons from '@blueprintjs/icons' (e.g. TrashIcon). See https://blueprintjs.com/docs/#icons/icons-list",
             },
           ],
           patterns: [
             {
-              group: ['react-icons/*', '!react-icons/lu'],
+              group: ['react-icons/*'],
               message:
-                "Only Lucide react-icons are allowed: import from 'react-icons/lu'. See https://lucide.dev/icons",
+                "Use Blueprint icons from '@blueprintjs/icons' (e.g. TrashIcon). See https://blueprintjs.com/docs/#icons/icons-list",
             },
           ],
         },

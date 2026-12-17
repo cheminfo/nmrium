@@ -1,5 +1,5 @@
+import { EditIcon, TrashIcon, ZoomInIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
-import { LuSquarePen, LuTrash2, LuZoomIn } from 'react-icons/lu';
 
 import { SIGNAL_KINDS } from '../../../../data/constants/signalsKinds.js';
 import { useDispatch } from '../../../context/DispatchContext.js';
@@ -75,7 +75,7 @@ function ActionsColumn({
               className="delete-button"
               onClick={() => deleteRange(row?.id)}
             >
-              <LuTrash2 />
+              <TrashIcon />
             </button>
           )}
           {showZoomAction && (
@@ -84,7 +84,7 @@ function ActionsColumn({
               className="zoom-button"
               onClick={() => zoomRange(row)}
             >
-              <LuZoomIn title="Zoom to range in spectrum" />
+              <ZoomInIcon title="Zoom to range in spectrum" />
             </button>
           )}
           {showEditAction && (
@@ -107,7 +107,7 @@ function ActionsColumn({
                 openDialog(EditRangeModal, row.id);
               }}
             >
-              <LuSquarePen color="blue" />
+              <EditIcon color="blue" />
             </button>
           )}
         </ActionsCell>

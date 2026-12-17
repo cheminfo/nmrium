@@ -1,4 +1,5 @@
 import type { ButtonProps } from '@blueprintjs/core';
+import { DuplicateIcon, ExportIcon, MediaIcon } from '@blueprintjs/icons';
 import { css } from '@emotion/react';
 import type {
   JpathTableColumn,
@@ -9,7 +10,6 @@ import dlv from 'dlv';
 import type { ChangeEvent } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { LuCopy, LuFileImage, LuFileOutput } from 'react-icons/lu';
 import { Axis, LineSeries, Plot } from 'react-plot';
 import { Button, Toolbar } from 'react-science/ui';
 
@@ -33,14 +33,14 @@ import { getSpectraObjectPaths } from '../../utility/getSpectraObjectPaths.js';
 
 const MOL_EXPORT_MENU: ToolbarPopoverMenuItem[] = [
   {
-    icon: <LuCopy />,
+    icon: <DuplicateIcon />,
     text: 'Copy chart to clipboard',
     data: {
       id: 'copyChart',
     },
   },
   {
-    icon: <LuFileImage />,
+    icon: <MediaIcon />,
     text: 'Copy tab-delimited to clipboard',
     data: {
       id: 'copyData',
@@ -389,7 +389,7 @@ export default function AnalysisChart(props: PlotChartPros) {
             options={MOL_EXPORT_MENU}
             onClick={exportHandler}
             tooltip="Export As"
-            icon={<LuFileOutput />}
+            icon={<ExportIcon />}
           />
         </Toolbar>
       </div>

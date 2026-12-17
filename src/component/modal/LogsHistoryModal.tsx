@@ -1,7 +1,7 @@
 import { DialogFooter } from '@blueprintjs/core';
+import { BugIcon, TrashIcon } from '@blueprintjs/icons';
 import type { LogEntry } from 'fifo-logger';
 import { useMemo } from 'react';
-import { LuBug, LuTrash2 } from 'react-icons/lu';
 import { ObjectInspector } from 'react-inspector';
 import { useOnOff } from 'react-science/ui';
 
@@ -147,7 +147,7 @@ export function LogsHistoryModal(props: LogsHistoryModalProps) {
           }}
         >
           <div style={{ position: 'relative' }}>
-            <LuBug fontSize="1.4em" />
+            <BugIcon size={20} />
             {count ? (
               <span
                 style={{
@@ -191,7 +191,7 @@ export function LogsHistoryModal(props: LogsHistoryModalProps) {
           {/* eslint-disable-next-line @eslint-react/immutability */}
           <Button.Danger onClick={() => logger.clear()} fill="outline">
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <LuTrash2 />
+              <TrashIcon />
               <span style={{ paddingLeft: '5px' }}>Clear Logs</span>
             </div>
           </Button.Danger>

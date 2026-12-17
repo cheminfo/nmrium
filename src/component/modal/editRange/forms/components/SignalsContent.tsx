@@ -1,4 +1,5 @@
 import { Tab, Tabs } from '@blueprintjs/core';
+import { PlusIcon } from '@blueprintjs/icons';
 import type { Range } from '@zakodium/nmr-types';
 import type { PropsWithChildren } from 'react';
 import {
@@ -11,7 +12,6 @@ import {
   useState,
 } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LuPlus } from 'react-icons/lu';
 
 import { TabTitle } from '../../../../elements/TabTitle.js';
 import { useTabsController } from '../../../../elements/TabsProvider.js';
@@ -127,7 +127,7 @@ function SignalsContent({ range }: SignalsFormProps) {
             textWrap: 'nowrap',
           }}
         >
-          <LuPlus style={{ display: 'inline-block' }} />
+          <PlusIcon style={{ display: 'inline-block' }} />
           <span style={{ display: 'inline-block' }}>New Signal</span>
         </div>
       </Tab>

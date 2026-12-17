@@ -1,11 +1,15 @@
-import { Classes } from '@blueprintjs/core';
+import {
+  DownloadIcon,
+  InfoSignIcon,
+  MinusIcon,
+  PlusIcon,
+} from '@blueprintjs/icons';
 import type { WorkspacePanelPreferences } from '@zakodium/nmrium-core';
 import dlv from 'dlv';
 import type { DatabaseNMREntry } from 'nmr-processing';
 import type { CSSProperties } from 'react';
 import { memo, useCallback, useMemo } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { LuDownload, LuInfo, LuMinus, LuPlus } from 'react-icons/lu';
 import { IdcodeSvgRenderer, SmilesSvgRenderer } from 'react-ocl';
 import { Button } from 'react-science/ui';
 
@@ -25,7 +29,7 @@ import { DatabaseInfo } from './DatabaseInfo.js';
 const contextMenu: ContextMenuItem[] = [
   {
     text: 'Add all spectra',
-    icon: <LuPlus />,
+    icon: <PlusIcon />,
     data: { id: 'addAllSpectra' },
     disabled: (data) => !data.jcampFullURL,
   },
@@ -213,7 +217,7 @@ function DatabaseTable(props: DatabaseTableProps) {
               style={{ padding: 0 }}
               minimal
               small
-              icon={<LuInfo />}
+              icon={<InfoSignIcon />}
               tooltipProps={{
                 content: (
                   <DatabaseInfo data={row.original as DatabaseNMREntry} />
@@ -262,7 +266,7 @@ function DatabaseTable(props: DatabaseTableProps) {
                   onClick={() => onSave(row.original)}
                   disabled={!jcampURL}
                 >
-                  <LuDownload className={Classes.ICON} />
+                  <DownloadIcon />
                 </Button>
               )}
             </ColumnWrapper>
@@ -340,11 +344,7 @@ function ToggleBtn(props: ToggleBtnProps) {
         }
       }}
     >
-      {isAdded ? (
-        <LuMinus className={Classes.ICON} />
-      ) : (
-        <LuPlus className={Classes.ICON} />
-      )}
+      {isAdded ? <MinusIcon /> : <PlusIcon />}
     </Button>
   );
 }

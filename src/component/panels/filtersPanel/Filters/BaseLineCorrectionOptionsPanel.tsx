@@ -1,11 +1,11 @@
 import { Button, Switch } from '@blueprintjs/core';
+import { RemoveIcon, ResetIcon } from '@blueprintjs/icons';
 import { Select } from '@blueprintjs/select';
 import type { BaselineCorrectionOptions } from '@zakodium/nmr-types';
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { getBaselineAnchors } from 'nmr-processing';
 import type { MouseEvent } from 'react';
 import type { Control } from 'react-hook-form';
-import { LuCircleMinus, LuRotateCcw } from 'react-icons/lu';
 import { Toolbar } from 'react-science/ui';
 
 import type { ExtractFilterEntry } from '../../../../data/types/common/ExtractFilterEntry.js';
@@ -111,14 +111,14 @@ export default function BaseLineCorrectionOptionsPanel(
             <div style={{ display: 'flex', minWidth: 0, alignItems: 'center' }}>
               <Toolbar overflow="collapse">
                 <Toolbar.Item
-                  icon={<LuCircleMinus />}
+                  icon={<RemoveIcon />}
                   intent="danger"
                   tooltip="Remove anchors"
                   onClick={handleRemoveAllAnchors}
                 />
 
                 <Toolbar.Item
-                  icon={<LuRotateCcw />}
+                  icon={<ResetIcon />}
                   tooltip="Reset anchors"
                   onClick={handleResetAnchors}
                 />

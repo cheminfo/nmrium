@@ -1,7 +1,7 @@
+import { EraserIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { isSpectrum2D } from '@zakodium/nmrium-core';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { LuRemoveFormatting } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 
 import { FieldEdition } from '../../1d-2d/FieldEdition.js';
@@ -204,7 +204,7 @@ export function LinkedSignalAssignmentLabel({
             y={-moveOffset.y}
             size={16}
             title="Remove label"
-            renderIcon={(props) => <LuRemoveFormatting {...props} />}
+            renderIcon={(props) => <EraserIcon tagName={null} {...props} />}
             backgroundColor="red"
             onClick={() => handleChange('')}
           />

@@ -1,6 +1,6 @@
 import type { TooltipProps } from '@blueprintjs/core';
+import { EditIcon, PanelTableIcon } from '@blueprintjs/icons';
 import { useMemo } from 'react';
-import { LuSquarePen, LuTableProperties } from 'react-icons/lu';
 import type { InfoPanelData } from 'react-science/ui';
 import { InfoPanel, Toolbar } from 'react-science/ui';
 
@@ -75,7 +75,7 @@ export function InformationPanel() {
             <Toolbar.Item
               disabled={!activeSpectra || activeSpectra.length > 1}
               tooltipProps={tooltipProps}
-              icon={<LuTableProperties />}
+              icon={<PanelTableIcon />}
               onClick={handleToggleInformationBlock}
               active={infoBlock.visible}
               tooltip={getToggleInformationBlock(
@@ -86,7 +86,7 @@ export function InformationPanel() {
             <Toolbar.Item
               disabled={!activeSpectra || activeSpectra.length === 0}
               tooltipProps={tooltipProps}
-              icon={<LuSquarePen />}
+              icon={<EditIcon />}
               onClick={() => {
                 openDialog('informationModal');
               }}

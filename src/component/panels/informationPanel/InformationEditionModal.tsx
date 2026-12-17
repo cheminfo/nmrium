@@ -1,10 +1,10 @@
-import { Classes, DialogFooter, Icon } from '@blueprintjs/core';
+import { DialogFooter, Icon } from '@blueprintjs/core';
+import { PlusIcon, TrashIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { Spectrum } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 import { array, mixed, object, string } from 'yup';
 
@@ -442,7 +442,7 @@ function InnerInformationPanel(props: InnerInformationPanelProps) {
                   addHandler(row.index + 1);
                 }}
               >
-                <LuPlus className={Classes.ICON} />
+                <PlusIcon />
               </Button>
               <Button
                 size="small"
@@ -454,7 +454,7 @@ function InnerInformationPanel(props: InnerInformationPanelProps) {
                   deleteHandler(row.index);
                 }}
               >
-                <LuTrash2 className={Classes.ICON} />
+                <TrashIcon />
               </Button>
             </div>
           );

@@ -1,8 +1,14 @@
+import {
+  BookmarkIcon,
+  CrossIcon,
+  HighlightIcon,
+  MoveIcon,
+  NumericalIcon,
+} from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { MoleculeView } from '@zakodium/nmrium-core';
 import { useEffect, useState } from 'react';
 import { ResponsiveChart } from 'react-d3-utils';
-import { LuBaseline, LuBookmark, LuHash, LuMove, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import type {
@@ -108,14 +114,14 @@ export function DraggableStructure(props: DraggableStructureProps) {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       intent: 'none',
       title: 'Move molecule',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <LuX />,
+      icon: <CrossIcon />,
       intent: 'danger',
       title: 'Hide molecule',
       onClick: floatMoleculeHandler,
@@ -124,7 +130,7 @@ export function DraggableStructure(props: DraggableStructureProps) {
       elementType: 'separator',
     },
     {
-      icon: <LuBaseline />,
+      icon: <HighlightIcon />,
       title: `${booleanToString(!moleculeView.showLabel)} molecule label`,
       onClick: handleToggleMoleculeLabel,
       active: moleculeView.showLabel,
@@ -133,13 +139,13 @@ export function DraggableStructure(props: DraggableStructureProps) {
       elementType: 'separator',
     },
     {
-      icon: <LuHash />,
+      icon: <NumericalIcon />,
       title: `${booleanToString(!isActiveAnnotation('atom-numbers'))} atom number`,
       onClick: () => toggleAtomAnnotation('atom-numbers'),
       active: isActiveAnnotation('atom-numbers'),
     },
     {
-      icon: <LuBookmark />,
+      icon: <BookmarkIcon />,
       title: `${booleanToString(!isActiveAnnotation('custom-labels'))} custom labels`,
       onClick: () => toggleAtomAnnotation('custom-labels'),
       active: isActiveAnnotation('custom-labels'),

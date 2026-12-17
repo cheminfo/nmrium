@@ -1,7 +1,7 @@
+import { MenuIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import Menu from 'rc-menu';
 import { memo, useMemo } from 'react';
-import { LuMenu } from 'react-icons/lu';
 import { createSearchParams, useNavigate } from 'react-router-dom';
 
 import 'rc-menu/assets/index.css';
@@ -114,7 +114,7 @@ export default memo(function Sidebar(props: SidebarProps) {
           <Title>NMRium</Title>
         </TitleContainer>
         <MenuButton type="button" onClick={onMenuToggle}>
-          <LuMenu color="white" />
+          <MenuIcon size={18} color="white" />
         </MenuButton>
       </SidebarHeader>
       <SidebarWrapper isMenuClosed={menuIsClosed}>

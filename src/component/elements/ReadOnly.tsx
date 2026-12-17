@@ -1,8 +1,8 @@
+import { LockIcon } from '@blueprintjs/icons';
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { useState } from 'react';
-import { LuLock } from 'react-icons/lu';
 
 const fadeIn = keyframes`
   from {
@@ -73,7 +73,7 @@ export function ReadOnly(props: ReadOnlyProps) {
           style={{ backdropFilter: showMessage ? 'blur(1px)' : 'none' }}
         >
           <MessageContainer show={showMessage}>
-            <LuLock fontSize={18} />
+            <LockIcon size={18} />
             <span>{message}</span>
           </MessageContainer>
         </Overlay>

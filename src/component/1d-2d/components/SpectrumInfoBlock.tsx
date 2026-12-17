@@ -1,8 +1,8 @@
+import { CrossIcon, MoveIcon } from '@blueprintjs/icons';
 import type { Spectrum } from '@zakodium/nmrium-core';
 import dlv from 'dlv';
 import { useState } from 'react';
 import { useResizeObserver } from 'react-d3-utils';
-import { LuMove, LuX } from 'react-icons/lu';
 import { SVGStyledText } from 'react-science/ui';
 
 import { useIsInset } from '../../1d/inset/InsetProvider.js';
@@ -148,7 +148,7 @@ export default function SpectrumInfoBlock() {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       onPointerDown: (event) => {
         event.stopPropagation();
         onPointerDown(event);
@@ -158,7 +158,7 @@ export default function SpectrumInfoBlock() {
       style: { cursor: 'move' },
     },
     {
-      icon: <LuX />,
+      icon: <CrossIcon />,
       onClick: () => {
         dispatch({
           type: 'TOGGLE_INFORMATION_BLOCK',

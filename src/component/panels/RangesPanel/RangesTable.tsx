@@ -1,7 +1,7 @@
+import { LinkIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Info1D } from '@zakodium/nmr-types';
 import type { WorkspacePanelPreferences } from '@zakodium/nmrium-core';
-import { LuLink } from 'react-icons/lu';
 
 import { withDialog } from '../../elements/DialogManager.js';
 import { EmptyText } from '../../elements/EmptyText.js';
@@ -138,7 +138,7 @@ export default function RangesTable(props: RangesTableProps) {
 
             {tablePreferences.showAssignment && (
               <th title="Assign multiplets">
-                <LuLink style={{ fontSize: 10, margin: 'auto' }} />
+                <LinkIcon size={10} style={{ margin: 'auto' }} />
               </th>
             )}
             {tablePreferences.showKind && <th>Kind</th>}

@@ -1,8 +1,8 @@
+import { DuplicateIcon, MountainIcon } from '@blueprintjs/icons';
 import type { Info1D, Peak1D, Peaks } from '@zakodium/nmr-types';
 import type { PeaksViewState, Spectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrFt, SvgNmrPeaks, SvgNmrPeaksTopLabels } from 'cheminfo-font';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { LuCopy, LuMountain } from 'react-icons/lu';
 
 import isInRange from '../../../data/utilities/isInRange.js';
 import { ClipboardFallbackModal } from '../../../utils/clipboard/clipboardComponents.tsx';
@@ -151,7 +151,7 @@ function PeaksPanelInner(props: PeaksPanelInnerProps) {
       active: showPeaksSum,
     },
     {
-      icon: <LuMountain />,
+      icon: <MountainIcon />,
       tooltip: 'Optimize peaks',
       onClick: optimizePeaksHandler,
     },
@@ -172,7 +172,7 @@ function PeaksPanelInner(props: PeaksPanelInnerProps) {
     },
     {
       disabled,
-      icon: <LuCopy />,
+      icon: <DuplicateIcon />,
       tooltip: `Copy as TSV`,
       onClick: handleExportPeaksToTSV,
     },

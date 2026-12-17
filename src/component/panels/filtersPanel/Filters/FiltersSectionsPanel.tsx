@@ -1,9 +1,9 @@
 import { Switch } from '@blueprintjs/core';
+import { TrashIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { Filters1D, Filters2D } from 'nmr-processing';
 import type { ChangeEvent } from 'react';
 import { memo, useMemo, useRef, useState } from 'react';
-import { LuTrash2 } from 'react-icons/lu';
 import { ObjectInspector } from 'react-inspector';
 import { Button } from 'react-science/ui';
 
@@ -154,7 +154,7 @@ function FilterElements(props: FilterElementsProps) {
         }}
         disabled={nonRemovableFilters.has(name)}
       >
-        <LuTrash2 />
+        <TrashIcon />
       </IconButton>
 
       <Switch

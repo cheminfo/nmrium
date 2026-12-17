@@ -1,8 +1,8 @@
 import { Button, PopoverNext } from '@blueprintjs/core';
+import { MoreIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
-import { LuEllipsis } from 'react-icons/lu';
 
 import DropDownList from './DropDownList.js';
 
@@ -83,7 +83,7 @@ function DropDownButton<T extends DropDownListItem>(
         aria-label={label}
         onClick={() => setOpen((flag) => !flag)}
       >
-        {!item ? <LuEllipsis /> : formatSelectedValue(item)}
+        {!item ? <MoreIcon /> : formatSelectedValue(item)}
       </PopoverButton>
     </PopoverNext>
   );

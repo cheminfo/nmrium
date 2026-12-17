@@ -1,9 +1,9 @@
+import { NumericalIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { Molecule } from 'openchemlib';
 import type { GroupedDiaID } from 'openchemlib-utils';
 import { TopicMolecule } from 'openchemlib-utils';
 import { useMemo, useState } from 'react';
-import { LuHash } from 'react-icons/lu';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
 import type { StateMoleculeExtended } from '../../../data/molecules/Molecule.js';
@@ -221,7 +221,7 @@ function AssignmentSummary(props: AssignmentSummaryProps) {
       <PanelHeader>
         <Toolbar>
           <Toolbar.Item
-            icon={<LuHash />}
+            icon={<NumericalIcon />}
             tooltip={`${booleanToString(!showAtomNumbers)} atom numbers column`}
             active={showAtomNumbers}
             onClick={onToggleAtomNumbers}

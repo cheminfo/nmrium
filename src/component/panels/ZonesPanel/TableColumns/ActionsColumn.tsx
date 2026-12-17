@@ -1,4 +1,4 @@
-import { LuSquarePen, LuTrash2, LuZoomIn } from 'react-icons/lu';
+import { EditIcon, TrashIcon, ZoomInIcon } from '@blueprintjs/icons';
 
 import { SIGNAL_KINDS } from '../../../../data/constants/signalsKinds.js';
 import { useDispatch } from '../../../context/DispatchContext.js';
@@ -76,7 +76,7 @@ function ActionsColumn({
               className="delete-button"
               onClick={deleteZoneHandler}
             >
-              <LuTrash2 />
+              <TrashIcon />
             </button>
           )}
           {showZoomAction && (
@@ -85,7 +85,7 @@ function ActionsColumn({
               className="zoom-button"
               onClick={() => zoomToZone(rowData)}
             >
-              <LuZoomIn title="Zoom to zone in spectrum" />
+              <ZoomInIcon title="Zoom to zone in spectrum" />
             </button>
           )}
           {showEditAction && (
@@ -94,7 +94,7 @@ function ActionsColumn({
               className="edit-button"
               onClick={handleEditZone}
             >
-              <LuSquarePen color="blue" />
+              <EditIcon color="blue" />
             </button>
           )}
         </td>

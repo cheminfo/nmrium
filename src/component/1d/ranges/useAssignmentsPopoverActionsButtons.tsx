@@ -1,10 +1,10 @@
 import {
-  LuLink,
-  LuNetwork,
-  LuRemoveFormatting,
-  LuType,
-  LuUnlink,
-} from 'react-icons/lu';
+  DiagramTreeIcon,
+  EraserIcon,
+  LinkIcon,
+  NewTextBoxIcon,
+  UnlinkIcon,
+} from '@blueprintjs/icons';
 
 import { useDispatch } from '../../context/DispatchContext.js';
 import { useShareData } from '../../context/ShareDataContext.js';
@@ -58,34 +58,34 @@ export function useAssignmentsPopoverActionsButtons(
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuNetwork />,
+      icon: <DiagramTreeIcon />,
       title: `${booleanToString(!showMultiplicityTrees)} J Graph`,
       onClick: handleShowJGraph,
       visible: isToggleMultiplicityTreeButtonVisible && !showMultiplicityTrees,
     },
     {
-      icon: <LuLink />,
+      icon: <LinkIcon />,
       onClick: onAssign,
       intent: 'success',
       title: 'Assign multiplet',
       visible: isAssignButtonVisible,
     },
     {
-      icon: <LuUnlink />,
+      icon: <UnlinkIcon />,
       onClick: onUnAssign,
       intent: 'danger',
       title: 'Unassign multiplet',
       visible: isUnAssignButtonVisible,
     },
     {
-      icon: <LuType />,
+      icon: <NewTextBoxIcon />,
       onClick: () => addNewAssignmentLabel(rangeId),
       intent: 'success',
       title: 'Add assignment label',
       visible: isAssignLabelButtonVisible,
     },
     {
-      icon: <LuRemoveFormatting />,
+      icon: <EraserIcon />,
       onClick: removeAssignmentLabel,
       intent: 'danger',
       title: 'Remove assignment label',

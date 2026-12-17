@@ -1,37 +1,36 @@
 import {
-  LuCopy,
-  LuDownload,
-  LuFile,
-  LuFileDown,
-  LuFileImage,
-} from 'react-icons/lu';
+  DocumentIcon,
+  DownloadIcon,
+  DuplicateIcon,
+  MediaIcon,
+} from '@blueprintjs/icons';
 
 import type { ToolbarPopoverMenuItem } from '../elements/ToolbarPopoverItem.js';
 
 const IMPORT_MENU: ToolbarPopoverMenuItem[] = [
   {
-    icon: <LuFile />,
+    icon: <DocumentIcon />,
     text: 'Import from file system (Press Ctrl+o)',
     data: {
       id: 'importFile',
     },
   },
   {
-    icon: <LuFile />,
+    icon: <DocumentIcon />,
     text: 'Add JCAMP-DX from URL',
     data: {
       id: 'importJDX',
     },
   },
   {
-    icon: <LuFile />,
+    icon: <DocumentIcon />,
     text: 'Generate spectrum from publication string',
     data: {
       id: 'importPublicationString',
     },
   },
   {
-    icon: <LuFile />,
+    icon: <DocumentIcon />,
     text: 'Import meta information',
     data: {
       id: 'importMetaInformation',
@@ -52,7 +51,7 @@ export type ExportMenuItems = Array<
 >;
 const EXPORT_MENU: ExportMenuItems = [
   {
-    icon: <LuFileDown />,
+    icon: <DownloadIcon />,
     text: 'Save data',
     tooltip: {
       title: 'Save data',
@@ -63,7 +62,7 @@ const EXPORT_MENU: ExportMenuItems = [
     },
   },
   {
-    icon: <LuFileDown />,
+    icon: <DownloadIcon />,
     text: 'Save as',
     tooltip: {
       title: 'Save as',
@@ -74,28 +73,28 @@ const EXPORT_MENU: ExportMenuItems = [
     },
   },
   {
-    icon: <LuDownload />,
+    icon: <DownloadIcon />,
     text: 'Export as SVG',
     data: {
       id: 'svg',
     },
   },
   {
-    icon: <LuFileImage />,
+    icon: <MediaIcon />,
     text: 'Export as PNG',
     data: {
       id: 'png',
     },
   },
   {
-    icon: <LuCopy />,
+    icon: <DuplicateIcon />,
     text: 'Copy image to clipboard (Press Ctrl+c)',
     data: {
       id: 'copy',
     },
   },
   {
-    icon: <LuFileDown />,
+    icon: <DownloadIcon />,
     text: 'Export as NMReData',
     data: {
       id: 'nmre',

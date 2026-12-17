@@ -1,4 +1,4 @@
-import { LuCheck, LuX } from 'react-icons/lu';
+import { CrossIcon, TickIcon } from '@blueprintjs/icons';
 import { Toolbar } from 'react-science/ui';
 
 interface PreferencesHeaderProps {
@@ -20,14 +20,14 @@ export default function PreferencesHeader({
           onClick={onSave}
           tooltip="Save preferences"
           intent="success"
-          icon={<LuCheck />}
+          icon={<TickIcon />}
         />
         <Toolbar.Item
           id="close-button"
           tooltip="Close preferences"
           onClick={onClose}
           intent="danger"
-          icon={<LuX />}
+          icon={<CrossIcon />}
         />
       </Toolbar>
     </div>

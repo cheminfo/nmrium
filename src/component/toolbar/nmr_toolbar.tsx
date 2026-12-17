@@ -1,6 +1,6 @@
+import { DownloadIcon } from '@blueprintjs/icons';
 import { isSpectrum2DQuadrants } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
-import { LuDownload } from 'react-icons/lu';
 import type {
   ToolbarItemProps,
   TooltipHelpContentProps,
@@ -33,7 +33,7 @@ import SaveAsModal from '../modal/SaveAsModal.js';
 import { MetaImportationModal } from '../modal/metaImportation/MetaImportationModal.js';
 import { CoreOperatorTool } from '../utility/core_slots/core_operator_tool.tsx';
 
-import type { IconOptions, MainTool } from './ToolTypes.js';
+import type { MainTool } from './ToolTypes.js';
 import { getToolIcon, options } from './ToolTypes.js';
 import type { ExportMenuItems } from './toolbarMenu.js';
 import { EXPORT_MENU, IMPORT_MENU } from './toolbarMenu.js';
@@ -41,7 +41,6 @@ import { EXPORT_MENU, IMPORT_MENU } from './toolbarMenu.js';
 interface BaseToolItem extends Pick<ToolbarItemProps, 'disabled'> {
   id: MainTool;
   isVisible?: boolean;
-  iconProps?: IconOptions;
 }
 interface ToolItem extends BaseToolItem {
   onClick?: () => void;
@@ -68,7 +67,7 @@ function useExportList() {
 
   if (spectrum) {
     exportMenu.push({
-      icon: <LuDownload />,
+      icon: <DownloadIcon />,
       text: 'Export as JCAMP-DX',
       data: { id: 'exportAsJcamp' },
     });
@@ -212,9 +211,6 @@ export default function NMRToolbar() {
           { title: 'Pan', shortcuts: ['Right button'] },
         ],
         style: { minWidth: '300px' },
-      },
-      iconProps: {
-        strokeWidth: 3,
       },
     },
     {
@@ -487,7 +483,7 @@ export default function NMRToolbar() {
       <SaveAsModal isOpen={dialog.saveAs} onCloseDialog={closeDialog} />
       <Toolbar aria-label="NMR viewer toolbar" vertical>
         {toolItems.map((item) => {
-          const { id, tooltip, disabled, isVisible, iconProps } = item;
+          const { id, tooltip, disabled, isVisible } = item;
           const Icon = getToolIcon(id, { verticalAlign, isRealSpectrumShown });
           const isToolVisible =
             isButtonVisible(id) && (isVisible === undefined || isVisible);
@@ -506,7 +502,7 @@ export default function NMRToolbar() {
                 }}
                 id={id}
                 active={selectedTool === id}
-                icon={Icon && <Icon {...iconProps} />}
+                icon={Icon && <Icon />}
                 onClick={onClick}
                 disabled={disabled}
               />
@@ -525,7 +521,7 @@ export default function NMRToolbar() {
               }}
               id={id}
               active={selectedTool === id}
-              icon={Icon && <Icon {...iconProps} />}
+              icon={Icon && <Icon />}
               disabled={disabled}
             />
           );

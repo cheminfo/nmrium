@@ -1,7 +1,7 @@
+import { ChevronLeftIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { CSSProperties, ReactElement } from 'react';
 import { Children, useLayoutEffect, useRef, useState } from 'react';
-import { LuChevronLeft } from 'react-icons/lu';
 
 type Direction = 'right' | 'left';
 
@@ -52,7 +52,7 @@ function Arrow({ direction, onClick, style = {} }: ArrowProps) {
       direction={direction}
       style={style}
     >
-      <LuChevronLeft
+      <ChevronLeftIcon
         style={{ transform: `scaleX(${direction === 'right' ? '-1' : '1'})` }}
       />
     </ArrowButton>

@@ -1,6 +1,6 @@
+import { MoveIcon } from '@blueprintjs/icons';
 import { memo, useCallback, useRef, useState } from 'react';
 import { useResizeObserver } from 'react-d3-utils';
-import { LuMove } from 'react-icons/lu';
 
 import { useGlobal } from '../../context/GlobalContext.js';
 import { usePreferences } from '../../context/PreferencesContext.js';
@@ -101,7 +101,7 @@ function PeakAnnotationsSpreadMode(props: PeakAnnotationsSpreadModeProps) {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       onPointerDown: (event) => {
         event.stopPropagation();
         onPointerDown(event);

@@ -1,3 +1,13 @@
+import {
+  CommentIcon,
+  DiagramTreeIcon,
+  DownloadIcon,
+  DuplicateIcon,
+  ExportIcon,
+  HorizontalBarChartIcon,
+  LinkIcon,
+  UnlinkIcon,
+} from '@blueprintjs/icons';
 import type { Info1D, Ranges } from '@zakodium/nmr-types';
 import type { RangesViewState } from '@zakodium/nmrium-core';
 import {
@@ -6,16 +16,6 @@ import {
   SvgNmrPeaksTopLabels,
 } from 'cheminfo-font';
 import { rangesToTSV } from 'nmr-processing';
-import {
-  LuChartBar,
-  LuCopy,
-  LuDownload,
-  LuFileOutput,
-  LuLink,
-  LuMessageSquareText,
-  LuNetwork,
-  LuUnlink,
-} from 'react-icons/lu';
 
 import { useDispatch } from '../../context/DispatchContext.js';
 import { useAlert } from '../../elements/Alert.js';
@@ -49,14 +49,14 @@ const EXPORT_MENU: ExportItem[] = [
     title: 'Export',
   },
   {
-    icon: <LuCopy />,
+    icon: <DuplicateIcon />,
     text: 'Copy publication string',
     data: {
       id: 'publicationString',
     },
   },
   {
-    icon: <LuDownload />,
+    icon: <DownloadIcon />,
     text: 'Export ranges as TSV',
     data: {
       id: 'rangesToTSV',
@@ -231,7 +231,7 @@ function RangesHeader(props: RangesHeaderProps) {
       component: (
         <ToolbarPopoverItem<ExportData>
           disabled={!hasRanges}
-          icon={<LuFileOutput />}
+          icon={<ExportIcon />}
           tooltip="Export"
           options={EXPORT_MENU}
           onClick={exportHandler}
@@ -249,27 +249,27 @@ function RangesHeader(props: RangesHeaderProps) {
       ),
     },
     {
-      icon: <LuLink />,
+      icon: <LinkIcon />,
       tooltip: 'Fixed integration sum',
       onClick: changeSumConstantFlagHandler,
       active: ranges?.options?.isSumConstant,
     },
     {
       disabled: !hasRanges,
-      icon: <LuUnlink />,
+      icon: <UnlinkIcon />,
       tooltip: 'Remove all assignments',
       onClick: handleOnRemoveAssignments,
     },
     {
       disabled: !hasRanges,
-      icon: <LuNetwork />,
+      icon: <DiagramTreeIcon />,
       tooltip: `${booleanToString(!showMultiplicityTrees)} multiplicity trees in spectrum`,
       onClick: handleSetShowMultiplicityTrees,
       active: showMultiplicityTrees,
     },
     {
       disabled: !hasRanges,
-      icon: <LuChartBar />,
+      icon: <HorizontalBarChartIcon />,
       tooltip: `${booleanToString(!showJGraph)} J Graph`,
       onClick: handleShowJGraph,
       active: showJGraph,
@@ -307,14 +307,14 @@ function RangesHeader(props: RangesHeaderProps) {
     },
     {
       disabled: !hasRanges,
-      icon: <LuMessageSquareText />,
+      icon: <CommentIcon />,
       tooltip: `${booleanToString(!showAssignmentsLabels)} assignments labels`,
       onClick: handleShowAssignmentsLabel,
       active: showAssignmentsLabels,
     },
     {
       disabled: !hasRanges,
-      icon: <LuCopy />,
+      icon: <DuplicateIcon />,
       tooltip: booleanToString(!showPublicationString, {
         trueLabel: 'Display publication string',
         falseLabel: 'Hide publication string',

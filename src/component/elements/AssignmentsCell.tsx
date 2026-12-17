@@ -1,6 +1,6 @@
+import { RemoveIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { HTMLAttributes } from 'react';
-import { LuCircleMinus } from 'react-icons/lu';
 
 interface AssignmentTableCellProps {
   hideRemoveAssignmentButton?: boolean;
@@ -38,7 +38,7 @@ export function AssignmentsCell(props: AssignmentsCellProps) {
           }}
           onClick={onRemove}
         >
-          <LuCircleMinus color="red" />
+          <RemoveIcon color="red" />
         </button>
       </sup>
     </AssignmentTableCell>

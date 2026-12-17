@@ -1,3 +1,4 @@
+import { DuplicateIcon } from '@blueprintjs/icons';
 import type { Info1D, Range, Ranges } from '@zakodium/nmr-types';
 import type {
   Spectrum1D,
@@ -6,7 +7,6 @@ import type {
 import type { NmrData1D } from 'cheminfo-types';
 import { xGetFromToIndex } from 'ml-spectra-processing';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { LuCopy } from 'react-icons/lu';
 
 import { ClipboardFallbackModal } from '../../../utils/clipboard/clipboardComponents.js';
 import { useClipboard } from '../../../utils/clipboard/clipboardHooks.js';
@@ -27,7 +27,7 @@ import RangesTable from './RangesTable.js';
 const rangesContextMenuOptions: BaseContextMenuProps['options'] = [
   {
     text: 'Copy to clipboard',
-    icon: <LuCopy />,
+    icon: <DuplicateIcon />,
   },
 ];
 

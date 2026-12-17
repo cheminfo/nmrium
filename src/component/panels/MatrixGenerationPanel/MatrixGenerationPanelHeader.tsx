@@ -1,6 +1,6 @@
+import { TimelineLineChartIcon, WaterfallChartIcon } from '@blueprintjs/icons';
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrExportAsMatrix } from 'cheminfo-font';
-import { LuChartCandlestick, LuChartLine } from 'react-icons/lu';
 import { TooltipHelpContent } from 'react-science/ui';
 
 import { useChartData } from '../../context/ChartContext.js';
@@ -72,14 +72,14 @@ export function MatrixGenerationPanelHeader(
         ...getToggleVisibilityButtons(),
         {
           disabled: !signalProcessingFilterData,
-          icon: <LuChartLine />,
+          icon: <TimelineLineChartIcon />,
           tooltip: <StocsyTooltip showStocsy={showStocsy} />,
           onClick: handleToggleStocsy,
           active: showStocsy,
         },
         {
           disabled: !signalProcessingFilterData,
-          icon: <LuChartCandlestick />,
+          icon: <WaterfallChartIcon />,
           tooltip: <BoxPlotTooltip showBoxPlot={showBoxPlot} />,
           onClick: handleToggleBoxplot,
           active: showBoxPlot,

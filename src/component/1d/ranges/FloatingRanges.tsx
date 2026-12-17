@@ -1,3 +1,4 @@
+import { CogIcon, CrossIcon, LinkIcon, MoveIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Info1D, Range, Ranges, Signal1D } from '@zakodium/nmr-types';
 import type {
@@ -8,7 +9,6 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { isMultiplicityValid } from 'nmr-processing';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { LuLink, LuMove, LuSettings, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import { isSignalRange } from '../../../data/utilities/RangeUtilities.js';
@@ -260,7 +260,11 @@ function InnerSVGRangesTable(props: RangesTableProps) {
       {
         prefKey: 'showAssignment',
         accessorKey: 'nbAssignment',
-        header: <LuLink x="15px" y="8px" style={{ fontSize: 10 }} />,
+        header: (
+          <g transform="translate(15 8)">
+            <LinkIcon tagName={null} size={10} color="currentColor" />
+          </g>
+        ),
         width: 40,
       },
       {
@@ -399,14 +403,14 @@ function DraggableRanges(props: DraggablePublicationStringProps) {
 
   const actionButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       intent: 'none',
       title: 'Move ranges table',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <LuSettings />,
+      icon: <CogIcon />,
       intent: 'none',
       title: 'Table preferences',
       onClick: () => {
@@ -414,7 +418,7 @@ function DraggableRanges(props: DraggablePublicationStringProps) {
       },
     },
     {
-      icon: <LuX />,
+      icon: <CrossIcon />,
       intent: 'danger',
       title: 'Hide ranges table',
       onClick: handleRemove,

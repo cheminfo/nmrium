@@ -1,6 +1,7 @@
 //TODO resolve the eslint rules
 
 /** @jsxImportSource @emotion/react */
+import { InfoSignIcon } from '@blueprintjs/icons';
 import type { CSSObject, SerializedStyles } from '@emotion/react';
 import { css } from '@emotion/react';
 import type {
@@ -9,7 +10,6 @@ import type {
   ElementType,
   MouseEvent,
 } from 'react';
-import { LuInfo } from 'react-icons/lu';
 
 type Size = 'xSmall' | 'small' | 'medium' | 'large';
 
@@ -342,7 +342,7 @@ Button.Info = function ButtonInfo<E extends ElementType = 'button'>(
 ) {
   return (
     <Button {...props}>
-      <LuInfo />
+      <InfoSignIcon />
     </Button>
   );
 };

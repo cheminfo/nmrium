@@ -1,6 +1,6 @@
+import { EyeOpenIcon } from '@blueprintjs/icons';
 import type { Display1D, Display2D, Spectrum } from '@zakodium/nmrium-core';
 import type { CSSProperties } from 'react';
-import { LuEye } from 'react-icons/lu';
 
 const buttonStyle: CSSProperties = {
   backgroundColor: 'transparent',
@@ -74,7 +74,7 @@ function DisplayButtons1D(props: ShowHideSpectrumButtonProps) {
         onChangeVisibility(data, 'isVisible');
       }}
     >
-      <LuEye
+      <EyeOpenIcon
         style={{
           ...getStyle(display, 'isVisible'),
           fill: display.color,
@@ -106,7 +106,7 @@ function DisplayButtons2D(props: ShowHideSpectrumButtonProps) {
           onChangeVisibility(data, 'isPositiveVisible');
         }}
       >
-        <LuEye
+        <EyeOpenIcon
           style={{
             ...getStyle(display, 'isPositiveVisible'),
             fill: display.positiveColor,
@@ -124,7 +124,7 @@ function DisplayButtons2D(props: ShowHideSpectrumButtonProps) {
           onChangeVisibility(data, 'isNegativeVisible');
         }}
       >
-        <LuEye
+        <EyeOpenIcon
           style={{
             ...getStyle(display, 'isNegativeVisible'),
             fill: display.negativeColor,

@@ -1,4 +1,5 @@
-import { Button, Classes } from '@blueprintjs/core';
+import { Button } from '@blueprintjs/core';
+import { PlusIcon, TrashIcon } from '@blueprintjs/icons';
 import type { NMRPeak1D, Signal1D } from '@zakodium/nmr-types';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { xFindClosestIndex } from 'ml-spectra-processing';
@@ -6,7 +7,6 @@ import { getShiftX } from 'nmr-processing';
 import type { CSSProperties } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Toolbar } from 'react-science/ui';
 
 import { NumberInput2Controller } from '../../../../../elements/NumberInput2Controller.js';
@@ -202,7 +202,7 @@ export function SignalPeaksTable(props: SignalPeaksTableProps) {
                   intent="danger"
                   onClick={() => deleteHandler(row.index)}
                 >
-                  <LuTrash2 className={Classes.ICON} />
+                  <TrashIcon />
                 </Button>
               )}
             </div>
@@ -223,13 +223,13 @@ export function SignalPeaksTable(props: SignalPeaksTableProps) {
       <div style={{ padding: '5px 0', display: 'flex' }}>
         <Toolbar>
           <Toolbar.Item
-            icon={<LuPlus />}
+            icon={<PlusIcon />}
             tooltip="Add a new peak"
             intent="success"
             onClick={() => addHandler(signal?.peaks || [])}
           />
           <Toolbar.Item
-            icon={<LuTrash2 />}
+            icon={<TrashIcon />}
             tooltip="Delete all peaks"
             intent="danger"
             onClick={deleteAllHandler}

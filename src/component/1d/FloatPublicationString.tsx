@@ -1,9 +1,9 @@
+import { CrossIcon, EditIcon, MoveIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { BoundingBox, Spectrum, TextStyle } from '@zakodium/nmrium-core';
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import type { SVGProps } from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { LuMove, LuSquarePen, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 import { SVGStyledText } from 'react-science/ui';
 
@@ -345,14 +345,14 @@ function DraggablePublicationString(props: DraggablePublicationStringProps) {
 
   const actionButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       intent: 'none',
       title: 'Move publication string',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <LuSquarePen />,
+      icon: <EditIcon />,
       intent: 'primary',
       title: 'Configure publication string',
       onClick: () => {
@@ -360,7 +360,7 @@ function DraggablePublicationString(props: DraggablePublicationStringProps) {
       },
     },
     {
-      icon: <LuX />,
+      icon: <CrossIcon />,
       intent: 'danger',
       title: 'Hide publication string',
       onClick: handleRemove,

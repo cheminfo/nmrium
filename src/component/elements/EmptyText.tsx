@@ -1,6 +1,6 @@
+import { EyeOffIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { CSSProperties } from 'react';
-import { LuEyeOff } from 'react-icons/lu';
 
 const EmptyContainer = styled.div`
   color: #6a6a6a;
@@ -9,7 +9,7 @@ const EmptyContainer = styled.div`
   padding: 1.5rem 0;
 `;
 
-const Icon = styled(LuEyeOff)`
+const Icon = styled(EyeOffIcon)`
   font-size: 1.1rem;
   margin: 0 10px;
 `;

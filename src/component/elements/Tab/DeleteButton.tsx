@@ -1,6 +1,6 @@
+import { CrossIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { CSSProperties, MouseEvent } from 'react';
-import { LuX } from 'react-icons/lu';
 
 const BaseButton = styled.button`
   align-items: center;
@@ -46,7 +46,7 @@ function DeleteButton({
       type="button"
       onClick={onDelete}
     >
-      <LuX className="icon" />
+      <CrossIcon className="icon" />
     </BaseButton>
   );
 }

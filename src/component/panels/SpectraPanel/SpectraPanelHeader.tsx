@@ -1,5 +1,13 @@
 import type { MaybeElement } from '@blueprintjs/core';
 import type { IconName } from '@blueprintjs/icons';
+import {
+  ColorFillIcon,
+  GlobeNetworkIcon,
+  HighlightIcon,
+  InsertIcon,
+  SendToIcon,
+  TintIcon,
+} from '@blueprintjs/icons';
 import type {
   ActiveSpectrum,
   ExternalAPIKeyType,
@@ -9,14 +17,6 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrResetScale, SvgNmrSameTop } from 'cheminfo-font';
 import { memo, useCallback } from 'react';
-import {
-  LuBaseline,
-  LuPaintBucket,
-  LuPalette,
-  LuPlug,
-  LuPlugZap,
-  LuSquarePlus,
-} from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -50,7 +50,7 @@ interface ExternalApiItem {
 
 const EXTERNAL_API_DEFINITIONS: Record<ExternalAPIKeyType, ExternalApiItem> = {
   ct: {
-    icon: <LuPlug />,
+    icon: <SendToIcon />,
     disable: ({ spectra, activeTab }) => {
       return activeTab !== '1H' || !spectra || spectra.length === 0;
     },
@@ -59,7 +59,7 @@ const EXTERNAL_API_DEFINITIONS: Record<ExternalAPIKeyType, ExternalApiItem> = {
   },
 
   mixonat: {
-    icon: <LuPlug />,
+    icon: <SendToIcon />,
     disable: ({ spectra, activeTab }) => {
       return activeTab !== '13C' || !spectra || spectra.length === 0;
     },
@@ -312,7 +312,7 @@ function SpectraPanelHeaderInner({
 
   if (displayerMode === '2D' && activeSpectrum?.info.isFt) {
     leftButtons.push({
-      icon: <LuSquarePlus />,
+      icon: <InsertIcon />,
       tooltip: 'Add missing projection',
       onClick: addMissingProjectionHandler,
     });
@@ -338,17 +338,17 @@ function SpectraPanelHeaderInner({
       component: <SpectraAutomaticPickingButton />,
     },
     {
-      icon: <LuPalette />,
+      icon: <TintIcon />,
       tooltip: 'Default spectra recoloring',
       onClick: defaultReColorSpectraHandler,
     },
     {
-      icon: <LuPaintBucket />,
+      icon: <ColorFillIcon />,
       tooltip: 'Distinct spectra recoloring',
       onClick: distinctReColorSpectraHandler,
     },
     {
-      icon: <LuBaseline />,
+      icon: <HighlightIcon />,
       tooltip: `${booleanToString(!spectraLabel.visible)} spectra label`,
       active: spectraLabel.visible,
       onClick: toggleSpectraLabelHandler,
@@ -361,7 +361,7 @@ function SpectraPanelHeaderInner({
         <ToolbarPopoverItem
           options={externalApiMenuItems}
           onClick={handleServiceClick}
-          icon={<LuPlugZap />}
+          icon={<GlobeNetworkIcon />}
           id="trigger-external-service"
         />
       ),

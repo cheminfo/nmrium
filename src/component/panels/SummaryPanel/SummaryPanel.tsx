@@ -1,3 +1,4 @@
+import { LabTestIcon, SettingsIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Signal2D } from '@zakodium/nmr-types';
 import type { Spectrum1D, Spectrum2D } from '@zakodium/nmrium-core';
@@ -10,7 +11,6 @@ import type {
 } from 'nmr-processing';
 import { correlationApi } from 'nmr-processing';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { LuFlaskConical, LuSlidersHorizontal } from 'react-icons/lu';
 
 import {
   findRange,
@@ -476,12 +476,12 @@ function SummaryPanel() {
         }
         leftButtons={[
           {
-            icon: <LuFlaskConical />,
+            icon: <LabTestIcon />,
             tooltip: `Set molecular formula (${correlationsData?.options?.mf || ''})`,
             onClick: () => openDialog('molecularFormula'),
           },
           {
-            icon: <LuSlidersHorizontal />,
+            icon: <SettingsIcon />,
             tooltip: 'Set shift tolerance',
             onClick: () => openDialog('shiftToleranceModal'),
           },

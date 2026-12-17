@@ -1,8 +1,8 @@
-import { Button, Classes } from '@blueprintjs/core';
+import { Button } from '@blueprintjs/core';
+import { PlusIcon, TrashIcon } from '@blueprintjs/icons';
 import type { LegendField, PredefinedLegendField } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LuPlus, LuTrash2 } from 'react-icons/lu';
 
 import { useChartData } from '../../../context/ChartContext.js';
 import { CheckController } from '../../../elements/CheckController.js';
@@ -111,7 +111,7 @@ function LegendsPreferences() {
                 variant="outlined"
                 onClick={() => addHandler(row.index + 1)}
               >
-                <LuPlus className={Classes.ICON} />
+                <PlusIcon />
               </Button>
               <Button
                 size="small"
@@ -120,7 +120,7 @@ function LegendsPreferences() {
                 onClick={() => deleteHandler(row.index)}
                 disabled={'name' in record}
               >
-                <LuTrash2 className={Classes.ICON} />
+                <TrashIcon />
               </Button>
             </div>
           );

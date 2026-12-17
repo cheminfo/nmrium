@@ -1,5 +1,5 @@
+import { InfoSignIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
-import { LuInfo } from 'react-icons/lu';
 import { Toolbar, useOnOff } from 'react-science/ui';
 
 import { StandardDialog } from '../elements/StandardDialog.tsx';
@@ -43,7 +43,7 @@ export default function AboutPredictionModal() {
   return (
     <>
       <Toolbar.Item
-        icon={<LuInfo />}
+        icon={<InfoSignIcon />}
         onClick={openDialog}
         tooltip="About prediction"
       />

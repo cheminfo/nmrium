@@ -1,3 +1,16 @@
+import type { SVGIconProps } from '@blueprintjs/icons';
+import {
+  CutIcon,
+  ExportIcon,
+  GridViewIcon,
+  ImportIcon,
+  LinkIcon,
+  SelectionBoxAddIcon,
+  SwapHorizontalIcon,
+  TextHighlightIcon,
+  ZoomInIcon,
+  ZoomToFitIcon,
+} from '@blueprintjs/icons';
 import type { Info1D, Info2D } from '@zakodium/nmr-types';
 import type { NMRiumToolbarPreferences } from '@zakodium/nmrium-core';
 import {
@@ -18,18 +31,7 @@ import {
 } from 'cheminfo-font';
 import { Filters1D, Filters2D } from 'nmr-processing';
 import type { ComponentType } from 'react';
-import {
-  LuArrowLeftRight,
-  LuExpand,
-  LuFileInput,
-  LuFileOutput,
-  LuGrid2X2,
-  LuLink,
-  LuPictureInPicture2,
-  LuSlice,
-  LuTextCursor,
-  LuZoomIn,
-} from 'react-icons/lu';
+import { createElement } from 'react';
 
 import type { DisplayerMode } from '../reducer/Reducer.js';
 
@@ -44,12 +46,25 @@ interface DynamicIcon {
   icon?: never;
   getIcon: (ctx: IconDataContext) => ToolIconComponent;
 }
-export interface IconOptions {
+interface IconOptions {
   fontSize?: number;
-  strokeWidth?: number;
 }
 
 export type ToolIconComponent = ComponentType<IconOptions>;
+
+/**
+ * Tool icons are sized with `fontSize` (cheminfo-font icons are 1em SVGs).
+ * Blueprint icons need an explicit `size` instead.
+ */
+function blueprintToolIcon(
+  icon: ComponentType<SVGIconProps>,
+): ToolIconComponent {
+  function BlueprintToolIcon({ fontSize }: IconOptions) {
+    return createElement(icon, { size: fontSize });
+  }
+  BlueprintToolIcon.displayName = `BlueprintToolIcon(${icon.displayName ?? 'Icon'})`;
+  return BlueprintToolIcon;
+}
 
 export interface IconDataContext {
   verticalAlign?: 'bottom' | 'center' | 'stack';
@@ -98,7 +113,7 @@ export const options: RecordOptions = {
   zoom: {
     id: 'zoom',
     label: 'Zoom in / out',
-    icon: LuZoomIn,
+    icon: blueprintToolIcon(ZoomInIcon),
     hasOptionPanel: false,
     isFilter: false,
     isToggle: true,
@@ -136,7 +151,7 @@ export const options: RecordOptions = {
   inset: {
     id: 'inset',
     label: 'Inset Tool',
-    icon: LuPictureInPicture2,
+    icon: blueprintToolIcon(SelectionBoxAddIcon),
     hasOptionPanel: false,
     isFilter: false,
     mode: '1D',
@@ -150,7 +165,7 @@ export const options: RecordOptions = {
   zonePicking: {
     id: 'zonePicking',
     label: 'Zone tool',
-    icon: LuGrid2X2,
+    icon: blueprintToolIcon(GridViewIcon),
     hasOptionPanel: true,
     isFilter: false,
     mode: '2D',
@@ -164,7 +179,7 @@ export const options: RecordOptions = {
   signalLinking: {
     id: 'signalLinking',
     label: 'Link signals',
-    icon: LuLink,
+    icon: blueprintToolIcon(LinkIcon),
     hasOptionPanel: false,
     isFilter: false,
     mode: '2D',
@@ -178,7 +193,7 @@ export const options: RecordOptions = {
   slicing: {
     id: 'slicing',
     label: 'Slicing tool',
-    icon: LuSlice,
+    icon: blueprintToolIcon(CutIcon),
     hasOptionPanel: false,
     isFilter: false,
     mode: '2D',
@@ -360,12 +375,12 @@ export const options: RecordOptions = {
       },
     ],
     isToggle: true,
-    icon: LuTextCursor,
+    icon: blueprintToolIcon(TextHighlightIcon),
   },
   exportAs: {
     id: 'exportAs',
     label: 'Export as',
-    icon: LuFileOutput,
+    icon: blueprintToolIcon(ExportIcon),
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -439,7 +454,7 @@ export const options: RecordOptions = {
   import: {
     id: 'import',
     label: 'Import',
-    icon: LuFileInput,
+    icon: blueprintToolIcon(ImportIcon),
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -489,7 +504,7 @@ export const options: RecordOptions = {
   zoomOut: {
     id: 'zoomOut',
     label: 'Zoom out',
-    icon: LuExpand,
+    icon: blueprintToolIcon(ZoomToFitIcon),
     hasOptionPanel: false,
     isFilter: false,
     isToggle: false,
@@ -537,7 +552,7 @@ export const options: RecordOptions = {
   alignTwoDimensionsSpectra: {
     id: 'alignTwoDimensionsSpectra',
     label: 'Align Two Dimensions Spectra',
-    icon: LuArrowLeftRight,
+    icon: blueprintToolIcon(SwapHorizontalIcon),
     hasOptionPanel: false,
     isFilter: false,
     mode: '2D',

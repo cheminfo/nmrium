@@ -1,11 +1,11 @@
-import type { ChangeEvent } from 'react';
 import {
-  LuHexagon,
-  LuNetwork,
-  LuSearch,
-  LuTextCursor,
-  LuTrash2,
-} from 'react-icons/lu';
+  DiagramTreeIcon,
+  HexagonIcon,
+  SearchIcon,
+  TextHighlightIcon,
+  TrashIcon,
+} from '@blueprintjs/icons';
+import type { ChangeEvent } from 'react';
 import type { ToolbarItemProps } from 'react-science/ui';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
@@ -109,7 +109,7 @@ export function DatabaseSearchOptions(props: DatabaseSearchOptionsProps) {
           <Toolbar>
             <Toolbar.Item
               tooltip={`${showSimilarityTree ? 'Hide' : 'Show'} similarity tree`}
-              icon={<LuNetwork />}
+              icon={<DiagramTreeIcon />}
               active={showSimilarityTree}
               onClick={handleShowSimilarityTree}
             />
@@ -151,7 +151,7 @@ export function DatabaseSearchOptions(props: DatabaseSearchOptionsProps) {
         <Toolbar>
           <Toolbar.Item
             tooltip="Filter by select ranges"
-            icon={<LuTextCursor />}
+            icon={<TextHighlightIcon />}
             active={selectedTool === options.databaseRangesSelection.id}
             onClick={() => enableFilterHandler()}
           />
@@ -159,7 +159,7 @@ export function DatabaseSearchOptions(props: DatabaseSearchOptionsProps) {
 
         <Input
           value={keywords.searchKeywords}
-          renderIcon={() => <LuSearch />}
+          renderIcon={() => <SearchIcon />}
           style={{ inputWrapper: { flex: 3, margin: '0 5px' } }}
           className="search-input"
           type="text"
@@ -173,14 +173,14 @@ export function DatabaseSearchOptions(props: DatabaseSearchOptionsProps) {
         <Toolbar>
           <Toolbar.Item
             tooltip="Search by substructure"
-            icon={!idCode ? <LuHexagon /> : <LuHexagon fill="currentColor" />}
+            icon={<HexagonIcon />}
             intent="success"
             active={!!idCode}
             onClick={onStructureClick}
           />
           <Toolbar.Item
             tooltip="Remove all added spectra"
-            icon={<LuTrash2 />}
+            icon={<TrashIcon />}
             intent="danger"
             onClick={onRemoveAll}
           />

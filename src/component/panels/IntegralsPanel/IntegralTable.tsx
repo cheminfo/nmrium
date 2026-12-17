@@ -1,8 +1,8 @@
+import { TrashIcon } from '@blueprintjs/icons';
 import type { Info1D, Integral, SignalKind } from '@zakodium/nmr-types';
 import dlv from 'dlv';
 import { isIntegralSignalKind } from 'nmr-processing';
 import { memo, useCallback, useMemo } from 'react';
-import { LuTrash2 } from 'react-icons/lu';
 
 import { SIGNAL_KINDS } from '../../../data/constants/signalsKinds.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -155,7 +155,7 @@ function IntegralTable(props: IntegralTableProps) {
       columns.push(
         createActionColumn<Integral>({
           id: 'delete-action',
-          icon: <LuTrash2 />,
+          icon: <TrashIcon />,
           onClick: deleteIntegralHandler,
         }),
       );

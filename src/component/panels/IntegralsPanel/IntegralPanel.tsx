@@ -1,8 +1,8 @@
+import { LinkIcon } from '@blueprintjs/icons';
 import type { Info1D, Integrals } from '@zakodium/nmr-types';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrIntegrate } from 'cheminfo-font';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { LuLink } from 'react-icons/lu';
 
 import { useChartData } from '../../context/ChartContext.js';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -141,7 +141,7 @@ function IntegralPanelInner(props: IntegralPanelInnerProps) {
               ),
             },
             {
-              icon: <LuLink />,
+              icon: <LinkIcon />,
               tooltip: 'Fixed integration values',
               onClick: toggleConstantSumHandler,
               active: integrals?.options?.isSumConstant,

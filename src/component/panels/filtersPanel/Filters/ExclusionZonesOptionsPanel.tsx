@@ -1,9 +1,8 @@
-import { Classes } from '@blueprintjs/core';
+import { TrashIcon } from '@blueprintjs/icons';
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { MouseEvent } from 'react';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { LuTrash2 } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 import * as Yup from 'yup';
 
@@ -126,7 +125,7 @@ export default function ExclusionZonesOptionsPanel(
               intent="danger"
               onClick={() => handleDelete(row.index)}
             >
-              <LuTrash2 className={Classes.ICON} />
+              <TrashIcon />
             </Button>
           );
         },

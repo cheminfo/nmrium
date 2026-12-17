@@ -1,4 +1,10 @@
 import { Tooltip } from '@blueprintjs/core';
+import {
+  DuplicateIcon,
+  ExportIcon,
+  TintIcon,
+  TrashIcon,
+} from '@blueprintjs/icons';
 import type {
   ActiveSpectrum,
   JpathTableColumn,
@@ -11,7 +17,6 @@ import type {
 import { isSpectrum1D } from '@zakodium/nmrium-core';
 import type { CSSProperties, MouseEvent } from 'react';
 import { useCallback, useMemo, useState } from 'react';
-import { LuCopy, LuFileOutput, LuPalette, LuTrash2 } from 'react-icons/lu';
 
 import { exportForCT } from '../../../data/SpectraManager.js';
 import { ClipboardFallbackModal } from '../../../utils/clipboard/clipboardComponents.js';
@@ -70,7 +75,7 @@ interface SpectraTableProps extends OnChangeVisibilityEvent {
 const options: ContextMenuItem[] = [
   {
     text: 'Recolor based on distinct value',
-    icon: <LuPalette />,
+    icon: <TintIcon />,
   },
 ];
 
@@ -86,12 +91,12 @@ const SpectraContextMenuOptionsKeys = {
 const Spectra2DContextMenuOptions: ContextMenuItem[] = [
   {
     text: 'Copy to clipboard',
-    icon: <LuCopy />,
+    icon: <DuplicateIcon />,
     data: { id: SpectraContextMenuOptionsKeys.CopyToClipboard },
   },
   {
     text: 'Delete',
-    icon: <LuTrash2 />,
+    icon: <TrashIcon />,
     data: { id: SpectraContextMenuOptionsKeys.Delete },
   },
 ];
@@ -109,22 +114,22 @@ function getSpectra1DContextMenuOptions(
     ...Spectra2DContextMenuOptions,
     {
       text: 'Export as JCAMP-DX',
-      icon: <LuFileOutput />,
+      icon: <ExportIcon />,
       data: { id: SpectraContextMenuOptionsKeys.ExportAsJcamp },
     },
     {
       text: 'Export as text',
-      icon: <LuFileOutput />,
+      icon: <ExportIcon />,
       data: { id: SpectraContextMenuOptionsKeys.ExportAsText },
     },
     {
       text: 'Copy as text',
-      icon: <LuCopy />,
+      icon: <DuplicateIcon />,
       data: { id: SpectraContextMenuOptionsKeys.CopyAsText },
     },
     {
       text: 'Export for CT',
-      icon: <LuFileOutput />,
+      icon: <ExportIcon />,
       data: { id: SpectraContextMenuOptionsKeys.ExportForCT },
       tooltip: {
         content:

@@ -1,6 +1,6 @@
+import { LinkIcon, NewTextBoxIcon } from '@blueprintjs/icons';
 import type { Zone as ZoneType } from '@zakodium/nmr-types';
 import { useEffect, useState } from 'react';
-import { LuLink, LuType } from 'react-icons/lu';
 
 import { checkZoneKind } from '../../../data/utilities/ZoneUtilities.js';
 import { useAssignment } from '../../assignment/AssignmentsContext.js';
@@ -91,7 +91,7 @@ function Zone(props: ZoneProps) {
 
   const actionButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuLink />,
+      icon: <LinkIcon />,
       onClick: () =>
         dispatch({
           type: 'AUTO_LINK_2D_SIGNALS',
@@ -102,7 +102,7 @@ function Zone(props: ZoneProps) {
       disabled: assignments.length === 0,
     },
     {
-      icon: <LuType />,
+      icon: <NewTextBoxIcon />,
       onClick: () => setData({ id: signals[0]?.id }),
       intent: 'success',
       title: 'Add assignment label',

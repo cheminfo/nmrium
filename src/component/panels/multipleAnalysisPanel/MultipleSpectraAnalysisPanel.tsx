@@ -1,7 +1,11 @@
+import {
+  ExportIcon,
+  HorizontalBarChartIcon,
+  PulseIcon,
+} from '@blueprintjs/icons';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { SvgNmrOverlay } from 'cheminfo-font';
 import { memo, useCallback, useRef, useState } from 'react';
-import { LuActivity, LuChartBar, LuFileOutput } from 'react-icons/lu';
 import { useToggle } from 'react-science/ui';
 
 import {
@@ -103,7 +107,7 @@ function MultipleSpectraAnalysisPanelInner({
 
   let lefButtons: ToolbarItemProps[] = [
     {
-      icon: <LuFileOutput />,
+      icon: <ExportIcon />,
       tooltip: 'Copy to clipboard',
       onClick: copyToClipboardHandler,
     },
@@ -118,13 +122,13 @@ function MultipleSpectraAnalysisPanelInner({
         active: calibration,
       },
       {
-        icon: <LuActivity />,
+        icon: <PulseIcon />,
         tooltip: 'Y spectra tracker',
         onClick: showTrackerHandler,
         active: showLegend,
       },
       {
-        icon: <LuChartBar />,
+        icon: <HorizontalBarChartIcon />,
         tooltip: `${booleanToString(!showAnalysisChart)} analysis chart`,
         onClick: toggleAnalysisChart,
         active: showAnalysisChart,

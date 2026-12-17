@@ -1,8 +1,8 @@
+import { UploadIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { ReactNode } from 'react';
 import { useCallback, useState } from 'react';
 import * as dropzone from 'react-dropzone';
-import { LuUpload } from 'react-icons/lu';
 
 import { useChartData } from '../context/ChartContext.js';
 import { LoaderContext } from '../context/LoaderContext.js';
@@ -20,11 +20,6 @@ const DropContainer = styled.div`
   height: 100%;
   justify-content: center;
   z-index: 8;
-
-  svg {
-    color: white;
-    font-size: 3rem !important;
-  }
 `;
 
 const DropText = styled.p`
@@ -92,7 +87,7 @@ export default function DropZone(props: DropZoneProps) {
               marginLeft: '30px',
             }}
           >
-            <LuUpload />
+            <UploadIcon size={48} color="white" />
             <DropText>Drop your files here</DropText>
           </DropContainer>
         )}

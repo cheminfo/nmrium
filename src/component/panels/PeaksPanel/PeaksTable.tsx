@@ -1,8 +1,8 @@
+import { EditIcon, TrashIcon } from '@blueprintjs/icons';
 import type { Info1D, Peak1D } from '@zakodium/nmr-types';
 import dlv from 'dlv';
 import type { Dispatch, SetStateAction } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { LuSquarePen, LuTrash2 } from 'react-icons/lu';
 
 import { getPeakAbsoluteArea } from '../../../data/utilities/getPeakAbsoluteArea.ts';
 import { useDispatch } from '../../context/DispatchContext.js';
@@ -231,7 +231,7 @@ export function usePeaksTableColumns(
       columns.push(
         createActionColumn<PeakRecord>({
           id: 'edit-peak',
-          icon: <LuSquarePen />,
+          icon: <EditIcon />,
           onClick: editPeakHandler,
           style: {
             borderRight: '0px',
@@ -243,7 +243,7 @@ export function usePeaksTableColumns(
       columns.push(
         createActionColumn<PeakRecord>({
           id: 'delete-peak',
-          icon: <LuTrash2 />,
+          icon: <TrashIcon />,
           onClick: deletePeakHandler,
         }),
       );

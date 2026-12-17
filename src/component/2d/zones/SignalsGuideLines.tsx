@@ -1,8 +1,13 @@
+import {
+  EraserIcon,
+  LinkIcon,
+  NewTextBoxIcon,
+  UnlinkIcon,
+} from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Range, Signal1D } from '@zakodium/nmr-types';
 import type { Spectrum1D } from '@zakodium/nmrium-core';
 import { useRef } from 'react';
-import { LuLink, LuRemoveFormatting, LuType, LuUnlink } from 'react-icons/lu';
 
 import { isAssigned } from '../../../data/data1d/Spectrum1D/isRangeAssigned.js';
 import { FieldEdition } from '../../1d-2d/FieldEdition.js';
@@ -272,27 +277,27 @@ function IndicationLine(props: IndicationLineProps) {
 
   const actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuLink />,
+      icon: <LinkIcon />,
       onClick: assignHandler,
       intent: 'success',
       title: 'Assign signal',
     },
     {
-      icon: <LuUnlink />,
+      icon: <UnlinkIcon />,
       onClick: () => unAssignHandler(),
       intent: 'danger',
       title: 'Unassign signal',
       visible: isAssignmentActive || hasDiaIDs,
     },
     {
-      icon: <LuType />,
+      icon: <NewTextBoxIcon />,
       onClick: () => addNewAssignmentLabel(getAxisRangeId({ axis, rangeId })),
       intent: 'success',
       title: 'Add assignment label',
       visible: !assignment,
     },
     {
-      icon: <LuRemoveFormatting />,
+      icon: <EraserIcon />,
       onClick: removeAssignmentLabel,
       intent: 'danger',
       title: 'Remove assignment label',

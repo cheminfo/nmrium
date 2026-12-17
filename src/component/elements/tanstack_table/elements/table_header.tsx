@@ -1,5 +1,5 @@
+import { SortAscIcon, SortDescIcon } from '@blueprintjs/icons';
 import type { CSSProperties, MouseEvent } from 'react';
-import { LuArrowDownWideNarrow, LuArrowUpNarrowWide } from 'react-icons/lu';
 
 import type {
   TanStackReactTable,
@@ -101,9 +101,9 @@ function HeaderCell<TData extends TanStackRowData>(
       <span style={sortIconStyle}>
         {isSorted ? (
           isSorted === 'desc' ? (
-            <LuArrowDownWideNarrow />
+            <SortDescIcon />
           ) : (
-            <LuArrowUpNarrowWide />
+            <SortAscIcon />
           )
         ) : null}
       </span>

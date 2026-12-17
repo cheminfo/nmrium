@@ -1,3 +1,4 @@
+import { LinkIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type { Info2D, Zone } from '@zakodium/nmr-types';
 import type {
@@ -5,7 +6,6 @@ import type {
   Zones2DNucleusPreferences,
 } from '@zakodium/nmrium-core';
 import type { ReactNode } from 'react';
-import { LuLink } from 'react-icons/lu';
 
 import { withDialog } from '../../elements/DialogManager.js';
 import { EmptyText } from '../../elements/EmptyText.js';
@@ -128,7 +128,7 @@ function ZonesTable(props: ZonesTableProps) {
             {(deltaX.show || deltaY.show) && <th colSpan={2}>δ (ppm)</th>}
             {showAssignment && (
               <th colSpan={2}>
-                <LuLink />
+                <LinkIcon />
               </th>
             )}
             {showKind && <th rowSpan={2}>Kind</th>}

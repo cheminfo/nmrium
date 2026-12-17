@@ -1,3 +1,9 @@
+import {
+  CommentIcon,
+  CrossIcon,
+  DiagramTreeIcon,
+  MoveIcon,
+} from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import type {
   Inset,
@@ -13,7 +19,6 @@ import {
   SvgNmrPeaksTopLabels,
 } from 'cheminfo-font';
 import { useEffect, useState } from 'react';
-import { LuMessageSquareText, LuMove, LuNetwork, LuX } from 'react-icons/lu';
 import { Rnd } from 'react-rnd';
 
 import { SVGRootContainer } from '../../1d-2d/components/SVGRootContainer.js';
@@ -286,7 +291,7 @@ function createRangesActionsButtons(
 ) {
   return [
     {
-      icon: <LuNetwork />,
+      icon: <DiagramTreeIcon />,
       title: `${booleanToString(!view.ranges.showMultiplicityTrees)} multiplicity trees in spectrum`,
       onClick: () => onClick('ranges/showMultiplicityTrees'),
       active: view.ranges.showMultiplicityTrees,
@@ -321,7 +326,7 @@ function createRangesActionsButtons(
       active: view.ranges.displayingMode === 'spread',
     },
     {
-      icon: <LuMessageSquareText />,
+      icon: <CommentIcon />,
       title: `${booleanToString(!view.ranges.showAssignmentsLabels)} assignments labels`,
       onClick: () => onClick('ranges/showAssignmentsLabels'),
       active: view.ranges.showAssignmentsLabels,
@@ -374,14 +379,14 @@ function useActionButtons(insetKey: string, view: InsetView) {
 
   let actionsButtons: ActionsButtonsPopoverProps['buttons'] = [
     {
-      icon: <LuMove />,
+      icon: <MoveIcon />,
       intent: 'none',
       title: 'Move inset',
       style: { cursor: 'move' },
       className: 'handle',
     },
     {
-      icon: <LuX />,
+      icon: <CrossIcon />,
       intent: 'danger',
       title: 'Remove inset',
       onClick: handleRemove,

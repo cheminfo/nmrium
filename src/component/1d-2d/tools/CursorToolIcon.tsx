@@ -1,6 +1,6 @@
+import { HorizontalInbetweenIcon } from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { createElement } from 'react';
-import { LuRuler } from 'react-icons/lu';
 import { match } from 'ts-pattern';
 
 import { useMouseTracker } from '../../EventsTrackers/MouseTracker.js';
@@ -118,7 +118,9 @@ export function CursorToolIcon({
             />
           ),
         )
-        .with({ showRulerIcon: true }, () => <LuRuler size={size} />)
+        .with({ showRulerIcon: true }, () => (
+          <HorizontalInbetweenIcon size={size} />
+        ))
         .otherwise(() => (
           <ToolIconRenderer
             toolId={isPrimary ? selectedTool : 'zoom'}

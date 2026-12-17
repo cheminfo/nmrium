@@ -1,8 +1,7 @@
-import { Classes } from '@blueprintjs/core';
+import { PlusIcon, TrashIcon } from '@blueprintjs/icons';
 import { ANALYSIS_COLUMN_TYPES } from '@zakodium/nmrium-core';
 import { useCallback, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button } from 'react-science/ui';
 
 import { Input2Controller } from '../../../elements/Input2Controller.js';
@@ -95,7 +94,7 @@ export function AnalysisTablePreferences() {
                 variant="outlined"
                 onClick={() => addNewColumn(row.index + 1)}
               >
-                <LuPlus className={Classes.ICON} />
+                <PlusIcon />
               </Button>
               <Button
                 size="small"
@@ -103,7 +102,7 @@ export function AnalysisTablePreferences() {
                 intent="danger"
                 onClick={() => handleDelete(row.index)}
               >
-                <LuTrash2 className={Classes.ICON} />
+                <TrashIcon />
               </Button>
             </div>
           );

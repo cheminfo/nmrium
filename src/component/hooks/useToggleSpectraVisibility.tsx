@@ -1,4 +1,10 @@
-import { LuCircleDot, LuEye, LuEyeOff, LuMinus, LuPlus } from 'react-icons/lu';
+import {
+  EyeOffIcon,
+  EyeOpenIcon,
+  LocateIcon,
+  MinusIcon,
+  PlusIcon,
+} from '@blueprintjs/icons';
 import { TooltipHelpContent } from 'react-science/ui';
 
 import { useDispatch } from '../context/DispatchContext.js';
@@ -45,7 +51,7 @@ export function useToggleSpectraVisibility(
     const output: ToolbarItemProps[] = [];
     if (enableShowAll) {
       output.push({
-        icon: <LuEye />,
+        icon: <EyeOpenIcon />,
         tooltip: <TooltipHelpContent title="Show all spectra" />,
         onClick: () => showSpectraHandler('all'),
       });
@@ -53,7 +59,7 @@ export function useToggleSpectraVisibility(
     if (enableShowSelected) {
       output.push({
         disabled,
-        icon: <LuPlus />,
+        icon: <PlusIcon />,
         tooltip: <TooltipHelpContent title="Show selected spectra" />,
         onClick: () => showSpectraHandler('selected'),
       });
@@ -62,7 +68,7 @@ export function useToggleSpectraVisibility(
     if (enableShowSelectedOnly) {
       output.push({
         disabled,
-        icon: <LuCircleDot />,
+        icon: <LocateIcon />,
         tooltip: <TooltipHelpContent title="Focus on selected spectra" />,
         onClick: () => showSpectraHandler('selectedOnly'),
       });
@@ -71,14 +77,14 @@ export function useToggleSpectraVisibility(
     if (enableHideSelected) {
       output.push({
         disabled,
-        icon: <LuMinus />,
+        icon: <MinusIcon />,
         tooltip: <TooltipHelpContent title="Hide selected spectra" />,
         onClick: () => hideSpectraHandler('selected'),
       });
     }
     if (enableHideAll) {
       output.push({
-        icon: <LuEyeOff />,
+        icon: <EyeOffIcon />,
         tooltip: <TooltipHelpContent title="Hide all spectra" />,
         onClick: () => hideSpectraHandler('all'),
       });

@@ -1,4 +1,4 @@
-import { LuEyeOff } from 'react-icons/lu';
+import { EyeOffIcon } from '@blueprintjs/icons';
 
 interface EmptyDataRowProps {
   numColumns: number;
@@ -13,7 +13,7 @@ export function EmptyDataRow(props: EmptyDataRowProps) {
         colSpan={numColumns}
         style={{ textAlign: 'center', padding: '0.5em' }}
       >
-        <LuEyeOff
+        <EyeOffIcon
           style={{
             display: 'inline-block',
             margin: '0px 10px',

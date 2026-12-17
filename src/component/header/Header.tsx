@@ -1,7 +1,12 @@
+import {
+  FilmIcon,
+  FloppyDiskIcon,
+  FullscreenIcon,
+  HelpIcon,
+} from '@blueprintjs/icons';
 import styled from '@emotion/styled';
 import { assertDefined } from '@zakodium/utils';
 import { memo, useMemo } from 'react';
-import { LuCircleHelp, LuFilm, LuMaximize, LuSave } from 'react-icons/lu';
 import { Button as RSButton, Toolbar, useFullscreen } from 'react-science/ui';
 
 import { docsBaseUrl } from '../../constants.js';
@@ -181,7 +186,7 @@ function HeaderInner(props: HeaderInnerProps) {
                   id="user-manual"
                   tooltip="User manual"
                   onClick={() => window.open(docsBaseUrl, '_blank')}
-                  icon={<LuCircleHelp />}
+                  icon={<HelpIcon />}
                 />
               )}
               <Toolbar.Item
@@ -190,7 +195,7 @@ function HeaderInner(props: HeaderInnerProps) {
                 onClick={() =>
                   window.open('https://www.nmrium.org/tutorials', '_blank')
                 }
-                icon={<LuFilm />}
+                icon={<FilmIcon />}
               />
 
               {!hideGeneralSettings && (
@@ -202,7 +207,7 @@ function HeaderInner(props: HeaderInnerProps) {
                   id="full-screen"
                   onClick={fullscreen.toggle}
                   tooltip="Full screen"
-                  icon={<LuMaximize />}
+                  icon={<FullscreenIcon />}
                 />
               )}
             </Toolbar>
@@ -238,7 +243,7 @@ function SaveButton() {
         })}
         toolTip="Save workspace locally in the browser"
       >
-        <LuSave />
+        <FloppyDiskIcon />
       </Button.Done>
       <SaveSettingsModal />
     </>

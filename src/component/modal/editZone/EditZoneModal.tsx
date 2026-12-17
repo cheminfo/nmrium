@@ -1,9 +1,9 @@
 import { Button, DialogFooter } from '@blueprintjs/core';
+import { ZoomInIcon } from '@blueprintjs/icons';
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { Signal2D } from '@zakodium/nmr-types';
 import type { FromTo } from 'cheminfo-types';
 import { FormProvider, useForm } from 'react-hook-form';
-import { LuZoomIn } from 'react-icons/lu';
 import * as Yup from 'yup';
 
 import DefaultPathLengths from '../../../data/constants/DefaultPathLengths.js';
@@ -75,7 +75,7 @@ export function EditZoneModal(props: DialogProps<ZoneData>) {
         <Button
           intent="success"
           style={{ marginRight: '5px', borderRadius: '5px' }}
-          icon={<LuZoomIn title="Set to default view on range in spectrum" />}
+          icon={<ZoomInIcon title="Set to default view on range in spectrum" />}
           variant="minimal"
           onClick={() => zoomToZone(zone)}
         />

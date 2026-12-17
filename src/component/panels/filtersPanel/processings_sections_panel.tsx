@@ -1,10 +1,10 @@
+import { TrashIcon } from '@blueprintjs/icons';
 import type {
   ProcessingOperatorId,
   SpectrumProcessingOperation,
 } from '@zakodium/nmr-types';
 import type { ProcessingOperatorUI } from '@zakodium/nmrium-core';
 import { useMemo } from 'react';
-import { LuTrash2 } from 'react-icons/lu';
 import { PanelHeader, Toolbar } from 'react-science/ui';
 
 import { useChartData } from '../../context/ChartContext.tsx';
@@ -96,7 +96,7 @@ export function ProcessingsSectionsPanel() {
             id="delete-button"
             onClick={handleDeleteFilter}
             tooltip="Delete all filters"
-            icon={<LuTrash2 />}
+            icon={<TrashIcon />}
             intent="danger"
             disabled={!processings?.length}
           />

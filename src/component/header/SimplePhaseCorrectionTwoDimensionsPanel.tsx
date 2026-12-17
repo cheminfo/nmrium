@@ -1,5 +1,9 @@
+import {
+  ArrowsHorizontalIcon,
+  ArrowsVerticalIcon,
+  MoveIcon,
+} from '@blueprintjs/icons';
 import { Select } from '@blueprintjs/select';
-import { LuMove, LuMoveHorizontal, LuMoveVertical } from 'react-icons/lu';
 import { Button, Toolbar } from 'react-science/ui';
 
 import ActionButtons from '../elements/ActionButtons.js';
@@ -52,13 +56,13 @@ export function SimplePhaseCorrectionTwoDimensionsPanel() {
             <Toolbar>
               <Toolbar.Item
                 tooltip="Horizontal"
-                icon={<LuMoveHorizontal />}
+                icon={<ArrowsHorizontalIcon />}
                 active={activeTraceDirection === 'horizontal'}
                 onClick={() => onChangeHandler('horizontal')}
               />
               <Toolbar.Item
                 tooltip="Vertical"
-                icon={<LuMoveVertical />}
+                icon={<ArrowsVerticalIcon />}
                 active={activeTraceDirection === 'vertical'}
                 onClick={() => onChangeHandler('vertical')}
               />
@@ -68,7 +72,7 @@ export function SimplePhaseCorrectionTwoDimensionsPanel() {
             <Toolbar>
               <Toolbar.Item
                 tooltip="Add the trace in both directions"
-                icon={<LuMove />}
+                icon={<MoveIcon />}
                 active={addTracesToBothDirections}
                 onClick={handleToggleAddTraceToBothDirections}
               />
