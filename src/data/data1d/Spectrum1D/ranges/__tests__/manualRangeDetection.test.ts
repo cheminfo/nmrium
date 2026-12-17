@@ -15,8 +15,7 @@ const frequency = 400;
 const addedWithoutSignals =
   'No signal could be detected above the manual noise cutoff. The range was added without signals.';
 const resizedWithoutSignals =
-  'No signal could be detected above the manual noise cutoff. The range was resized without signals.';
-const removedAssignments = `${resizedWithoutSignals} Existing signal assignments were removed.`;
+  'No signal could be detected above the manual noise cutoff. Existing signals and assignments within the resized range were preserved.';
 const fallbackWarning =
   'No signal could be detected inside the range: it may be too narrow or its signals too weak for the multiplet analysis. The point of maximum intensity is used as signal.';
 
@@ -269,16 +268,16 @@ test('creates an empty below-cutoff range with a warning and the raw integral', 
   expect(spectrum).toStrictEqual(before);
 });
 
-test.each<{ assignment: Partial<Signal1D>; warning: string }>([
-  { assignment: {}, warning: resizedWithoutSignals },
-  { assignment: { diaIDs: [], nbAtoms: 0 }, warning: resizedWithoutSignals },
-  { assignment: { nbAtoms: -1 }, warning: resizedWithoutSignals },
-  { assignment: { assignment: 'H1' }, warning: removedAssignments },
-  { assignment: { diaIDs: ['atom-1'] }, warning: removedAssignments },
-  { assignment: { nbAtoms: 2 }, warning: removedAssignments },
+test.each<{ assignment: Partial<Signal1D> }>([
+  { assignment: {} },
+  { assignment: { diaIDs: [], nbAtoms: 0 } },
+  { assignment: { nbAtoms: -1 } },
+  { assignment: { assignment: 'H1' } },
+  { assignment: { diaIDs: ['atom-1'] } },
+  { assignment: { nbAtoms: 2 } },
 ])(
-  'resizes an empty below-cutoff range with the appropriate warning ($assignment)',
-  ({ assignment, warning }) => {
+  'preserves existing signals when a resize falls below cutoff ($assignment)',
+  ({ assignment }) => {
     const { spectrum, options, data } = makeSpectrum(assignment);
     const { logger, warnings } = makeLogger();
     const { from, to } = options;
@@ -292,9 +291,9 @@ test.each<{ assignment: Partial<Signal1D>; warning: string }>([
       originalFrom: from,
       originalTo: to,
       absolute: xyIntegration(data, { from, to }),
-      signals: [],
+      signals: range.signals,
     });
-    expect(warnings.mock.calls).toStrictEqual([[warning]]);
+    expect(warnings.mock.calls).toStrictEqual([[resizedWithoutSignals]]);
     expect(spectrum).toStrictEqual(before);
   },
 );
