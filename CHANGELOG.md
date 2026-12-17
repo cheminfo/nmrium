@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.2.1](https://github.com/cheminfo/nmrium/compare/v3.2.0...v3.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* avoid Blueprint warning on Popover interaction ([#4464](https://github.com/cheminfo/nmrium/issues/4464)) ([7f32ae2](https://github.com/cheminfo/nmrium/commit/7f32ae2703525f5b4b03d6d6eeab9c2b6ee26ff4))
+* improve accessibility and update Playwright ([#4453](https://github.com/cheminfo/nmrium/issues/4453)) ([1dab10a](https://github.com/cheminfo/nmrium/commit/1dab10a6bd93c3daf006db456a3ec074a9e1d32e))
+* only use minimal core by default ([#4463](https://github.com/cheminfo/nmrium/issues/4463)) ([a363b34](https://github.com/cheminfo/nmrium/commit/a363b343af23e45d640cc13d321d16abbf0ab4d1))
+
 ## [3.2.0](https://github.com/cheminfo/nmrium/compare/v3.1.0...v3.2.0) (2026-12-03)
 
 
