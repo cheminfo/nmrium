@@ -57,8 +57,10 @@ export default function detectSignals(
 
   if (signals.length > 0) {
     for (const signal of signals) {
-      for (const peak of signal.peaks || []) {
-        peak.y += baselineAt(peak.x);
+      if (baselineAt) {
+        for (const peak of signal.peaks || []) {
+          peak.y += baselineAt(peak.x);
+        }
       }
     }
     return signals;
@@ -83,18 +85,18 @@ export default function detectSignals(
 function correctRangeBaseline(
   data: DataXY<Float64Array>,
   { fromIndex, toIndex }: { fromIndex: number; toIndex: number },
-  { mad, median }: { mad: number; median: number },
+  { mad }: { mad: number },
 ) {
   const x = data.x.subarray(fromIndex, toIndex + 1);
   const rawY = data.y.subarray(fromIndex, toIndex + 1);
-  const correctWithMedian = () => ({
-    data: { x, y: rawY.map((y) => y - median) },
-    baselineAt: () => median,
-  });
+  const withoutBaselineCorrection = {
+    data: { x, y: rawY },
+    baselineAt: undefined,
+  };
 
   const firstX = x[0];
   const lastX = data.x[toIndex];
-  if (x.length <= 2 || firstX === lastX) return correctWithMedian();
+  if (x.length <= 9 || firstX === lastX) return withoutBaselineCorrection;
 
   const firstY = rawY[0];
   const lastY = data.y[toIndex];
@@ -108,7 +110,9 @@ function correctRangeBaseline(
     4 * Number.EPSILON * Math.max(Math.abs(firstY), Math.abs(lastY));
   const tolerance = Math.max(mad, roundoff);
   const y = rawY.map((value, i) => value - endpointLineAt(x[i]));
-  if (y.some((residual) => residual < -tolerance)) return correctWithMedian();
+  if (y.some((residual) => residual < -tolerance)) {
+    return withoutBaselineCorrection;
+  }
 
   return { data: { x, y }, baselineAt: endpointLineAt };
 }
