@@ -4,22 +4,7 @@ import type { OptionsXYAutoRangesPicking } from 'nmr-processing';
 import { xyAutoRangesPicking } from 'nmr-processing';
 
 import { isProton } from '../../../utilities/isProton.js';
-
-const defaultPeakPickingOptions: Omit<
-  OptionsXYAutoRangesPicking['peakPicking'],
-  'frequency'
-> = {
-  minMaxRatio: 1,
-  shape: { kind: 'lorentzian' },
-  realTopDetection: true,
-  maxCriteria: true,
-  smoothY: true,
-  sensitivity: 100,
-  broadWidth: 0.25,
-  broadRatio: 0.0025,
-  thresholdFactor: 5,
-  sgOptions: { windowSize: 7, polynomial: 3 },
-};
+import { RANGE_PEAK_PICKING_DEFAULTS } from './rangePeakPickingOptions.js';
 
 export interface AutoRangesDetectionOptions {
   windowFromIndex?: number;
@@ -41,9 +26,13 @@ export function autoRangesDetection(
   const { windowFromIndex, windowToIndex, peakPicking, rangePicking } = options;
 
   const peakPickingOptions: OptionsXYAutoRangesPicking['peakPicking'] = {
-    ...defaultPeakPickingOptions,
+    ...RANGE_PEAK_PICKING_DEFAULTS,
     ...peakPicking,
     frequency: originFrequency,
+    maxAbsoluteRatio:
+      peakPicking?.maxAbsoluteRatio ??
+      peakPicking?.minMaxRatio ??
+      RANGE_PEAK_PICKING_DEFAULTS.maxAbsoluteRatio,
   };
 
   const isProtonic = isProton(nucleus);
@@ -62,9 +51,6 @@ export function autoRangesDetection(
     x = x.slice(windowFromIndex, windowToIndex);
     re = re.slice(windowFromIndex, windowToIndex);
   }
-
-  peakPickingOptions.smoothY = undefined;
-  peakPickingOptions.sgOptions = undefined;
 
   const ranges = xyAutoRangesPicking(
     { x, y: re },

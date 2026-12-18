@@ -11,6 +11,8 @@ import {
   xyAutoPeaksPicking,
 } from 'nmr-processing';
 
+import { MANUAL_RANGE_PEAK_PICKING_OPTIONS } from './rangePeakPickingOptions.js';
+
 interface DetectSignalsByMultipletAnalysisOptions {
   frequency: number;
   /**
@@ -27,14 +29,10 @@ export function detectSignalsByMultipletAnalysis(
   const { frequency, noiseLevel } = options;
 
   const peaks = xyAutoPeaksPicking(data, {
+    ...MANUAL_RANGE_PEAK_PICKING_OPTIONS,
     frequency,
     noiseLevel,
-    minMaxRatio: 0.1,
-    maxAbsoluteRatio: 0.1,
-    broadWidth: 0.25,
-    broadRatio: 0.0025,
     optimize: true,
-    smoothY: true,
   });
 
   if (peaks.length === 0) {

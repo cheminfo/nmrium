@@ -7,6 +7,7 @@ import {
 import { xyAutoRangesPicking } from 'nmr-processing';
 
 import { detectSignalsByMultipletAnalysis } from './detectSignalsByMultipletAnalysis.js';
+import { RANGE_PEAK_PICKING_DEFAULTS } from './rangePeakPickingOptions.js';
 
 const MAX_LENGTH = 4092;
 const MANUAL_NOISE_FACTOR = 5;
@@ -130,14 +131,11 @@ function detectSignalsByAutoRangesPicking(
   const ranges = xyAutoRangesPicking(data, {
     logger,
     peakPicking: {
-      sgOptions: {
-        windowSize: 7,
-        polynomial: 3,
-      },
+      ...RANGE_PEAK_PICKING_DEFAULTS,
+      minMaxRatio: 0.1,
+      maxAbsoluteRatio: 0.1,
       frequency,
       noiseLevel,
-      broadRatio: 0.0025,
-      smoothY: true,
     },
     ranges: {
       symRatio: 2.5,
