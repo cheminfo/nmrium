@@ -145,14 +145,15 @@ export default function XYLabelPointer(props: XYLabelPointerProps) {
 
   return (
     <div
+      data-testid="xy-pointer-label"
       style={{
         ...style,
         transform: `translate(${position.x}px, ${position.y}px) translate(-100%,-100%)`,
       }}
     >
-      <span>{formatY(getYValue())}</span>
-      <span style={{ color: 'gray' }}>{','}</span>
       <span style={{ color: 'red' }}>{formatX(getXValue())}</span>
+      <span style={{ color: 'gray' }}>{','}</span>
+      <span>{formatY(getYValue())}</span>
     </div>
   );
 }
