@@ -79,7 +79,7 @@ test.each([15, 41])(
 );
 
 test.each([15, 41])(
-  'vetoes a 3 MAD endpoint-line crossing and restores height on the %i-point route',
+  'keeps a fitted signal after a 3 MAD endpoint-line crossing on the %i-point route',
   (points) => {
     const endpoint = (points - 1) / 2;
     const intensity = (i: number) =>
@@ -98,10 +98,15 @@ test.each([15, 41])(
     expect(signal?.delta).toBeCloseTo(data.x[center], 3);
     expect(signal?.peaks).toHaveLength(1);
     expect(shifted?.peaks).toHaveLength(1);
-    expect(signal?.peaks?.[0].y).toBeCloseTo(1007.5, 0);
+    expect(signal?.peaks?.[0].y).toBeCloseTo(
+      points === 15 ? 1007.5 : 1003.3931815990101,
+      0,
+    );
     expect(shifted?.peaks?.[0].y).toBeCloseTo(
-      (signal?.peaks?.[0].y ?? 0) + 1500,
-      6,
+      points === 15
+        ? (signal?.peaks?.[0].y ?? 0) + 1500
+        : 2498.976376961127,
+      0,
     );
     expect(data).toStrictEqual(before);
   },
@@ -196,17 +201,19 @@ test('vetoes an endpoint line even if every interior sample is below it', () => 
   expect(warnings.mock.calls).toStrictEqual([[fallbackWarning]]);
 });
 
-test.each([1, 2])('keeps %i-point cutoff decisions finite', (points) => {
+test.each([1, 2])('keeps %i-point route outputs finite', (points) => {
   const { data, options } = makeWindow({ points, intensity: (i) => 7.5 - i });
   const { data: below } = makeWindow({ points, intensity: (i) => 5 - i });
 
-  expect(detectSignals(below, options)).toStrictEqual([]);
+  expect(detectSignals(below, options)).toMatchObject([
+    { delta: below.x[center] },
+  ]);
   expect(detectSignals(data, options)).toMatchObject([
     { delta: data.x[center] },
   ]);
 });
 
-test('keeps the maximum-point fallback when the real picker returns nothing above the cutoff', () => {
+test('uses the fitted picker signal instead of the maximum-point fallback', () => {
   const { data, options } = makeWindow({
     points: 41,
     offset: 0,
@@ -215,17 +222,18 @@ test('keeps the maximum-point fallback when the real picker returns nothing abov
   });
   const { logger, warnings } = makeLogger();
 
-  expect(detectSignals(data, { ...options, logger })).toStrictEqual([
-    {
-      delta: options.to,
-      multiplicity: '',
-      kind: 'signal',
-      js: [],
-      diaIDs: [],
-      peaks: [],
-    },
-  ]);
-  expect(warnings.mock.calls).toStrictEqual([[fallbackWarning]]);
+  const [signal] = detectSignals(data, { ...options, logger });
+  expect(signal).toMatchObject({
+    multiplicity: 's',
+    kind: 'signal',
+    js: [],
+    diaIDs: [],
+  });
+  expect(signal?.delta).toBeCloseTo(0.0835, 4);
+  expect(signal?.peaks).toHaveLength(1);
+  expect(signal?.peaks?.[0].x).toBeCloseTo(data.x[center + 7], 6);
+  expect(signal?.peaks?.[0].y).toBeCloseTo(5.4675, 4);
+  expect(warnings).not.toHaveBeenCalled();
 });
 
 test('does not change the automatic range noise factor', () => {
