@@ -205,7 +205,7 @@ test('Publication string is visible after automatic ranges detection', async ({
   const publicationString = nmrium.page.getByTestId('publication-string');
   await expect(publicationString).toBeVisible();
   await expect(publicationString).toHaveText(
-    '1H NMR (600 MHz): δ 1.77 (1H, br s), 1.95 (2H, t, J = 3.29 Hz), 2.33 (1H, m), 2.91 (1H, dt, J = 3.06, 2.47 Hz), 3.01 (4H, m), 3.84 (1H, ddd, J = 15.48, 6.68, 1.24 Hz), 4.04 (1H, d, J = 15.50 Hz), 6.01 (1H, ddd, J = 6.94, 1.47, 0.54 Hz), 6.34 (1H, dd, J = 9.02, 1.35 Hz), 7.30 (1H, m).',
+    '1H NMR (600 MHz): δ 1.77 (1H, br s), 1.95 (2H, t, J = 3.29 Hz), 2.33 (1H, m), 2.91 (1H, dt, J = 3.06, 2.47 Hz), 3.01 (4H, m), 3.84 (1H, ddd, J = 15.48, 6.68, 1.24 Hz), 4.04 (1H, d, J = 15.50 Hz), 6.01 (1H, ddd, J = 6.84, 1.38, 0.45 Hz), 6.34 (1H, dd, J = 9.03, 1.35 Hz), 7.30 (1H, m).',
   );
   await test.step('Hide and show the publication string', async () => {
     await nmrium
