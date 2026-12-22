@@ -90,7 +90,7 @@
     "mf-parser": "^3.9.4",
     "ml-array-mean": "^2.0.0",
     "ml-conrec": "^6.0.0",
-    "ml-gsd": "^14.3.3",
+    "ml-gsd": "^14.3.0",
     "ml-peak-shape-generator": "^5.6.0",
     "ml-signal-processing": "^2.2.2",
     "ml-spectra-processing": "^14.35.1",
