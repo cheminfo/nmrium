@@ -4,7 +4,7 @@ import type { Logger } from 'cheminfo-types';
 import { xyIntegration } from 'ml-spectra-processing';
 import { mapRanges } from 'nmr-processing';
 
-import detectSignals from './detectSignals.js';
+import detectSignals, { BELOW_MANUAL_CUTOFF_WARNING } from './detectSignals.js';
 
 export function cutRange(spectrum: Spectrum1D, x: number) {
   const cutRanges: Record<string, Range[]> = {};
@@ -39,17 +39,10 @@ export function createRange(
 
   const absolute = xyIntegration({ x, y }, { from, to });
 
-  const signals =
-    detectSignals(
-      { x, y },
-      {
-        logger,
-        from,
-        to,
-        nucleus,
-        frequency,
-      },
-    ) || [];
+  const signals = detectSignals(
+    { x, y },
+    { logger, from, to, nucleus, frequency },
+  );
 
   const range = {
     from,
@@ -60,6 +53,11 @@ export function createRange(
 
   try {
     const [newRange] = mapRanges([range], spectrum);
+    if (newRange && signals.length === 0 && newRange.signals.length === 0) {
+      logger?.warn(
+        `${BELOW_MANUAL_CUTOFF_WARNING} The range was added without signals.`,
+      );
+    }
     return newRange;
   } catch (error) {
     reportError(error);

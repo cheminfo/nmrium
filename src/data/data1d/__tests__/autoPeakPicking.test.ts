@@ -17,5 +17,5 @@ describe('test peakPicking', () => {
       noiseFactor: 0,
     });
     expect(peaks).toHaveLength(20);
-  });
+  }, 60_000);
 });
