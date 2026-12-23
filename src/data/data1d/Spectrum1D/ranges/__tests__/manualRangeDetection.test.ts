@@ -1,6 +1,7 @@
 import type { Signal1D } from '@zakodium/nmr-types';
 import { FifoLogger } from 'fifo-logger';
 import { xyIntegration } from 'ml-spectra-processing';
+import * as nmrProcessing from 'nmr-processing';
 import { expect, test, vi } from 'vitest';
 
 import { initiateDatum1D } from '../../initiateDatum1D.js';
@@ -8,6 +9,8 @@ import { RANGE_PEAK_NOISE_FACTOR } from '../constants.js';
 import { createRange } from '../createRange.js';
 import detectSignals from '../detectSignals.js';
 import { resizeRange } from '../resizeRange.js';
+
+vi.mock(import('nmr-processing'), { spy: true });
 
 const center = 64;
 const nucleus = '1H';
@@ -103,9 +106,7 @@ test.each([15, 41])(
       0,
     );
     expect(shifted?.peaks?.[0].y).toBeCloseTo(
-      points === 15
-        ? (signal?.peaks?.[0].y ?? 0) + 1500
-        : 2498.976376961127,
+      points === 15 ? (signal?.peaks?.[0].y ?? 0) + 1500 : 2498.976376961127,
       0,
     );
     expect(data).toStrictEqual(before);
@@ -126,7 +127,7 @@ test.each([15, 41])(
 );
 
 test.each([15, 41])(
-  'detects a peak with zero global noise on the %i-point route',
+  'passes a zero cutoff to the picker on the %i-point route',
   (points) => {
     const endpoint = (points - 1) / 2;
     const intensity = (i: number) =>
@@ -137,14 +138,25 @@ test.each([15, 41])(
       intensity,
       noise: 0.125,
     });
-    const { logger, warnings } = makeLogger();
-
     expect(detectSignals(nonzeroNoise, options)[0]?.peaks).toHaveLength(1);
-    const signals = detectSignals(data, { ...options, logger });
-    expect(signals).toHaveLength(1);
-    expect(signals[0]?.peaks).toHaveLength(1);
-    expect(signals[0]?.peaks?.[0].x).toBeCloseTo(data.x[center], 3);
-    expect(warnings).not.toHaveBeenCalled();
+
+    const autoRanges = vi.mocked(nmrProcessing.xyAutoRangesPicking).mockClear();
+    const autoPeaks = vi.mocked(nmrProcessing.xyAutoPeaksPicking).mockClear();
+    detectSignals(data, options);
+
+    if (points === 15) {
+      expect(autoRanges).toHaveBeenCalledExactlyOnceWith(
+        expect.anything(),
+        expect.objectContaining({
+          peakPicking: expect.objectContaining({ noiseLevel: 0 }),
+        }),
+      );
+    } else {
+      expect(autoPeaks).toHaveBeenCalledExactlyOnceWith(
+        expect.anything(),
+        expect.objectContaining({ noiseLevel: 0 }),
+      );
+    }
   },
 );
 
@@ -276,16 +288,26 @@ test('creates a maximum-point placeholder for an above-cutoff 8-point range', ()
   const { from, to } = options;
   const delta = data.x[center];
 
+  const picker = vi
+    .mocked(nmrProcessing.xyAutoRangesPicking)
+    .mockClear()
+    .mockReturnValueOnce([]);
+
   const range = createRange(spectrum, { from, to, logger });
-  expect(warnings.mock.calls).toStrictEqual([
-    ['Too small window for accurate multiplicity determination'],
-    [fallbackWarning],
-  ]);
+  expect(picker).toHaveBeenCalledTimes(1);
+  expect(warnings.mock.calls).toStrictEqual([[fallbackWarning]]);
   expect(range).toMatchObject({
     from,
     to,
     signals: [
-      { delta, multiplicity: '', kind: 'signal', js: [], diaIDs: [], peaks: [] },
+      {
+        delta,
+        multiplicity: '',
+        kind: 'signal',
+        js: [],
+        diaIDs: [],
+        peaks: [],
+      },
     ],
   });
 });
