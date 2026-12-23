@@ -126,7 +126,7 @@ test.each([15, 41])(
 );
 
 test.each([15, 41])(
-  'keeps the dependency zero-cutoff limitation on the %i-point route',
+  'detects a peak with zero global noise on the %i-point route',
   (points) => {
     const endpoint = (points - 1) / 2;
     const intensity = (i: number) =>
@@ -140,10 +140,11 @@ test.each([15, 41])(
     const { logger, warnings } = makeLogger();
 
     expect(detectSignals(nonzeroNoise, options)[0]?.peaks).toHaveLength(1);
-    expect(detectSignals(data, { ...options, logger })).toMatchObject([
-      { delta: options.from, peaks: [] },
-    ]);
-    expect(warnings.mock.calls).toStrictEqual([[fallbackWarning]]);
+    const signals = detectSignals(data, { ...options, logger });
+    expect(signals).toHaveLength(1);
+    expect(signals[0]?.peaks).toHaveLength(1);
+    expect(signals[0]?.peaks?.[0].x).toBeCloseTo(data.x[center], 3);
+    expect(warnings).not.toHaveBeenCalled();
   },
 );
 
@@ -259,6 +260,35 @@ function makeSpectrum(assignment?: Partial<Signal1D>) {
   });
   return { spectrum, data, options };
 }
+
+test('creates a maximum-point placeholder for an above-cutoff 8-point range', () => {
+  const { data, options } = makeWindow({
+    points: 8,
+    intensity: (i) => peak(i, 7.5),
+    offset: 0,
+  });
+  const spectrum = initiateDatum1D({
+    id: 'spectrum',
+    data: { x: data.x, re: data.y },
+    info: { nucleus, originFrequency: frequency, isFt: true },
+  });
+  const { logger, warnings } = makeLogger();
+  const { from, to } = options;
+  const delta = data.x[center];
+
+  const range = createRange(spectrum, { from, to, logger });
+  expect(warnings.mock.calls).toStrictEqual([
+    ['Too small window for accurate multiplicity determination'],
+    [fallbackWarning],
+  ]);
+  expect(range).toMatchObject({
+    from,
+    to,
+    signals: [
+      { delta, multiplicity: '', kind: 'signal', js: [], diaIDs: [], peaks: [] },
+    ],
+  });
+});
 
 test('creates an empty below-cutoff range with a warning and the raw integral', () => {
   const { spectrum, options, data } = makeSpectrum();
